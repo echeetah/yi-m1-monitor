@@ -1,0 +1,12 @@
+=== Section Info Verification ===
+Secinfo size: 4096 bytes
+Secinfo SHA256: 73089acbaca31998b18c0107f96f0591483ff08186982fe27a6b7b779ab0f1c5
+First 128 bytes hex:
+2010000018100000000000280000000004000000000000002e6474636d0000004410000038100000000000000000000004000000000000002e7069636261736500000000641000005c100000000000004400000021000000000000002e766563746f7200841000007c10000080000000ec00000021000000000000002e697463
+Traceback (most recent call last):
+  File "agent-tasks/work/task12/verify_sections.py", line 59, in <module>
+    main()
+    ~~~~^^
+  File "agent-tasks/work/task12/verify_sections.py", line 31, in main
+    words = struct.unpack(f"<{len(secinfo_bytes)//4}I", secinfo_bytes[:512])
+struct.error: unpack requires a buffer of 4096 bytes

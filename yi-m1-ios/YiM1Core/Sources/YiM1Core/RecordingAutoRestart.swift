@@ -20,7 +20,17 @@ public enum RecordingAutoRestart {
 
     /// 5s under the ~30-minute general recording cap (its exact value is approximate - if the
     /// camera actually stops a few seconds early, the fps detector catches it).
+    ///
+    /// NOTE: this is NOT the cap for every FHD variant - see `fhd24RestartInterval`. The
+    /// "general 30-minute cap" turned out to be an over-generalisation: the real limit is the
+    /// 4GB FAT32 file ceiling, so lower-bitrate modes run considerably longer.
     public static let fhdRestartInterval: TimeInterval = 29 * 60 + 55
+    /// FHD_24 field-measured at **37:33** (owner's stopwatch run, 2026-07-28) - far past the
+    /// assumed 30-minute cap, because 24fps has the lowest FHD bitrate and so takes longest to
+    /// reach the 4GB file ceiling. Deliberately NOT applied to FHD_30/FHD_60: their higher
+    /// bitrates hit the ceiling sooner, and restarting late there would hand control of the gap
+    /// back to the camera.
+    public static let fhd24RestartInterval: TimeInterval = 37 * 60
     /// 6s under the camera's field-measured 4K stop at 7:29/~4096MB (4GB FAT32 file ceiling;
     /// confirmed by the 2026-07-12 continuous-recording run: 7:00 restarts produced ~3800MB
     /// files, extrapolating exactly to 4GB at the observed 7:29 self-stop).
@@ -42,6 +52,7 @@ public enum RecordingAutoRestart {
         guard let videoFormat else { return defaultRestartInterval }
         if videoFormat.hasPrefix("4K") { return fourKRestartInterval }
         if videoFormat.hasPrefix("2K") { return twoKRestartInterval }
+        if videoFormat == "FHD_24" { return fhd24RestartInterval }
         return defaultRestartInterval
     }
 

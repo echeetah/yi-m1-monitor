@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YI M1 Monitor — probe 04</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0c;--panel:#141414;--line:#2a2a2a;--ink:#ececec;--ink2:#8a8a8a;--acc:#ff6a1a;--rec:#e53935;--ok:#3cc850;
+  --d-bg:#0f0f12;--d-ink:#f0f0f2;--d-ink2:#9a9ea6;--d-surf:#222428;--d-hair:#3a3d44}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 'JetBrains Mono',monospace;padding:20px 16px 80px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:700 15px 'JetBrains Mono';letter-spacing:.14em;margin:0 0 4px}
+p.note{color:var(--ink2);margin:2px 0 12px;max-width:88ch}
+.bar{position:sticky;top:0;background:#0c0c0cf0;border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;z-index:5;align-items:center}
+.bar .l{color:var(--ink2);letter-spacing:.08em;font-size:12px}
+.bar button{font:600 12px 'JetBrains Mono';letter-spacing:.08em;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:7px 10px;cursor:pointer}
+.bar button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.card{border:1px solid var(--line);background:var(--panel);margin-bottom:14px}
+.card .cap{padding:8px 10px;border-bottom:1px solid var(--line);font-weight:600;letter-spacing:.08em;display:flex;justify-content:space-between;gap:10px}
+.card .cap i{font-style:normal;color:var(--ink2);font-weight:400;text-align:right}
+.legend{padding:8px 10px;border-top:1px solid var(--line);color:var(--ink2);font-size:12px}
+.q{margin:10px 0;border-left:2px solid var(--acc);padding-left:10px;max-width:88ch}
+.stage{background:var(--d-bg);padding:12px;overflow:hidden}
+body.bright .stage{background:linear-gradient(#b8d4ee,#e9eef2 55%,#8a867e 56%,#5d5a55)}
+.dev{font-family:'JetBrains Mono';color:var(--d-ink);text-transform:uppercase}
+
+/* строка 1280 × 46, всё на линии центров y=23, язык вкладок — кромка */
+.strip{position:relative;width:1280px;height:46px;background:#0b0b0d}
+body.bright .strip{background:#4b5563cc}
+.strip>*{position:absolute}
+.tab{background:var(--d-surf);color:var(--d-ink2);font:700 18px/46px 'JetBrains Mono';text-align:center;top:0;height:46px}
+.tab.on{color:var(--d-ink);box-shadow:inset 0 -4px 0 var(--c)}
+.tab.conn{left:0;width:160px;text-align:left;padding-left:20px;font-weight:400;border-radius:0 0 14px 0}
+.tab.m{width:110px;border-radius:0 0 12px 12px}
+.pwr{left:530px;top:0;width:105px;height:6px;background:var(--rec);border-radius:0 0 3px 3px}
+.diag{left:655px;top:0;height:46px;display:flex;align-items:center;gap:12px;font:400 17px 'JetBrains Mono';color:var(--d-ink2)}
+.diag .n{color:var(--acc)}.diag .o{color:var(--rec)}
+
+/* правая «док-вкладка»: зеркало кнопки связи, прижата к верхнему и правому краю */
+.dock{right:0;top:0;height:46px;background:var(--d-surf);border-radius:0 0 0 14px;display:flex;align-items:center;gap:14px;padding:0 14px 0 16px;box-shadow:inset 0 -3px 0 var(--ec,#3a3d44)}
+.dock.plain{background:none;box-shadow:none}
+.dock .g{display:flex;align-items:center;gap:10px}
+.dock .sep{width:1px;height:24px;background:var(--d-hair)}
+.dock.stack{flex-direction:column;justify-content:center;gap:5px;align-items:flex-end;padding:0 14px 0 16px}
+.dock.stack .row{display:flex;align-items:center;gap:14px}
+.bat{display:flex;align-items:center;gap:5px;height:24px}
+.bat .seg{display:flex;gap:2px;align-items:center}
+.bat .seg s{display:block;width:5px;background:#3a3d44}
+.bat .seg s.on{background:var(--d-ink)}.bat .seg.warn s.on{background:var(--acc)}.bat .seg.crit s.on{background:var(--rec)}
+.bat .num{font:700 16px 'JetBrains Mono';min-width:30px;text-align:right}
+.bat.warn .num{color:var(--acc)}.bat.crit .num{color:var(--rec)}
+
+/* лента потока */
+.scope{position:relative;border:1px solid var(--d-hair);background:#08080a;flex:none}
+.scope svg{position:absolute;inset:0}
+.scope.haz{border-color:var(--acc);border-left:none}
+.scope.haz::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:8px;background:repeating-linear-gradient(135deg,var(--acc) 0 3px,#000 3px 6px)}
+.scope.flat svg{opacity:.35}
+.under{left:0;top:36px;width:160px;height:10px}   /* L1: под кнопкой связи */
+.dock .under2{width:100%;height:11px}             /* L2: под зарядом */
+.frameMock{position:relative;width:1280px;height:34px;background:linear-gradient(#1c2430,#101012)}
+body.bright .frameMock{background:linear-gradient(#e9eef2,#8a867e)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>YI M1 MONITOR — PROBE 04</h1>
+<p class="note">Кромка (не заливка), заряд обоих устройств по 8 одинаковых сегментов, диагностика не на «i». Две трактовки вашей идеи «индикатор тоньше, график под ним» — я не уверена, какую вы имели в виду, поэтому обе: <b>L1</b> — кнопка связи тоньше, лента потока под ней (лента относится к связи, и пропадает отдельная зона диагностики); <b>L2</b> — справа тонкие сегменты заряда, лента под ними. <b>L3</b> — без ленты под индикатором, для сравнения. Во всех правый блок — «док-вкладка», прижатая к верхнему и правому краю, как кнопка связи слева: уравнивает вес сторон; её нижняя кромка показывает худший из зарядов.</p>
+<div class="bar">
+  <span class="l">STREAM</span>
+  <button data-st="normal" aria-pressed="true">NORMAL</button><button data-st="lossy" aria-pressed="false">LOSSY</button><button data-st="rec" aria-pressed="false">RECORDING</button>
+  <span class="l">&nbsp;BATTERY CAM/MON</span>
+  <button data-b="full" aria-pressed="true">100/100</button><button data-b="mixed" aria-pressed="false">50/82</button><button data-b="low" aria-pressed="false">25/8</button><button data-b="empty" aria-pressed="false">0/0</button>
+  <span class="l">&nbsp;SCENE</span><button id="bBright" aria-pressed="false">BRIGHT</button>
+  <span class="l">&nbsp;DOCK</span><button id="bDock" aria-pressed="true">PLATE</button>
+</div>
+<div id="strips"></div>
+<div class="q">Вопросы: какая трактовка («тоньше + график под») ближе — L1, L2 или ни та, ни другая (тогда что именно вы имели в виду)? Док-вкладка справа с кромкой: уравнивает строку или лишняя? Разделитель между радио и зарядом нужен?</div>
+</div>
+<script>
+const body=document.body;let ST='normal',BT='full',DOCK=true;
+document.getElementById('bBright').onclick=e=>{body.classList.toggle('bright');e.currentTarget.setAttribute('aria-pressed',body.classList.contains('bright'))};
+document.getElementById('bDock').onclick=e=>{DOCK=!DOCK;e.currentTarget.setAttribute('aria-pressed',DOCK);e.currentTarget.textContent=DOCK?'PLATE':'NO PLATE';render()};
+document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{ST=b.dataset.st;document.querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{BT=b.dataset.b;document.querySelectorAll('[data-b]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+
+function scopeSVG(series,w,h,max=120){const st=w/(series.length-1);const y=v=>(h-2-(Math.min(v,max)/max)*(h-4)).toFixed(1);
+  const pts=series.map((v,i)=>`${(i*st).toFixed(1)},${y(v)}`).join(' ');
+  const dots=series.map((v,i)=>v>50?`<circle cx="${(i*st).toFixed(1)}" cy="${y(v)}" r="1.6" fill="#ff6a1a"/>`:'').join('');
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><line x1="0" x2="${w}" y1="${y(50)}" y2="${y(50)}" stroke="#ff6a1a" stroke-opacity=".5" stroke-dasharray="3 3"/><polyline fill="none" stroke="#f0f0f2" stroke-width="1.1" points="${pts}"/>${dots}</svg>`}
+const calm=Array.from({length:40},(_,i)=>16+((i*7)%5));
+const lossy=calm.map((v,i)=>[8,19,27,33].includes(i)?55+((i*13)%50):v);
+const recS=Array.from({length:40},()=>118);
+const series=()=>ST==='lossy'?lossy:ST==='rec'?recS:calm;
+const scopeCls=()=>ST==='lossy'?'haz':ST==='rec'?'flat':'';
+
+const wifi=`<svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="#f0f0f2" stroke-width="2.2"><path d="M2 8a13 13 0 0 1 18 0M5 12a8.5 8.5 0 0 1 12 0M8 16a4 4 0 0 1 6 0"/><circle cx="11" cy="18" r="1.4" fill="#f0f0f2" stroke="none"/></svg>`;
+const bt=`<svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="#9a9ea6" stroke-width="1.7"><path d="M8 1v18M8 1l5 5-10 8M8 19l5-5-10-8"/></svg>`;
+const camI=`<svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#9a9ea6" stroke-width="1.6"><rect x="1" y="3" width="18" height="12" rx="2"/><circle cx="10" cy="9" r="3.4"/><path d="M6 3l1.5-2h5L14 3"/></svg>`;
+const monI=`<svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#9a9ea6" stroke-width="1.6"><rect x="1" y="1" width="18" height="11" rx="1.5"/><path d="M7 15h6M10 12v3"/></svg>`;
+const LEVELS={full:[100,100],mixed:[50,82],low:[25,8],empty:[0,0]};
+/* оба по 8 сегментов: камера отдаёт четверти → 2 сегмента на четверть; прибор — точно, округление до 1/8 */
+function bat(kind,level,h){
+  const filled=kind==='cam'?Math.round(level/25)*2:Math.round(level/12.5);
+  const cls=level<=15?'crit':(level<=30?'warn':'');
+  const segs=Array.from({length:8},(_,i)=>`<s class="${i<filled?'on':''}" style="height:${h}px"></s>`).join('');
+  return `<div class="bat ${cls}">${kind==='cam'?camI:monI}<span class="seg ${cls}">${segs}</span><span class="num">${level}</span></div>`;
+}
+function dockEdge(){const m=Math.min(...LEVELS[BT]);return m<=15?'#e53935':(m<=30?'#ff6a1a':'#3a3d44');}
+
+function diagText(){ // FPS и счётчики появляются сами, когда поток ухудшился
+  if(ST==='lossy')return `<span>17 FPS</span><span class="n">NET 14</span><span class="o">OURS 2</span>`;
+  return '';
+}
+function strip(L){
+  const [cam,mon]=LEVELS[BT];const rec=ST==='rec';
+  const connH=L==='L1'?34:46;
+  const scopeUnder=L==='L1'?`<div class="scope under ${scopeCls()}" style="top:36px">${scopeSVG(series(),160,10)}</div>`:'';
+  const connTab=`<div class="tab conn on" style="--c:#3cc850;height:${connH}px;line-height:${connH}px">DISCONNECT</div>`;
+  const barH=L==='L2'?8:12;
+  let dockInner;
+  const radios=`<div class="g">${wifi}${bt}</div>`;
+  if(L==='L2'){
+    dockInner=`<div class="row">${radios}<span class="sep"></span>${bat('cam',cam,barH)}${bat('mon',mon,barH)}</div><div class="scope ${scopeCls()} under2" style="width:100%">${scopeSVG(series(),310,11)}</div>`;
+  } else {
+    dockInner=`${radios}<span class="sep"></span>${bat('cam',cam,barH)}${bat('mon',mon,barH)}`;
+  }
+  const dock=`<div class="dock ${DOCK?'':'plain'} ${L==='L2'?'stack':''}" style="--ec:${dockEdge()}">${dockInner}</div>`;
+  let diag='';
+  if(L==='L3'){ diag=`<div class="diag">${ST==='rec'?'':`<span class="scope ${scopeCls()}" style="width:110px;height:28px">${scopeSVG(series(),110,28)}</span>`}${diagText()}</div>`; }
+  else diag=`<div class="diag">${diagText()}</div>`;
+  return `<div class="strip dev">${connTab}${scopeUnder}
+    <div class="tab m ${rec?'':'on'}" style="left:175px;--c:#ff6a1a">PHOTO</div>
+    <div class="tab m ${rec?'on':''}" style="left:285px;--c:#e53935">VIDEO</div>
+    <div class="pwr"></div>${diag}${dock}</div><div class="frameMock"></div>`;
+}
+const VARS=[
+ {id:'L1',t:'L1 · КНОПКА СВЯЗИ ТОНЬШЕ, ЛЕНТА ПОД НЕЙ',lg:'Кнопка связи 34 pt вместо 46, под ней лента 160×10 pt: связь и её качество в одном месте. Зона диагностики посередине пустая, пока всё хорошо; при потерях в неё сами выходят «17 FPS · NET · OURS».'},
+ {id:'L2',t:'L2 · ТОНКИЕ СЕГМЕНТЫ ЗАРЯДА, ЛЕНТА ПОД НИМИ',lg:'Справа док-вкладка в две строки: сверху радио и заряд (сегменты 8 pt высотой), под ними лента на всю ширину. Это опять две строки, но они выровнены по общей ширине. Вы раньше возражали против двух строк заряда — смотрите, не вернулся ли диссонанс.'},
+ {id:'L3',t:'L3 · ЛЕНТА ОТДЕЛЬНО В ЗОНЕ ДИАГНОСТИКИ (для сравнения)',lg:'Как в probe-03, но с зарядом 8+8 и док-вкладкой.'}
+];
+function render(){
+  const host=document.getElementById('strips');host.innerHTML='';
+  VARS.forEach(v=>{
+    const c=document.createElement('div');c.className='card';
+    c.innerHTML=`<div class="cap">${v.t}<i></i></div><div class="stage"><div class="hold"><div class="sc">${strip(v.id)}</div></div></div><div class="legend">${v.lg}</div>`;
+    host.appendChild(c);
+    const hold=c.querySelector('.hold'),sc=hold.firstElementChild;
+    const k=Math.min(1,(c.querySelector('.stage').clientWidth-24)/1280);
+    sc.style.transform=`scale(${k})`;sc.style.transformOrigin='0 0';sc.style.width='1280px';
+    hold.style.width=(1280*k)+'px';hold.style.height=(80*k)+'px';hold.style.overflow='hidden';
+    const d=hold.querySelector('.dock'),dg=hold.querySelector('.diag');
+    const free=Math.round(1280-d.offsetWidth-655-16),need=Math.round(dg.scrollWidth);
+    const i=c.querySelector('.cap i');i.textContent=`док ${d.offsetWidth} pt · диагностике: нужно ${need}, свободно ${free}`;
+    if(need>free){i.style.color='#e53935';i.textContent+=' — НЕ ПОМЕЩАЕТСЯ';}
+  });
+}
+render();addEventListener('resize',render);
+</script>
+</body>
+</html>

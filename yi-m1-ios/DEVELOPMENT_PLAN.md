@@ -1271,6 +1271,10 @@ the stutter is the radio link, not the camera or a hang; purely informational.
    in the UI ("Bluetooth off for a stable feed") as part of the Phase-4 polish.
 
 3. **Recording auto-restart around the camera's built-in clip limits.** Research confirms the
+   CORRECTION (2026-07-28, owner's stopwatch): FHD_24 records **37:33**, so the "30-minute cap"
+   is not a general timer - the binding limit is the 4GB FAT32 file ceiling, and low-bitrate
+   modes run past 30 minutes. See `fhd24RestartInterval`.
+
    limits (user remembered them roughly right): YI's own help pages state a 30-minute recording
    limit (standard EU-import-tax-era cap) and 4K clips fixed at ~8.5 minutes due to the 4GB
    FAT32 file-size ceiling (some reviewers measured ~7.5 min; bitrate-dependent). Plan:

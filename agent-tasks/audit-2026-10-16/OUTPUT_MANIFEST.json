@@ -1,0 +1,364 @@
+{
+  "note": "Integrity of generated audit files, excludes this manifest itself. Alternative decoded models and audit firmware copies are not approved deployment artifacts.",
+  "files": [
+    {
+      "path": "agent-tasks/audit-2026-10-16/AUDIT_REPORT_RU.md",
+      "size": 28726,
+      "sha256": "84895cba5b75bea994d01ea10e963cd2f2e782bca4227af1fd5e631278f74591"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/EVIDENCE_INDEX.md",
+      "size": 5263,
+      "sha256": "09bfdbe669ce5789a69f5bd846ba089a87e763f3a72a6fc28ab17c4b0e19b7d9"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/INPUT_MANIFEST.json",
+      "size": 20620,
+      "sha256": "f55104290acd5eba65090d1f80af77ac0730631e71b33902af012de47a42f6e7"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/NETWORK_SDK_AUDIT.md",
+      "size": 16690,
+      "sha256": "5f442fb2bf5f8f1c49f5c50404f6a47471cac5cfe8442d2cde182f883f0f000e"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/PATCH_PAYLOAD_AUDIT.md",
+      "size": 23275,
+      "sha256": "446571fe1dd1e217fa610fdf5ebf8d9a22a12ba6ab4dad84892b2a090c61eddd"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/REPACK_BOOT_AUDIT.md",
+      "size": 32083,
+      "sha256": "0b40f30c2b135e7b7216cf60cf6160a269789d3e82dc82b4aa9866d3d15c7e89"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/RESEARCH_CLAIMS_AUDIT.md",
+      "size": 50619,
+      "sha256": "8b313cb839422e42927737c7c38201525396ff4bfffffcc750aa3a3497a22472"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/claims_data.json",
+      "size": 25866,
+      "sha256": "1993034f578f0aac50223d5a86822ae4d1cdd1539714f2606da922477899698b"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/claims_disassembly.txt",
+      "size": 39844,
+      "sha256": "6d3dcc3cb63e43b299b8cbd612a7a8228a0385563dbcb5bb9972c5f82d4778b0"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/claims_exiftool.txt",
+      "size": 1705,
+      "sha256": "d6995c3ad2a439f5891d081db11dac01a0299596a3363a7fd8f0521f3a97b3a0"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/claims_ffprobe.json",
+      "size": 3940,
+      "sha256": "02107d9be27812609e5ecddd1abc36d206290e3d6ba1218bfabdd9026520e15e"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/claims_report_inventory.txt",
+      "size": 150334,
+      "sha256": "3aaf9e86cfd28f0d6bc886b99eaeae145daee064fba8682fc4e4d2ea9b6a55d7"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/claims_reproduce.py",
+      "size": 6140,
+      "sha256": "212f3e736e6d9337a9dcd7d4c9042dd54fdd007bff45bf78a4a18b907058993a"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/patch_checks.json",
+      "size": 7817,
+      "sha256": "32c1836c322fc486e17627abb8fe550a3717b7c4129aae5740639a88ac162b34"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/patch_checks.py",
+      "size": 3878,
+      "sha256": "a183f8cfc1dafa5f5e77e574e48a32e7abea093e55a825ec413eaab8e656a53f"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/patch_checks_stdout.json",
+      "size": 7817,
+      "sha256": "32c1836c322fc486e17627abb8fe550a3717b7c4129aae5740639a88ac162b34"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/patch_disasm.py",
+      "size": 1719,
+      "sha256": "4c079be99ecf26305910b11510e869e1a69ef230f8a35c491d0008f51a6f4b4d"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/patch_disasm.txt",
+      "size": 39320,
+      "sha256": "ccb7a125e8c8e7b85a0978c1cd3c86221c648f0c978d2e81412c5fdd28b10352"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/patch_intervalometer.bin",
+      "size": 72,
+      "sha256": "24d2941ae10a4f66c4f8f1c69f1bf10264d4b5f7f282ebc0733058f8f85831a3"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/patch_intervalometer.o",
+      "size": 740,
+      "sha256": "96b4aef97602546dcf9cb86a9a63951f772bb3bfb888af26c866a882197bd1ad"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/patch_intervalometer.s",
+      "size": 763,
+      "sha256": "6a43da166becf2137c96264ee165a74887b6b193ca06135918aa5049ac8462ad"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/patch_led_heartbeat.bin",
+      "size": 96,
+      "sha256": "82194afc79319e9c066f5ffedd20b7e53ee8fcaf52dfe7db3dc1b302561c2561"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/patch_led_heartbeat.o",
+      "size": 784,
+      "sha256": "549cc5a88da78724b4deda4d31eb0fec621b2eb50effe72626dbf89b4b26cc81"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/patch_led_heartbeat.s",
+      "size": 1010,
+      "sha256": "e96aded7143bf38a59f22b461d04fa92a57f6630261ce918758f15af6042716c"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/patch_nvram_stage.bin",
+      "size": 64,
+      "sha256": "6f3e44322badab849e96003d5d5040f6353103196430e77acc08619595875d21"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/patch_nvram_stage.o",
+      "size": 700,
+      "sha256": "6e58a8739835dbc0d346977f70726dadeee8a4e64198f21855e443eb60dc8bb5"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/patch_nvram_stage.s",
+      "size": 612,
+      "sha256": "234edb268278ef8913595d6f770aa9f5983993be3cb63d804eda40119f5411ed"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/rea_auth_function.json",
+      "size": 4885,
+      "sha256": "5b8169493dc7b1c9fbe6d2c185ffa4e3b2b662c214e11d957041a906eba4ced7"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/rea_auth_function_retry.json",
+      "size": 83810,
+      "sha256": "baa43e416ba9eea1ef428546398cd4309384745df0eddfa6c4b5fe079b2ee17d"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/rea_auth_retry_stderr.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/rea_auth_stderr.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/rea_text_snapshot.json",
+      "size": 168021,
+      "sha256": "0a55860138ef71a0da597d8dbf2a11cb7770e90eb90de29aa11248d9596d67a9"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_initial_disassembly.txt",
+      "size": 20300,
+      "sha256": "c3b83eb2794ea40148f410ec44062514da9a6daea3115b995aa8f5303ad548cf"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_ipl_decode_chain.txt",
+      "size": 15670,
+      "sha256": "9ffab4fee3558f2c40d8ebbe9d6cc561b065e9008d086cb0e2e119e6b928299b"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_ipl_loader.txt",
+      "size": 13907,
+      "sha256": "ffe5c6f447ac3595d92ca52edb68771b6c544c101226aef693b01a812fce5459"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_ipl_unpack.txt",
+      "size": 1905,
+      "sha256": "f4db34485c5c884cf15abdf36c1dc7a1b72ea9d8962c510adee1601882d692e8"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_original_data_project.decompressed",
+      "size": 339542,
+      "sha256": "abcb912cee40af35a70db3962e741359579ed5bc8666f3d7316e09241f0c5e6e"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_original_data_sequential.decompressed",
+      "size": 339542,
+      "sha256": "d18537e8646633dd4dc31b9a639952d24f338a9145224536f508b51e294d7bcc"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_original_data_snapshot.decompressed",
+      "size": 339542,
+      "sha256": "4877e63169af4c63b976ee2fdac0ef33736ace48215d3cb321b6fe8d9ba2d2b4"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_original_rodata_project.decompressed",
+      "size": 5703198,
+      "sha256": "c65923bdeee79fc3bf9ce83297a71b04fd27a6a5b808b7b6274b0d0f5e633c1e"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_original_rodata_sequential.decompressed",
+      "size": 5703198,
+      "sha256": "e438b4fcf0130ad0a2542977c5c11f4aad8aaf101fea18e4c54f26c667e9bd51"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_original_rodata_snapshot.decompressed",
+      "size": 5703198,
+      "sha256": "c65923bdeee79fc3bf9ce83297a71b04fd27a6a5b808b7b6274b0d0f5e633c1e"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_original_text_project.decompressed",
+      "size": 4445305,
+      "sha256": "b1502556805e122dd2de12657ff6c272f0e61d52c214946ee1c883de18693516"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_original_text_sequential.decompressed",
+      "size": 4445305,
+      "sha256": "984fabaa7725baf23e56a3de7003acf9bd109f2db4fa8984176255b8b9e65a05"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_original_text_snapshot.decompressed",
+      "size": 4445305,
+      "sha256": "4c784b62d4a1f918b7f4d458904cd79e4609fa30447a911d8d48e55f46817b8e"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_overlap_check.py",
+      "size": 1268,
+      "sha256": "5ac6bdad91186354ade40dcf60cece282bdec4c2646d4751827a273cb2149de0"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_overlap_probe.js",
+      "size": 505,
+      "sha256": "2d4b938d9ef32bdc93aa9c58b15b0ebfcb7181566453fdc54cfc2050c8218337"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_overlap_probe.json",
+      "size": 908,
+      "sha256": "c261f1f6549fc7bd3bc4a5372f10478ad99403e82b6eabf19d61e5fb307ac345"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_overlap_probe.log",
+      "size": 505,
+      "sha256": "a4f17f9a4bc1b7acac8a24398421cf31bb72a2f76dd7e1f16538153ea03a570d"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_overlap_probe_compressed.bin",
+      "size": 4650,
+      "sha256": "9d2e7ce77438a1b0a06ebeffe8bbd35469b7e195f349c47ef056daea1eed4fe1"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_overlap_probe_input.bin",
+      "size": 4114,
+      "sha256": "86b0b4b2b1d1a2fff8bcf34a1fb05cb6e57b7386fe64fa5dec908d5a50d48e9d"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_patched_text_project.decompressed",
+      "size": 4445305,
+      "sha256": "9e20816758a5df752d815dfa30b2e51d96d45ed81d18dfd2bdd192e314a6df37"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_patched_text_sequential.decompressed",
+      "size": 4445305,
+      "sha256": "d9dc7869e84519294f5049d2383f8becc8e85d6672eb7c8ad05cb38fffa1350c"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_patched_text_snapshot.decompressed",
+      "size": 4445305,
+      "sha256": "0ab5811c99b0630da493ed77e0ba1ea7d65eed7f310b888986434b705d8b4184"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_reproduce.js",
+      "size": 5101,
+      "sha256": "e7eba93ceebeb2ed6fecb7ef7989199925623da6f14970544833d3a24dfc1211"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_reproduce.log",
+      "size": 1233,
+      "sha256": "bab5fe327acc50d08d0a3dcbcc051eccf4bd60563945935f2623970cfde4fc6c"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_reproduced_firmware.bin",
+      "size": 11704832,
+      "sha256": "f0c57bb37d3cc9d9c2b0b25472ccd93964c4bd1923bc7982adc700264ee4dff2"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_sources_sha256.json",
+      "size": 562,
+      "sha256": "5452f3381681c30b143fcbe4ec86d3a6f2381991c92caf383943cba456ca4282"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_verify.json",
+      "size": 10760,
+      "sha256": "6c10ae51082861a543e0d52176f309349c39f713b686b5390a77cf4ba4243b5a"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_verify.py",
+      "size": 4755,
+      "sha256": "141e58e3889279888daada45bf9efa5a537ae69ef97b3e1fde48b126c4c6eb48"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_verify_stdout.json",
+      "size": 10232,
+      "sha256": "ee38d6ef1eaf052226c3b79cb0be6abeaa32ae5689d6aa32218b7f88a0e6f20e"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/repack_zip_identity.json",
+      "size": 398,
+      "sha256": "7b4bfb4711c15a3854727d40c5b8229e8f91b7c26bbd07d01d927775cef2ae47"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/root_client_checks.json",
+      "size": 336,
+      "sha256": "b95810fbc6fadd0adbe865be5aa4c56bfa65dce355501d2a49b339778c200998"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/root_client_checks.py",
+      "size": 2385,
+      "sha256": "2f608b13a70214ec8d72785d02ed0637ffe86096241320138d2aa199c0b4c5df"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/root_disassembly.txt",
+      "size": 53345,
+      "sha256": "b79d7edea2ac37d54ca3b41e8ce91ca240a92bf24f925a21beedc40d38637aaa"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/root_existing_positive_control.txt",
+      "size": 1115,
+      "sha256": "ceb44bc6b7d5e38016d65278f023b5b36d07eb074d3ee18e3342ddad2a4b32a4"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/root_existing_verify_sections.txt",
+      "size": 887,
+      "sha256": "1325e0e0154b001ae3d529a306d45239639af3978a24f38ab4bc835c7afc0e3e"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/root_media.json",
+      "size": 1764,
+      "sha256": "f00bf3faa9eaa13f1a03d4bbb9eb71d1c367b8849ab3b9b7ff13fb2fbfc177db"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/root_media_checks.py",
+      "size": 888,
+      "sha256": "c165d1aa9ee42d45bc3f7e3bb18c48e4974c260d6c44a17ac740ada16771824b"
+    },
+    {
+      "path": "agent-tasks/audit-2026-10-16/root_probe.py",
+      "size": 3135,
+      "sha256": "70fe05117a582d8cb73c667cd86dcbe4d1ae07c29328f9f0f4e9308d249f0344"
+    }
+  ],
+  "errata": {
+    "date": "2026-10-17",
+    "reason": "Explicit PTBL stride correction; original manifest archived",
+    "changed_files": [
+      "agent-tasks/audit-2026-10-16/RESEARCH_CLAIMS_AUDIT.md",
+      "agent-tasks/audit-2026-10-16/claims_data.json",
+      "agent-tasks/audit-2026-10-16/claims_reproduce.py"
+    ]
+  }
+}

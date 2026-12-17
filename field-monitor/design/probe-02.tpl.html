@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YI M1 Monitor — probe 02</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@400;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0c;--panel:#141414;--line:#2a2a2a;--ink:#ececec;--ink2:#8a8a8a;--acc:#ff6a1a;--rec:#e53935;
+  --d-bg:#0f0f12;--d-ink:#f0f0f2;--d-ink2:#9a9ea6;--d-surf:#222428;--d-hair:#3a3d44;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 'JetBrains Mono',monospace;padding:20px 16px 80px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:700 15px 'JetBrains Mono';letter-spacing:.14em;margin:0 0 4px}
+h2{font:700 13px 'JetBrains Mono';letter-spacing:.14em;margin:40px 0 4px}
+h2 b{color:var(--acc)}
+p.note{color:var(--ink2);margin:2px 0 12px;max-width:84ch}
+.bar{position:sticky;top:0;background:#0c0c0cf0;border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:8px;display:flex;gap:8px;z-index:5}
+.bar button{font:600 12px 'JetBrains Mono';letter-spacing:.08em;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:8px 12px;cursor:pointer}
+.bar button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.card{border:1px solid var(--line);background:var(--panel);margin-bottom:14px}
+.card .cap{padding:8px 10px;border-bottom:1px solid var(--line);font-weight:600;letter-spacing:.08em;display:flex;justify-content:space-between}
+.card .cap i{font-style:normal;color:var(--ink2);font-weight:400}
+.legend{padding:8px 10px;border-top:1px solid var(--line);color:var(--ink2);font-size:12px}
+.q{margin:10px 0;border-left:2px solid var(--acc);padding-left:10px;max-width:84ch}
+.stage{background:var(--d-bg);padding:14px;overflow-x:auto}
+body.bright .stage{background:linear-gradient(#b8d4ee,#e9eef2 55%,#8a867e 56%,#5d5a55)}
+.dev{font-family:'JetBrains Mono';color:var(--d-ink);text-transform:uppercase}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* P1 */
+.chip{width:136px;height:54px;border-radius:2px 2px 10px 10px;border-top:2px solid var(--acc);background:#101012d0;position:relative;padding:5px 11px}
+.chip .lab{font:400 11px 'JetBrains Mono';letter-spacing:.12em;color:var(--d-ink2)}
+.chip .val{position:absolute;left:11px;bottom:3px;font:700 26px 'JetBrains Mono'}
+
+/* строка статуса 1280×56 в масштабе */
+.strip{position:relative;width:1280px;height:56px;background:#0b0b0d;transform-origin:0 0}
+body.bright .strip{background:#4b5563cc}
+.strip>*{position:absolute}
+.s-conn{left:12px;top:8px;width:148px;height:40px;border:1.5px solid #3cc850;border-radius:10px;background:#181a1e;font:400 20px/37px 'JetBrains Mono';padding-left:18px}
+.s-seg{top:0;height:46px;width:110px;text-align:center;font:700 18px/52px 'JetBrains Mono';border-radius:0 0 12px 12px}
+.s-pwr{left:530px;top:0;width:105px;height:6px;background:var(--rec);border-radius:0 0 3px 3px}
+.s-diag{left:655px;top:0;height:56px;display:flex;align-items:center;gap:12px;font:400 17px 'JetBrains Mono';color:var(--d-ink2);width:361px}
+.s-diag .n{color:var(--acc)}.s-diag .o{color:var(--rec)}
+.zone{position:absolute;left:655px;top:0;width:361px;height:56px;outline:1px dashed #ffffff22}
+.right{left:1040px;top:0;width:228px;height:56px}
+.right svg{position:absolute}
+.bat{position:absolute;top:9px;display:flex;flex-direction:column;gap:3px}
+.bat .t{display:flex;justify-content:space-between;align-items:baseline;font:600 11px 'JetBrains Mono';letter-spacing:.12em;color:var(--d-ink2)}
+.bat .t .num{font:700 17px 'JetBrains Mono';color:var(--d-ink);letter-spacing:0}
+.bat .seg{display:flex;gap:2px}.bat .seg s{display:block;height:14px;background:#3a3d44}
+.bat .seg s.on{background:var(--d-ink)}.bat .seg.warn s.on{background:var(--acc)}.bat .seg.crit s.on{background:var(--rec)}
+.bat.crit .num{color:var(--rec)}.bat.warn .num{color:var(--acc)}
+
+/* осциллограф потока */
+.scope{position:relative;height:34px;border:1px solid var(--d-hair);background:#08080a;flex:none}
+.scope svg{position:absolute;inset:0}
+.scope.haz{border-left:none}
+.scope.haz::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:12px;background:repeating-linear-gradient(135deg,var(--acc) 0 3px,#000 3px 6px)}
+.scope.haz{border-color:var(--acc);padding-left:0}
+.scope small{position:absolute;right:3px;top:1px;font:600 9px 'JetBrains Mono';color:var(--d-ink2)}
+.scope.flat svg{opacity:.35}
+
+/* P3 */
+.frame{position:relative;width:100%;max-width:900px;height:250px;background:linear-gradient(#1c2430,#2a2e36 60%,#101012);overflow:hidden}
+body.bright .frame{background:linear-gradient(#b8d4ee,#e9eef2 55%,#8a867e 56%,#5d5a55)}
+.frame .box{position:absolute;left:300px;top:70px;width:90px;height:110px;background:#40485088}
+.ruler{position:absolute;left:0;right:0;bottom:0;height:134px;background:#0f0f12ee;border-top:1px solid var(--d-hair)}
+.ruler .hd{position:absolute;left:14px;top:8px;font:600 12px 'JetBrains Mono';letter-spacing:.12em;color:var(--d-ink2)}
+.ruler .pos{position:absolute;right:14px;top:8px;font:600 12px 'JetBrains Mono';color:var(--d-ink2)}
+.ruler .btn{position:absolute;bottom:10px;height:76px;border-radius:10px;background:var(--d-surf);display:grid;place-items:center;font:700 24px 'JetBrains Mono';cursor:pointer;user-select:none}
+.ruler .btn.big{width:64px}.ruler .btn.fine{width:56px}
+.ruler .btn:active{background:#34363c}
+.ruler .win{position:absolute;left:150px;right:150px;top:30px;bottom:10px;overflow:hidden}
+.ruler .win::after{content:"";position:absolute;left:50%;top:0;bottom:30px;width:3px;margin-left:-1px;background:var(--acc)}
+.ruler .tick{position:absolute;top:8px;width:2px;background:#4a4d54}
+.ruler .tick.det{background:#cfd2d8;width:2px}
+.ruler .lbl{position:absolute;top:50px;transform:translateX(-50%);font:600 15px 'JetBrains Mono';color:var(--d-ink2);white-space:nowrap}
+.ruler .cur{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font:700 32px 'JetBrains Mono';color:var(--d-ink);background:#0f0f12;padding:0 10px}
+.ruler .vib{position:absolute;top:-2px;width:6px;height:6px;border-radius:50%;background:var(--acc);transform:translateX(-50%)}
+.buzz .cur{animation:buzz .18s}
+@keyframes buzz{0%{transform:translateX(-50%) translateX(-3px)}25%{transform:translateX(-50%) translateX(3px)}50%{transform:translateX(-50%) translateX(-2px)}100%{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>YI M1 MONITOR — PROBE 02</h1>
+<p class="note">Уточнение по вашему отзыву на probe 01. P1: B, но меньше и с мелкими серыми подписями. P2: сегментная шкала в настоящей верхней строке 1280×56 с учётом четвертей камеры. P3: линейка с крупными шагами и вибрацией (кликабельна). P4: совмещены B и C. Списки значений в P3 — настоящие, из Settings.h.</p>
+<div class="bar">
+  <button id="bBright" aria-pressed="false">SCENE: BRIGHT</button>
+  <button id="bPhys" aria-pressed="false">P1/P3 SIZE: PHYSICAL (≈ REAL)</button>
+</div>
+
+<!-- P1 -->
+<h2><b>P1</b> БЫСТРЫЕ НАСТРОЙКИ — B, КОМПАКТНЕЕ</h2>
+<p class="note">Плашка 136×54 pt вместо 156×64 в probe 01 (сейчас на приборе 156×52). Значение 26 pt жирное, подпись 11 pt (≈0,95 мм) серая, разрядка. Оранжевая кромка — «нажимается».</p>
+<div class="card"><div class="cap">P1 · КОМПАКТНЫЙ B <i>на кадре</i></div>
+<div class="stage" id="p1stage"><div class="row dev">
+ <div class="chip"><span class="lab">ISO</span><span class="val">400</span></div>
+ <div class="chip"><span class="lab">SHUTTER</span><span class="val">1/250S</span></div>
+ <div class="chip"><span class="lab">WB</span><span class="val">SUNNY</span></div></div></div>
+<div class="legend">подписи 11 pt: меньше, чем сейчас (13 pt). По разбору это ниже порога удобного чтения с полуметра — решаем вместе, глядя на физический размер (кнопка вверху)</div></div>
+
+<!-- P2 + P4 -->
+<h2><b>P2 + P4</b> ВЕРХНЯЯ СТРОКА В НАСТОЯЩИЙ РАЗМЕР (1280×56)</h2>
+<p class="note">Положения взяты из Ui.cpp: слева плашка связи и режимы, красная метка питания 530–635, зона диагностики с x=655 (пунктирная рамка = доступные 361 pt), справа радио и два заряда. Масштаб подогнан под окно. Заряд камеры — 4 крупных сегмента (она отдаёт четверти — по вашим словам, в коде не проверено), прибора — 10 мелких с точным числом.</p>
+<div class="card"><div class="cap">1 · ОБЫЧНО <i>поток ровный</i></div><div class="stage"><div id="s1" class="fitbox"></div></div></div>
+<div class="card"><div class="cap">2 · ПОТЕРИ <i>разрывы выше порога, счётчики появились</i></div><div class="stage"><div id="s2" class="fitbox"></div></div></div>
+<div class="card"><div class="cap">3 · ЗАПИСЬ <i>камера сама роняет поток до ~8 к/с — это норма, тревоги нет</i></div><div class="stage"><div id="s3" class="fitbox"></div></div></div>
+<div class="card"><div class="cap">4 · НИЗКИЙ ЗАРЯД <i>камера 25%, прибор 8%</i></div><div class="stage"><div id="s4" class="fitbox"></div></div>
+<div class="legend">диагностика (FPS, лента, счётчики) — одна группа в зоне 361 pt: если не помещается, лента сужается, потом уходит время декодирования (как в исправлении B2). Пустое место не нужно: при ровном потоке вместо ленты можно показывать только FPS</div></div>
+<div class="q">Вопросы: хватает ли места и нравится ли плотность справа? Нужна ли подпись CAM/MON над шкалой или достаточно порядка (камера левее, прибор правее)? Штриховая кромка на ленте при потерях — это и есть «флаг» из B: оставлять?</div>
+
+<!-- P3 -->
+<h2><b>P3</b> ЛИНЕЙКА С КРУПНЫМИ ШАГАМИ — НАЖИМАЕТСЯ</h2>
+<p class="note">Кнопки: ◂ ▸ — на одно значение, ◂◂ ▸▸ — к следующей фиксации (длинная метка, оранжевая точка = вибрация). Фиксации выведены из настоящих списков камеры: <code>design/DETENTS.md</code>. Вибромотор у прибора вращающийся, форму и силу менять нельзя, только 20–50 мс — поэтому щелчок один тип, различать будем ритмом (один толчок — фиксация). В браузере щелчок показан дрожанием значения.</p>
+<div id="rulers"></div>
+<div class="q">Вопросы: нравится ли разделение на мелкие и крупные шаги? Для баланса белого шаг линейки меняется (50, 100, 200, 500 К) — оставить равный интервал между значениями или показывать честную шкалу в кельвинах? Для ISO фиксация на каждом значении — вибрировать на каждом?</div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const body=document.body;
+document.getElementById('bBright').onclick=e=>{body.classList.toggle('bright');e.currentTarget.setAttribute('aria-pressed',body.classList.contains('bright'))};
+document.getElementById('bPhys').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);
+  document.getElementById('p1stage').style.zoom=on?0.4:1;document.querySelectorAll('.frame').forEach(f=>f.style.zoom=on?0.4:1)};
+
+/* ---- осциллограф: ряд разрывов между датаграммами (мс), порог 50 мс ---- */
+function scopeSVG(series,w,h,max=120){
+  const step=w/(series.length-1);
+  const pts=series.map((v,i)=>`${(i*step).toFixed(1)},${(h-3-(Math.min(v,max)/max)*(h-6)).toFixed(1)}`).join(' ');
+  const th=(h-3-(50/max)*(h-6)).toFixed(1);
+  const dots=series.map((v,i)=>v>50?`<circle cx="${(i*step).toFixed(1)}" cy="${(h-3-(Math.min(v,max)/max)*(h-6)).toFixed(1)}" r="2" fill="#ff6a1a"/>`:'').join('');
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><line x1="0" x2="${w}" y1="${th}" y2="${th}" stroke="#ff6a1a" stroke-opacity=".5" stroke-dasharray="3 3"/><polyline fill="none" stroke="#f0f0f2" stroke-width="1.2" points="${pts}"/>${dots}</svg>`;
+}
+const calm=Array.from({length:40},(_,i)=>16+((i*7)%5));
+const lossy=calm.map((v,i)=>[8,19,27,33].includes(i)?55+((i*13)%50):v);
+const rec=Array.from({length:40},()=>118);
+
+/* ---- заряд ---- */
+function camBat(level,x){ // камера: 4 сегмента по 12 pt
+  const filled=Math.ceil(level/25);
+  const cls=level<=15?'crit':(level<=30?'warn':'');
+  return `<div class="bat ${cls}" style="left:${x}px"><div class="t"><span>CAM</span><span class="num">${level}</span></div><div class="seg ${cls}">${[0,1,2,3].map(i=>`<s class="${i<filled?'on':''}" style="width:14px"></s>`).join('')}</div></div>`;
+}
+function monBat(level,x){ // прибор: 10 сегментов по 6 pt
+  const filled=Math.round(level/10);
+  const cls=level<=15?'crit':(level<=30?'warn':'');
+  return `<div class="bat ${cls}" style="left:${x}px"><div class="t"><span>MON</span><span class="num">${level}</span></div><div class="seg ${cls}">${Array.from({length:10},(_,i)=>`<s class="${i<filled?'on':''}" style="width:6px"></s>`).join('')}</div></div>`;
+}
+const wifi=`<svg style="left:0;top:18px" width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="#f0f0f2" stroke-width="2.2"><path d="M2 8a13 13 0 0 1 18 0M5 12a8.5 8.5 0 0 1 12 0M8 16a4 4 0 0 1 6 0"/><circle cx="11" cy="18" r="1.4" fill="#f0f0f2" stroke="none"/></svg>`;
+const bt=`<svg style="left:32px;top:18px" width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="#9a9ea6" stroke-width="1.6"><path d="M11 1v18M11 1l5 5-10 8M11 19l5-5-10-8"/></svg>`;
+
+function strip(opt){
+  const seg=(x,t,on,c)=>`<div class="s-seg" style="left:${x}px;background:${on?c:'#222428'};color:${on?'#101012':'#9a9ea6'}">${t}</div>`;
+  const haz=opt.haz?' haz':'';
+  const scopeW=opt.counters?90:(opt.rec?0:110);
+  let diag=`<span>${opt.fps} FPS</span>`;
+  if(!opt.rec) diag+=`<span class="scope${haz}" style="width:${scopeW}px"><small>GAP ${opt.gap}MS</small>${scopeSVG(opt.series,scopeW,34)}</span>`;
+  else diag+=`<span class="scope flat" style="width:110px"><small>REC</small>${scopeSVG(opt.series,110,34)}</span>`;
+  if(opt.counters) diag+=`<span class="n">NET ${opt.counters[0]}</span><span class="o">OURS ${opt.counters[1]}</span>`;
+  return `<div class="strip dev">
+    <div class="s-conn">DISCONNECT</div>${seg(175,'PHOTO',!opt.video,'#ff6a1a')}${seg(285,'VIDEO',opt.video,'#e53935')}
+    <div class="s-pwr"></div>
+    <div class="zone"></div><div class="s-diag">${diag}</div>
+    <div class="right">${wifi}${bt}${camBat(opt.cam,74)}${monBat(opt.mon,150)}</div></div>`;
+}
+const rows={
+  s1:{fps:30,gap:22,series:calm,cam:75,mon:87},
+  s2:{fps:17,gap:120,series:lossy,counters:[14,2],haz:true,cam:75,mon:87},
+  s3:{fps:8,rec:true,series:rec,video:true,cam:50,mon:82},
+  s4:{fps:30,gap:22,series:calm,cam:25,mon:8},
+};
+function fit(){
+  for(const id in rows){
+    const host=document.getElementById(id);
+    host.innerHTML=strip(rows[id]);
+    const s=host.firstElementChild; const avail=host.parentElement.clientWidth-28;
+    const k=Math.min(1,avail/1280); s.style.transform=`scale(${k})`; host.style.height=(56*k)+'px';
+  }
+}
+fit(); addEventListener('resize',fit);
+
+/* ---- линейки ---- */
+const buzzOK='vibrate' in navigator;
+function mkRuler(key,title,startVal){
+  const d=DATA[key], vals=d.vals, det=d.det; let idx=Math.max(0,vals.indexOf(startVal));
+  const host=document.createElement('div');host.className='card';
+  host.innerHTML=`<div class="cap">${title} <i>${vals.length} значений · ${det.length} фиксаций</i></div>
+  <div class="stage" style="padding:0"><div class="frame"><div class="box"></div>
+   <div class="ruler dev"><div class="hd">${d.label}</div><div class="pos"></div>
+    <div class="btn big" style="left:10px" data-a="-D">◂◂</div><div class="btn fine" style="left:78px" data-a="-1">◂</div>
+    <div class="win"></div>
+    <div class="btn fine" style="right:78px" data-a="+1">▸</div><div class="btn big" style="right:10px" data-a="+D">▸▸</div>
+   </div></div></div>
+  <div class="legend">◂ ▸ одно значение · ◂◂ ▸▸ к следующей фиксации (оранжевая точка, вибро). Длинные метки — фиксации.</div>`;
+  const win=host.querySelector('.win'),pos=host.querySelector('.pos'),ruler=host.querySelector('.ruler');
+  const gap=30;
+  function draw(){
+    win.innerHTML='';const w=win.clientWidth||600,half=Math.ceil(w/gap/2)+1;
+    for(let k=-half;k<=half;k++){
+      const i=idx+k;if(i<0||i>=vals.length)continue;
+      const x=w/2+k*gap,isD=det.includes(i);
+      const t=document.createElement('div');t.className='tick'+(isD?' det':'');t.style.left=x+'px';t.style.height=isD?'26px':'14px';win.appendChild(t);
+      if(isD){const v=document.createElement('div');v.className='vib';v.style.left=x+'px';win.appendChild(v);
+        if(Math.abs(k*gap)>=100){const l=document.createElement('div');l.className='lbl';l.style.left=x+'px';l.textContent=vals[i].toUpperCase();win.appendChild(l);}}
+    }
+    const c=document.createElement('div');c.className='cur';c.textContent=vals[idx].toUpperCase();win.appendChild(c);
+    pos.textContent=`${idx+1}/${vals.length}`;
+  }
+  function go(a){
+    let n=idx;
+    if(a==='-1')n--;else if(a==='+1')n++;
+    else{const dir=a==='+D'?1:-1;n=idx+dir;while(n>=0&&n<vals.length&&!det.includes(n))n+=dir;}
+    n=Math.max(0,Math.min(vals.length-1,n));
+    if(n===idx)return;idx=n;draw();
+    if(det.includes(idx)){ruler.classList.remove('buzz');void ruler.offsetWidth;ruler.classList.add('buzz');if(buzzOK)navigator.vibrate(40);}
+  }
+  host.querySelectorAll('.btn').forEach(b=>b.onclick=()=>go(b.dataset.a));
+  setTimeout(draw,0);addEventListener('resize',draw);
+  return host;
+}
+const R=document.getElementById('rulers');
+R.appendChild(mkRuler('ShutterSpeed','SHUTTER · 1/3 СТУПЕНИ','1/250s'));
+R.appendChild(mkRuler('WB','WB · КЕЛЬВИНЫ','5600'));
+R.appendChild(mkRuler('ISOSetting','ISO · КАЖДОЕ ЗНАЧЕНИЕ — СТУПЕНЬ','400'));
+</script>
+</body>
+</html>

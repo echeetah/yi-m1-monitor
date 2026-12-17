@@ -1,0 +1,309 @@
+{
+  "note": "Host libc parsing corroborates base-10 strtol behavior; no camera code executed. Disassembly must be bound to its precise decompressed artifact.",
+  "payloads": [
+    {
+      "name": "led_heartbeat",
+      "raw_bytes": 96,
+      "raw_sha256": "82194afc79319e9c066f5ffedd20b7e53ee8fcaf52dfe7db3dc1b302561c2561",
+      "rebuild_identical": true,
+      "dbg_body_identical": true,
+      "datasize_literal": "0x00000060",
+      "base10_parse": 0,
+      "unparsed_suffix": "x00000060"
+    },
+    {
+      "name": "intervalometer",
+      "raw_bytes": 72,
+      "raw_sha256": "24d2941ae10a4f66c4f8f1c69f1bf10264d4b5f7f282ebc0733058f8f85831a3",
+      "rebuild_identical": true,
+      "dbg_body_identical": true,
+      "datasize_literal": "0x00000048",
+      "base10_parse": 0,
+      "unparsed_suffix": "x00000048"
+    },
+    {
+      "name": "nvram_stage",
+      "raw_bytes": 64,
+      "raw_sha256": "6f3e44322badab849e96003d5d5040f6353103196430e77acc08619595875d21",
+      "rebuild_identical": true,
+      "dbg_body_identical": true,
+      "datasize_literal": "0x00000040",
+      "base10_parse": 0,
+      "unparsed_suffix": "x00000040"
+    }
+  ],
+  "text_sha256": "b1502556805e122dd2de12657ff6c272f0e61d52c214946ee1c883de18693516",
+  "branch_candidates": {
+    "0x1165e0": [
+      "0x13db4",
+      "0x194c8",
+      "0x1ba60",
+      "0x1cf8c",
+      "0x1ef44",
+      "0x20754",
+      "0x24598",
+      "0x2a144",
+      "0x2a8e8",
+      "0x2b4a0",
+      "0x33f2c",
+      "0x33f40",
+      "0x342d8",
+      "0x34bac",
+      "0x34bf0",
+      "0x38858",
+      "0x43990",
+      "0x439f8",
+      "0x60348",
+      "0x60598",
+      "0x62b20",
+      "0x641ac",
+      "0x64408",
+      "0x66420",
+      "0x67d98",
+      "0x6ad2c",
+      "0x6adec",
+      "0x6bcd8",
+      "0x6be34",
+      "0x6bec8",
+      "0x72ec4",
+      "0x74a94",
+      "0x74ab0",
+      "0x7f400",
+      "0x7fc78",
+      "0x82444",
+      "0x82648",
+      "0x85600",
+      "0x85e78",
+      "0x86670",
+      "0x87ed0",
+      "0x8b6e8",
+      "0x8cf10",
+      "0x8dd5c",
+      "0x8dd6c",
+      "0x8dde0",
+      "0x8e9d4",
+      "0x8eb04",
+      "0x8ec8c",
+      "0x92654",
+      "0x9303c",
+      "0x93604",
+      "0x95070",
+      "0x959c8",
+      "0x95c60",
+      "0x96130",
+      "0x977dc",
+      "0x9b528",
+      "0x9b654",
+      "0xa1214",
+      "0xaa1b0",
+      "0xb783c",
+      "0xb79ac",
+      "0xc1e40",
+      "0xc6c30",
+      "0xc6c6c",
+      "0xc6ca8",
+      "0xc6ce8",
+      "0xc6e34",
+      "0xd9dfc",
+      "0xd9e34",
+      "0xe7148",
+      "0xfe878",
+      "0x10cda8",
+      "0x10cdcc",
+      "0x10d22c",
+      "0x10d2e8",
+      "0x10d314",
+      "0x10d56c",
+      "0x10d5a0",
+      "0x10d694",
+      "0x10d854",
+      "0x110608",
+      "0x11feb4",
+      "0x1269cc",
+      "0x1269fc"
+    ],
+    "0x38788": [
+      "0x1165e0"
+    ],
+    "0x2152d8": [
+      "0x386ec",
+      "0x3875c",
+      "0x387f0",
+      "0x3889c",
+      "0x388e4",
+      "0x213bd0",
+      "0x213c5c",
+      "0x21591c",
+      "0x2159c8"
+    ],
+    "0x371a88": [
+      "0x36e6e4"
+    ],
+    "0x155e0c": []
+  },
+  "secinfo_data_context": [
+    {
+      "match": "2e6461746100",
+      "offset": "0x280",
+      "hex_context": "41c80100020000008c1300002e524f4d2e64617461000000ac120000a0120000007870100000000004000000ac1300002e524f4d2e70726f67000000d4120000"
+    },
+    {
+      "match": "2e6461746100",
+      "offset": "0x3a4",
+      "hex_context": "00009bc0502e05002a000000000000002e64617461000000cc130000c41300000030a0c00000000004000000000000002e70726f67000000f0130000e4130000"
+    },
+    {
+      "match": "00009bc0",
+      "offset": "0x394",
+      "hex_context": "6567696e00000000ac130000a413000000009bc0502e05002a000000000000002e64617461000000cc130000c41300000030a0c0000000000400000000000000"
+    }
+  ],
+  "sequential_text_sha256": "984fabaa7725baf23e56a3de7003acf9bd109f2db4fa8984176255b8b9e65a05",
+  "decompression_model_comparison": [
+    {
+      "start": "0xe9b4",
+      "end_exclusive": "0xeb88",
+      "different_bytes": 0
+    },
+    {
+      "start": "0xedc8",
+      "end_exclusive": "0xeeec",
+      "different_bytes": 0
+    },
+    {
+      "start": "0x191a74",
+      "end_exclusive": "0x191a80",
+      "different_bytes": 0
+    },
+    {
+      "start": "0x1917d0",
+      "end_exclusive": "0x191960",
+      "different_bytes": 0
+    },
+    {
+      "start": "0x155e0c",
+      "end_exclusive": "0x155e1c",
+      "different_bytes": 0
+    },
+    {
+      "start": "0x15560c",
+      "end_exclusive": "0x155614",
+      "different_bytes": 0
+    },
+    {
+      "start": "0x371a88",
+      "end_exclusive": "0x371ac0",
+      "different_bytes": 0
+    },
+    {
+      "start": "0x38d958",
+      "end_exclusive": "0x38d9c0",
+      "different_bytes": 0
+    },
+    {
+      "start": "0x38d6bc",
+      "end_exclusive": "0x38d6e4",
+      "different_bytes": 0
+    },
+    {
+      "start": "0x3bfc58",
+      "end_exclusive": "0x3bfc5c",
+      "different_bytes": 0
+    },
+    {
+      "start": "0x3c3fa8",
+      "end_exclusive": "0x3c3fc8",
+      "different_bytes": 0
+    },
+    {
+      "start": "0x126180",
+      "end_exclusive": "0x12618c",
+      "different_bytes": 0
+    },
+    {
+      "start": "0x375734",
+      "end_exclusive": "0x375760",
+      "different_bytes": 0
+    },
+    {
+      "start": "0x386ac",
+      "end_exclusive": "0x386f0",
+      "different_bytes": 0
+    },
+    {
+      "start": "0x213bbc",
+      "end_exclusive": "0x213bd8",
+      "different_bytes": 0
+    },
+    {
+      "start": "0x213c54",
+      "end_exclusive": "0x213c64",
+      "different_bytes": 0
+    }
+  ],
+  "patches": [
+    {
+      "vma": "0xb194c",
+      "original_matches_existing_dump": true,
+      "original_matches_sequential_model": true,
+      "patched_bytes": "020000ea",
+      "name": "Headless UVC: Default routing to Mode 8 block"
+    },
+    {
+      "vma": "0xb1a44",
+      "original_matches_existing_dump": true,
+      "original_matches_sequential_model": true,
+      "patched_bytes": "0310a0e3",
+      "name": "Headless UVC: Force boot mode 3 (UVC) in state structure"
+    },
+    {
+      "vma": "0x38790",
+      "original_matches_existing_dump": true,
+      "original_matches_sequential_model": true,
+      "patched_bytes": "080000ea",
+      "name": "Clean HDMI: Universal VOP OSD layer suppression (86 callers)"
+    },
+    {
+      "vma": "0x861ac",
+      "original_matches_existing_dump": true,
+      "original_matches_sequential_model": true,
+      "patched_bytes": "0000a0e1",
+      "name": "Video Limit: Bypass 30-minute recording timer comparator"
+    },
+    {
+      "vma": "0x150378",
+      "original_matches_existing_dump": true,
+      "original_matches_sequential_model": true,
+      "patched_bytes": "0000a0e1",
+      "name": "Headless Wi-Fi/BLE: Auto-approve pairing request (bypasses touch screen dialog)"
+    },
+    {
+      "vma": "0x371a88",
+      "original_matches_existing_dump": true,
+      "original_matches_sequential_model": true,
+      "patched_bytes": "1eff2fe1",
+      "name": "Silent Electronic Shutter: Bypass solenoid mechanical shutter pulse (0 dB, 0 wear)"
+    },
+    {
+      "vma": "0x24e7c",
+      "original_matches_existing_dump": true,
+      "original_matches_sequential_model": true,
+      "patched_bytes": "0000a0e3",
+      "name": "Auto-Boot SoftAP: Clear mode argument (r0 = 0) in WIFIDUMP.SDK handler"
+    },
+    {
+      "vma": "0x24e80",
+      "original_matches_existing_dump": true,
+      "original_matches_sequential_model": true,
+      "patched_bytes": "78fa04eb",
+      "name": "Auto-Boot SoftAP: Direct invocation of StartSoftAP when WIFIDUMP.SDK is on SD"
+    },
+    {
+      "vma": "0xeeac",
+      "original_matches_existing_dump": true,
+      "original_matches_sequential_model": true,
+      "patched_bytes": "58039fe530ff2fe10a0000ea",
+      "name": "Dynamic Resident Execution: Hook ESTEG.DBG parser to execute Fast SRAM (0x5F439C00) resident payload"
+    }
+  ]
+}

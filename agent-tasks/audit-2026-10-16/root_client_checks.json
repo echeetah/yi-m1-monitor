@@ -1,0 +1,13 @@
+{
+  "busy1515": "RuntimeError: Camera error: code 1515, msg: None",
+  "http200_html_download_returned_bytes": "<html>not a media file</html>",
+  "http404_download": "HTTPError",
+  "late_frame_guard_present": false,
+  "reassembly_control": [
+    "jpeg10",
+    "jpeg11"
+  ],
+  "reassembly_with_late_completed_frame": [
+    "jpeg10"
+  ]
+}

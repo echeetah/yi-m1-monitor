@@ -1,0 +1,123 @@
+#!/bin/sh
+# Переходник: передаёт управление постоянной системе на разделе.
+# Если не получается — остаётся сам, с сетью и telnet, чтобы было откуда чинить.
+#
+# Раздел ищется ПО ИМЕНИ, а не по номеру устройства. Прежняя версия жёстко
+# указывала /dev/mmcblk1p26 и однажды перестала загружаться: под mainline
+# нумерация mmcblk не закреплена и eMMC переехала с mmcblk1 на mmcblk0.
+# Имя раздела ("system") задано в таблице GPT аппарата и не меняется — ядро
+# отдаёт его в /sys/class/block/*/uevent как PARTNAME.
+
+mount -t proc     none /proc
+mount -t sysfs    none /sys
+mount -t devtmpfs none /dev 2>/dev/null
+
+# ЗАСТАВКА — как только появится панель.
+#
+# Готовый кадр лежит рядом, ровно в том виде, в каком его ждёт фреймбуфер (с
+# учётом шага строки), поэтому рисуется одним `cat` за миллисекунды. Раньше
+# заставку ставила служба из системы — то есть на четыре секунды позже, и всё
+# это время оператор смотрел в чёрный экран. Собирается кадр так:
+#     yi-monitor --splash-file /путь/splash.raw "starting up"
+#
+# ПРОВЕРКА `-c` ОБЯЗАТЕЛЬНА. Драйвер панели поднимается на полсекунды позже
+# devtmpfs, и запись в /dev/fb0 до этого момента не рисует ничего — оболочка
+# молча СОЗДАЁТ на его месте обычный файл на 3.7 МБ. Настоящее устройство после
+# этого не появляется вовсе, и экран остаётся чёрным до самого запуска Qt.
+# Поймано 31.07.2026: `ls -l /dev/fb0` показывал `-rw-r--r--` вместо `crw-`.
+if [ -f /splash.raw ]; then
+    i=0
+    while [ $i -lt 30 ] && [ ! -c /dev/fb0 ]; do
+        i=$((i + 1))
+        sleep 0.1
+    done
+    [ -c /dev/fb0 ] && cat /splash.raw > /dev/fb0 2>/dev/null
+
+    # Отвязываем текстовую консоль от панели: иначе она рисует поверх заставки
+    # свой курсор и остатки вывода, а на выключении — сообщения о размонтировании.
+    for vtcon in /sys/class/vtconsole/vtcon*/bind; do
+        [ -w "$vtcon" ] && echo 0 > "$vtcon" 2>/dev/null
+    done
+fi
+
+PARTLABEL=system
+# ЭКРАН ЧИСТЫЙ, пока всё идёт хорошо.
+#
+# Прибор, а не рабочая станция: оператору незачем видеть «root on /dev/mmcblk0p26
+# - switching» и рамки из знаков равенства. Обычные сообщения уходят только в
+# журнал ядра (его читаем через dmesg), а на панель попадает лишь то, что
+# оператору ДЕЙСТВИТЕЛЬНО нужно знать, — см. shout ниже.
+SCR=/dev/tty0
+# В ЖУРНАЛ ЯДРА, а не в свой вывод. У init вывод — это консоль, то есть та же
+# панель: обычный `echo` печатался прямо на экран поверх заставки, из-за чего
+# «root on ... - switching» оставалось видно даже после того, как say перестал
+# писать в tty0. /dev/kmsg попадает в dmesg, где мы это и читаем.
+say() { echo "$@" > /dev/kmsg 2>/dev/null; }
+
+# Кричать на экран — только о беде. Если корень не найден, прибор дальше не
+# поедет, и молчать здесь нельзя: это единственное место, где видно причину.
+shout() { echo "$@" > $SCR 2>/dev/null; echo "$@"; }
+
+find_root() {
+    for ue in /sys/class/block/*/uevent; do
+        [ -f "$ue" ] || continue
+        name=""
+        dev=""
+        while IFS='=' read -r k v; do
+            case "$k" in
+                PARTNAME) name="$v" ;;
+                DEVNAME)  dev="$v" ;;
+            esac
+        done < "$ue"
+        if [ "$name" = "$PARTLABEL" ] && [ -b "/dev/$dev" ]; then
+            echo "/dev/$dev"
+            return 0
+        fi
+    done
+    return 1
+}
+
+ROOT=""
+for i in 1 2 3 4 5 6 7 8 9 10; do
+    ROOT=$(find_root) && [ -n "$ROOT" ] && break
+    sleep 1
+done
+
+mkdir -p /newroot
+if [ -n "$ROOT" ] && mount -t ext4 -o rw "$ROOT" /newroot 2>/dev/null \
+   && [ -x /newroot/sbin/init ]; then
+    say ""
+    say "=============================================="
+    say "  root on $ROOT ($PARTLABEL) - switching"
+    say "=============================================="
+    umount /proc /sys 2>/dev/null
+    exec switch_root /newroot /sbin/init
+fi
+
+# --- запасной путь: сеть и оболочка прямо отсюда ---
+mount -t configfs none /sys/kernel/config 2>/dev/null
+mkdir -p /dev/pts && mount -t devpts none /dev/pts 2>/dev/null
+
+shout ""
+shout "=============================================="
+shout "  ROOTFS NOT USABLE - fallback shell"
+shout "  (раздел '$PARTLABEL' не найден, не монтируется"
+shout "   или в нём нет /sbin/init; найдено: ${ROOT:-ничего})"
+shout "=============================================="
+
+for i in 1 2 3 4 5 6 7 8 9 10; do
+    [ -e /sys/class/net/usb0 ] && break
+    sleep 1
+done
+if [ -e /sys/class/net/usb0 ]; then
+    ip link set usb0 up
+    ip addr add 172.16.42.1/24 dev usb0
+    dnsmasq --interface=usb0 --bind-interfaces \
+            --dhcp-range=172.16.42.10,172.16.42.20,255.255.255.0,12h \
+            --dhcp-option=3 --dhcp-option=6 --no-resolv --no-hosts \
+            --pid-file=/run/dnsmasq.pid 2>/dev/null
+    telnetd -l /bin/sh -p 23 2>/dev/null
+    say "  telnet 172.16.42.1"
+fi
+say "=============================================="
+while true; do sleep 3600; done

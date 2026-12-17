@@ -130,7 +130,12 @@ DEVELOPMENT_PLAN's forensics rounds 5-6) these spike measurably: ~25-30 gap even
 
 ### I4. Recording auto-restart (near-continuous recording)
 
-Confirmed facts (researched + YI's own help pages): a 30-minute recording cap exists; 4K clips
+SUPERSEDED IN PART (owner's stopwatch run, 2026-07-28): FHD_24 recorded **37:33**, well past the
+"30-minute cap". The real limit is the 4GB FAT32 file ceiling, not a timer - lower-bitrate modes
+therefore run longer. `fhd24RestartInterval` is a separate constant for that reason; do not
+generalise it to FHD_30/FHD_60, whose higher bitrates reach the ceiling sooner.
+
+Earlier facts (researched + YI's own help pages): a 30-minute recording cap exists; 4K clips
 come out fixed at ~8.5 min (4GB FAT32 ceiling). OPEN question the user will answer on-device
 (filming a stopwatch across the boundary): does 4K auto-split into a new file and keep
 recording (then only the 30-min cap matters), or does recording fully stop at ~8:30?

@@ -167,6 +167,12 @@ class CameraSession(QThread):
     #   limit documented for it; if its (unmeasured) bitrate exceeds ~18 Mbit/s the 4GB ceiling
     #   arrives before 30 minutes and this timer misses it - the fps detector covers that case.
     RECORDING_AUTO_RESTART_FHD_INTERVAL = 29 * 60 + 55
+    # FHD_24 замерен владельцем 28.07.2026: камера пишет 37:33, заметно дольше
+    # предполагавшегося тридцатиминутного предела. Настоящее ограничение — не
+    # время, а потолок файла в 4 ГБ (FAT32), и при 24 кадрах битрейт ниже всех
+    # режимов FHD, поэтому файл набирается позже. На FHD_30 и FHD_60 переносить
+    # НЕЛЬЗЯ: там потолок достигается раньше, и камера остановится сама.
+    RECORDING_AUTO_RESTART_FHD24_INTERVAL = 37 * 60
     RECORDING_AUTO_RESTART_4K_INTERVAL = 7 * 60 + 23
     RECORDING_AUTO_RESTART_2K_INTERVAL = 29 * 60 + 50
 
@@ -855,6 +861,8 @@ class CameraSession(QThread):
             return self.RECORDING_AUTO_RESTART_4K_INTERVAL
         if fmt.startswith("2K"):
             return self.RECORDING_AUTO_RESTART_2K_INTERVAL
+        if video_format == "FHD_24":
+            return self.RECORDING_AUTO_RESTART_FHD24_INTERVAL
         return self.RECORDING_AUTO_RESTART_FHD_INTERVAL
 
     def _maybe_auto_restart_recording(self):

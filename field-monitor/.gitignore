@@ -1,0 +1,18 @@
+# Заводская прошивка — 938 МБ, в git ей не место. Лежит локально.
+device/lenovo-sisleylr/firmware/*.zip
+*.pyc
+__pycache__/
+
+# Образы разделов: содержат IMEI и калибровку радио. Хранить локально, в git не класть.
+device/lenovo-sisleylr/backup/
+
+# Сборочные деревья: клонируются скриптом, в git не нужны
+build/linux/
+build/lk2nd/
+build/pmbootstrap/
+build/venv/
+build/out/
+
+# Калибровочные данные конкретного экземпляра (из раздела persist)
+**/WCNSS_qcom_wlan_nv.bin
+**/*_nv.bin

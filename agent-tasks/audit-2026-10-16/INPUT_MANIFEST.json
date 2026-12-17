@@ -1,0 +1,560 @@
+{
+  "note": "Local input identities captured before adding audit notices to progress log and blueprint. SHA is identity, not vendor authenticity.",
+  "files": [
+    {
+      "path": "NEXT_CHAT_PROMPT.md",
+      "size": 6952,
+      "sha256": "44e75e7ffbbefe248460dbaa9321519e9ddd5788889f59f8452922cadec42098"
+    },
+    {
+      "path": "README.md",
+      "size": 9806,
+      "sha256": "4279d861dd54ab6ccb2b5a1b53e9f9432926ffc928add92d4d1f82336026b080"
+    },
+    {
+      "path": "agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md",
+      "size": 14982,
+      "sha256": "14e563840b9cfa19b45af90d0f9469e710f3f7ed2c846d358d15d59ee3f37a6a"
+    },
+    {
+      "path": "agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md",
+      "size": 20870,
+      "sha256": "221e10c896792f345cd76426fb713c293e407908f3ca37a75603efc12fa81c74"
+    },
+    {
+      "path": "agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md",
+      "size": 16145,
+      "sha256": "537510afd00ffcdd89885c776d5ac73055304dc73d13ac7be28a5198d0bf64a6"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_01_firmware_repack.md",
+      "size": 10122,
+      "sha256": "f95f8988453a41b8cab12c7b485343df067f6b5de2856d3f3fe0cb46017c9e50"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_02_videoformat_handler.md",
+      "size": 10426,
+      "sha256": "7bf2f9b71a4588772b8a0471774e51c4876c1aeeefd717a77f71e531ea8ff74c"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_03_byte_identical_repack.md",
+      "size": 11857,
+      "sha256": "bdadda08a4cea58cb42e65fd98c2ca30c267f7c37a0015a3f1c19d35c1eecdba"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_04_all_parameter_keys.md",
+      "size": 13331,
+      "sha256": "fe198a6f12354ec3b8c8ab84b52f481ec93b0e1cc55e1eeb7fecab016ac168dd"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_05_value_tables.md",
+      "size": 12206,
+      "sha256": "87f666ad34291feb5789ea79c9465c69eef8ddf7215b62835a6aa696f76c0521"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_06_encoder_config.md",
+      "size": 5812,
+      "sha256": "46f279d93fe19ac51b1395c6df37203aefdbec6fd23c70d4e7f1addee7779228"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_07_encoder_config_with_data.md",
+      "size": 8317,
+      "sha256": "f6df9f1c9f596a0f54ff13dec1231e8ab06b73742dab10d8c1a87d2be168bf64"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_08_service_sdk_modes.md",
+      "size": 7447,
+      "sha256": "0590758422214360e1b0c38037f48993c53ca885fad6ee73e7fe46c5b6dd7132"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_09_sdk_write_paths.md",
+      "size": 8126,
+      "sha256": "1a0695551e33df8d493639c6c4e46681be551da9dbc079ca146da4f0bde00490"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_10_wifidump.md",
+      "size": 7576,
+      "sha256": "b77ca56c179f599c3e3cb68096763628b403fc01398672e5d46a81f97006c441"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_11_uploadml_format.md",
+      "size": 9193,
+      "sha256": "fe87721c589e32443e0e6e6c006d70b685ecd0e4cb50656fe50360675930a1af"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_12a_track1_fixes.md",
+      "size": 6310,
+      "sha256": "d12c9987fc868ef24e340d4700cc23077240a2350932b832f67cc7dafacca057"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_12b_track3_fixes.md",
+      "size": 6197,
+      "sha256": "e93132bf0c899ec407ab2cfe1eb2396e3b50329a464ca27986f14dcc7f3a7213"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_12c_track4_fixes.md",
+      "size": 7996,
+      "sha256": "432b09cf4980d066fa47525b2a71bc75c223acae5bc692dad325d81ae5a8fe36"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_12d_track5_fixes.md",
+      "size": 11710,
+      "sha256": "6c836ef2967f787ce0975db1a1f076012883caa337df8a594e0cb4db6d09fa6e"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_12e_track6_fixes.md",
+      "size": 11746,
+      "sha256": "d4933cdf0d1bbe14c8485edb0b6875f6df2f5a94e9f6df8ef0b29a11390beae5"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_12f_track7_fixes.md",
+      "size": 11601,
+      "sha256": "985d2a333a2cdcf914ed8842352a9074d989d6e135b19b8e4329c23666c23d7b"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_12g_track8_fixes.md",
+      "size": 7091,
+      "sha256": "326d671b9fc14692ba2be171892e0ed2b33db79946219d0a52bf1b042954a742"
+    },
+    {
+      "path": "agent-tasks/AGENT_RESULT_12h_track12_fixes.md",
+      "size": 15571,
+      "sha256": "d9d48e597186a36cfcca450d339ffac8a3c50953069331e684be66b7418ac75b"
+    },
+    {
+      "path": "agent-tasks/AGENT_TASK_01_firmware_repack.md",
+      "size": 14044,
+      "sha256": "f49c37a9144f606683b18fcc26fe3a5e1dfdd4937cb4fb38c11f8b8dac4d2611"
+    },
+    {
+      "path": "agent-tasks/AGENT_TASK_02_videoformat_handler.md",
+      "size": 13626,
+      "sha256": "45de557e77c96c0424d497a160e08152903a969045d8dc4f04a627368c681e03"
+    },
+    {
+      "path": "agent-tasks/AGENT_TASK_03_byte_identical_repack.md",
+      "size": 13155,
+      "sha256": "2fa10d096c0ba53303e17aa49c3937ff464a1bc7d34932ec2252a47faa1efe10"
+    },
+    {
+      "path": "agent-tasks/AGENT_TASK_04_all_parameter_keys.md",
+      "size": 14732,
+      "sha256": "8462b26f37ea0e1bc09b1c98392efec335ba04819071f1e4d66945c9a723bc63"
+    },
+    {
+      "path": "agent-tasks/AGENT_TASK_05_value_tables.md",
+      "size": 12595,
+      "sha256": "c1b8c1c762a9279718768ee8201e7c03b9195a95d708d0be9a4382afe1e85553"
+    },
+    {
+      "path": "agent-tasks/AGENT_TASK_06_encoder_config.md",
+      "size": 12607,
+      "sha256": "de809a1470ac03602a5c5d061b2b2de69f3edf558635f0253bfaf7082cb8151e"
+    },
+    {
+      "path": "agent-tasks/AGENT_TASK_07_encoder_config_with_data.md",
+      "size": 15340,
+      "sha256": "0959562db6a784946e9ec80f143a4c0354e0f9994141bd887556b2b0a0d44592"
+    },
+    {
+      "path": "agent-tasks/AGENT_TASK_08_service_sdk_modes.md",
+      "size": 15442,
+      "sha256": "85bc10e7bf21b7e0dcd6f0751e7c4b3fd3fd46dbaaa307415f4ca52d0cec2a17"
+    },
+    {
+      "path": "agent-tasks/AGENT_TASK_09_sdk_write_paths.md",
+      "size": 15937,
+      "sha256": "e7ca479278aef3a708bb4d24efb331d0cfb9e96a520c7605f91d1858528f2cd9"
+    },
+    {
+      "path": "agent-tasks/AGENT_TASK_10_wifidump.md",
+      "size": 14124,
+      "sha256": "6c54d153aaeac2a5921af1c9919fc52fef80cc67d205f14fb2764322d62cc6dd"
+    },
+    {
+      "path": "agent-tasks/AGENT_TASK_11_uploadml_format.md",
+      "size": 12041,
+      "sha256": "935a40a083cf4bcaa7b8db56107fc0df19518f65bd2063ca62830e04edb9f8ed"
+    },
+    {
+      "path": "agent-tasks/AGENT_TASK_12_methodology_skill_and_audit_fixes.md",
+      "size": 14928,
+      "sha256": "b9d10f10e346f4aaed1100a79356a84784ef5a897c9a3788e33fec1358ce7eb1"
+    },
+    {
+      "path": "agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md",
+      "size": 13346,
+      "sha256": "3f2da4de2d976b70acc4137afc899111acdaa320457fa96e3d52350eb3f1124e"
+    },
+    {
+      "path": "agent-tasks/AUDIT_2026-10-15.md",
+      "size": 19612,
+      "sha256": "a37e8c5b19a1177a774f0fc5ccd37ff0fc13a7eaca170c9e764b1d6252ddfe5b"
+    },
+    {
+      "path": "agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md",
+      "size": 13827,
+      "sha256": "030a6fce842d05a7066002733f0a376949db7fcdd9475ce43518e58fb87d063b"
+    },
+    {
+      "path": "agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md",
+      "size": 21268,
+      "sha256": "1a1ead5f8fd59b0b31e28434dd4dfd9d5c710d7eba9d202f14488b4f686d6933"
+    },
+    {
+      "path": "agent-tasks/DEEP_REVERSE_ENGINEERING_LENS_SHUTTER_STREAM.md",
+      "size": 12843,
+      "sha256": "31fcd330736de3455af6957d22a3bc9e7f91b4b058e168aabdcdf3539ca48f96"
+    },
+    {
+      "path": "agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md",
+      "size": 17382,
+      "sha256": "2f20c338426b236cf326daffc963966518594031f64da716d9fc5bd3492fc7a8"
+    },
+    {
+      "path": "agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md",
+      "size": 27077,
+      "sha256": "5d554c95127c7ef5002129a06b660f3536afba90375ce6ae4270186c1a1b2ced"
+    },
+    {
+      "path": "agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md",
+      "size": 11502,
+      "sha256": "ea5b809ee165c88dfaaf9fc282cfb6b20a1e95a510d011d7024cd61653b73dd1"
+    },
+    {
+      "path": "agent-tasks/FULL_FIRMWARE_MAP.md",
+      "size": 42311,
+      "sha256": "405161cf43446ffe1d581be626108fdefa13d4685a30871d471c19da0fc9d161"
+    },
+    {
+      "path": "agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md",
+      "size": 22757,
+      "sha256": "ac38797352e22eef97c96c4a637e66128ccef600b182b290f62f8ecaa4603d34"
+    },
+    {
+      "path": "agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md",
+      "size": 26033,
+      "sha256": "93a3f61739d577f9176fa7b7a879824045aa1912b4268b215975f5e6842d17aa"
+    },
+    {
+      "path": "agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md",
+      "size": 15606,
+      "sha256": "1503522422368480a4d0789d1f2582c727f538ceccfa1b05857cd1fe2bceeef3"
+    },
+    {
+      "path": "agent-tasks/LENS_FOCUS_AUDIO_CALIBRATION_STA_SPEC.md",
+      "size": 13427,
+      "sha256": "ce34e52ecf6d048ebccd5cb36fc15e6f068bd5b49886368480cb2f19b8572cdd"
+    },
+    {
+      "path": "agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md",
+      "size": 11982,
+      "sha256": "7cb5aa750c6abff086df4b564e197a53264fb7500f71dcdb6ae67d33c85fa97a"
+    },
+    {
+      "path": "agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md",
+      "size": 10479,
+      "sha256": "3af841ea4d64d469e64205421811c5bca2bbe8aec0c25a51ae924b93c78b891f"
+    },
+    {
+      "path": "agent-tasks/METHODOLOGY.md",
+      "size": 13426,
+      "sha256": "f9b5dcc24ca2d7b34ff5381bb8cf5d375cb091b6d9659f37dae65c7b22f66c3f"
+    },
+    {
+      "path": "agent-tasks/OPEN_SOURCE_PROGRESS_LOG.md",
+      "size": 41443,
+      "sha256": "017b41c452316db6b2839d0b99804cda543a551809a3d99ab68e1939e812fb89"
+    },
+    {
+      "path": "agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md",
+      "size": 16563,
+      "sha256": "9f9109e02134bac3f6fc29ff8be1bd54a33fce80b49a1d704ceec3255902607d"
+    },
+    {
+      "path": "agent-tasks/REPACKED_FIRMWARE_AND_HEADLESS_PAIRING_SPEC.md",
+      "size": 17888,
+      "sha256": "ebe4a4567df03fff704c5d4257d2bd70b776dd784edeb658c06f72492f3c57b4"
+    },
+    {
+      "path": "agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md",
+      "size": 20351,
+      "sha256": "db4e9f34adfdaf44f8ed8d81e10b2652379e2abe325567e87d950075fc8a3580"
+    },
+    {
+      "path": "agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md",
+      "size": 20278,
+      "sha256": "01557cdc4c6334dd0fc713ad42ce899cdad05cc3616610ad6599c740dbdbe7a0"
+    },
+    {
+      "path": "agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md",
+      "size": 22482,
+      "sha256": "67cc90e4811e4e169e51795626e19284ca79def3af3ff6895fd16633ee2b53a6"
+    },
+    {
+      "path": "agent-tasks/firmware_patcher.py",
+      "size": 5310,
+      "sha256": "39834a585ac421611487dc611fe34a16ed145ffdfc6d7809b5ab856e268283ee"
+    },
+    {
+      "path": "agent-tasks/payloads/ESTEG_INTERVALOMETER.DBG",
+      "size": 135,
+      "sha256": "dc12a9d2fbcb3ef619c6f4af63881d09ea4345bcd419d653554c1c6c2d043dba"
+    },
+    {
+      "path": "agent-tasks/payloads/ESTEG_LED_HEARTBEAT.DBG",
+      "size": 159,
+      "sha256": "e6d24b1eecfd0ef942ded3aec0ba01d36d8f32c4acef73caa3c6444922ba6731"
+    },
+    {
+      "path": "agent-tasks/payloads/ESTEG_NVRAM_STAGE.DBG",
+      "size": 127,
+      "sha256": "91e2c5dece812e56ed6ea52fbc6d4e2a3b4642842f8221e166e6e7c4700d0fbb"
+    },
+    {
+      "path": "agent-tasks/payloads/build_esteg_payloads.py",
+      "size": 5557,
+      "sha256": "667386631c207a351b59991186191194821b5eea9a2db8314bf913bc3ec28182"
+    },
+    {
+      "path": "agent-tasks/payloads/intervalometer.bin",
+      "size": 72,
+      "sha256": "24d2941ae10a4f66c4f8f1c69f1bf10264d4b5f7f282ebc0733058f8f85831a3"
+    },
+    {
+      "path": "agent-tasks/payloads/intervalometer.o",
+      "size": 740,
+      "sha256": "96b4aef97602546dcf9cb86a9a63951f772bb3bfb888af26c866a882197bd1ad"
+    },
+    {
+      "path": "agent-tasks/payloads/intervalometer.s",
+      "size": 763,
+      "sha256": "6a43da166becf2137c96264ee165a74887b6b193ca06135918aa5049ac8462ad"
+    },
+    {
+      "path": "agent-tasks/payloads/led_heartbeat.bin",
+      "size": 96,
+      "sha256": "82194afc79319e9c066f5ffedd20b7e53ee8fcaf52dfe7db3dc1b302561c2561"
+    },
+    {
+      "path": "agent-tasks/payloads/led_heartbeat.o",
+      "size": 784,
+      "sha256": "549cc5a88da78724b4deda4d31eb0fec621b2eb50effe72626dbf89b4b26cc81"
+    },
+    {
+      "path": "agent-tasks/payloads/led_heartbeat.s",
+      "size": 1010,
+      "sha256": "e96aded7143bf38a59f22b461d04fa92a57f6630261ce918758f15af6042716c"
+    },
+    {
+      "path": "agent-tasks/payloads/nvram_stage.bin",
+      "size": 64,
+      "sha256": "6f3e44322badab849e96003d5d5040f6353103196430e77acc08619595875d21"
+    },
+    {
+      "path": "agent-tasks/payloads/nvram_stage.o",
+      "size": 700,
+      "sha256": "6e58a8739835dbc0d346977f70726dadeee8a4e64198f21855e443eb60dc8bb5"
+    },
+    {
+      "path": "agent-tasks/payloads/nvram_stage.s",
+      "size": 612,
+      "sha256": "234edb268278ef8913595d6f770aa9f5983993be3cb63d804eda40119f5411ed"
+    },
+    {
+      "path": "agent-tasks/repack_firmware.js",
+      "size": 4871,
+      "sha256": "ef38d2db02ad41b3558eaa7d918571683e1a042f3dfca15d251b63e87ada725f"
+    },
+    {
+      "path": "agent-tasks/work/patched/firmware.bin",
+      "size": 11704832,
+      "sha256": "f0c57bb37d3cc9d9c2b0b25472ccd93964c4bd1923bc7982adc700264ee4dff2"
+    },
+    {
+      "path": "agent-tasks/work/patched/firmware.bin.0.00008192.decompressed",
+      "size": 4445305,
+      "sha256": "9e20816758a5df752d815dfa30b2e51d96d45ed81d18dfd2bdd192e314a6df37"
+    },
+    {
+      "path": "agent-tasks/work/task03/tools/lzss.js",
+      "size": 13347,
+      "sha256": "1ce2e8883bf1e940ca243b588017c11e1282dfe2674a243cc793ed5ea531430d"
+    },
+    {
+      "path": "agent-tasks/work/track11_uitron_sdk.md",
+      "size": 47046,
+      "sha256": "31880d29bea3629a0b891991e98e997b3fc8583435cb8d922e2fdb99f7f7a0ee"
+    },
+    {
+      "path": "agent-tasks/work/track12_http_liveview_api.md",
+      "size": 57009,
+      "sha256": "79f70dfb48b2dbf0d5bf59afcc5471bda55d492cd5b2775a85694b218e67e14e"
+    },
+    {
+      "path": "fable research/OPEN_SOURCE_BLUEPRINT.md",
+      "size": 16315,
+      "sha256": "9e9ab5808eabaa8bd978fd2b6445295348bb0a853909833b4db5fd57fa35ae95"
+    },
+    {
+      "path": "fable research/rcvideoformatset-solved.md",
+      "size": 16996,
+      "sha256": "6716be1f0ce3db813e69156fc610b94e38d331447c31448beff5d81438d15555"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/Firmware v3.2-int_Release Note.pdf",
+      "size": 138661,
+      "sha256": "580f7eaa198436678e1ce986f5b1a3b64c7073bd7acf49157101c4535dff3a6c"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/Firmware v3.2-int_Release Note.txt",
+      "size": 4103,
+      "sha256": "0b85ad2c6e66339d3b0e47305e51e9dd2a1f9225fded6ac81cd3d8ac2b1f4d01"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/Manual Firmware Update Instruction.pdf",
+      "size": 423447,
+      "sha256": "a8870dd80ec10627501cd0a545ae65d773669cb82fcf05e45d45dafdc09ae4a7"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/Manual Firmware Update Instruction.txt",
+      "size": 1583,
+      "sha256": "571386e1054c8f03bbd1eb4e513686f9d323382c810650185f16fb1878158c47"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/YI-M1 video function instructions.pdf",
+      "size": 1652062,
+      "sha256": "5c7569b053cc341215c41700325764125613765e32888a3365b83542c01e5dd3"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/YI-M1 video function instructions.txt",
+      "size": 4901,
+      "sha256": "c2b0d0d515f259d9133215e6cfa7189ef0270ed306d60c8f609da8fab350b1b8"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin",
+      "size": 11704832,
+      "sha256": "360dc207fcbd5596b2fbdc63056996ea97fe2a823f289ac1fe6469ebb4bd61b2"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.0",
+      "size": 7370752,
+      "sha256": "2648b84f575cfc8a9669d35182e5f0e822f64d017d1ff0e22533adf1d74b2692"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.0.00000000",
+      "size": 4096,
+      "sha256": "c90e6cb73c65f6a54e260b169eb511a3a32268af194c69086bdfebecfb8a5bc7"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.0.00004096",
+      "size": 4096,
+      "sha256": "73089acbaca31998b18c0107f96f0591483ff08186982fe27a6b7b779ab0f1c5"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.0.00008192",
+      "size": 3119104,
+      "sha256": "beac6833780b18d82b2cfc05ad687f1447c7c07afa67c82764b88e8488a48e0f"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.0.00008192.decompressed",
+      "size": 4445305,
+      "sha256": "b1502556805e122dd2de12657ff6c272f0e61d52c214946ee1c883de18693516"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.0.03127296",
+      "size": 4124672,
+      "sha256": "bbb8cddaca49f2765cf364ac7447cabfb0b038deeea04fa07012f1a86472b105"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.0.03127296.decompressed",
+      "size": 5703198,
+      "sha256": "c65923bdeee79fc3bf9ce83297a71b04fd27a6a5b808b7b6274b0d0f5e633c1e"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.0.07251968",
+      "size": 118784,
+      "sha256": "172088ad4501124063e829daa5b776c1a827faca389fecc6a19a12dde02a1ac0"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.0.07251968.decompressed",
+      "size": 339542,
+      "sha256": "abcb912cee40af35a70db3962e741359579ed5bc8666f3d7316e09241f0c5e6e"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.1.ND1",
+      "size": 4197888,
+      "sha256": "5531485908144b6198a022d6e7733aec2aeeef54219b380839add5dbdc0760e8"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.1.ND1.decompressed",
+      "size": 27,
+      "sha256": "a4f9bff7386886e97d587dd935b894a44581578ecc77d7da2b3be80aaafe0776"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.2.IPL",
+      "size": 131072,
+      "sha256": "3513946d8068f6a03706bc5ec142fe45122773b2163ef688806afa7e03012dc4"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.3.PTBL",
+      "size": 4096,
+      "sha256": "ce36f28794bfb9e9de99e3aecf717ca8c2badf07f1206d9a9da282f7de0cb20a"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.repacked",
+      "size": 11698688,
+      "sha256": "a837594d1fa2104449bad026f6d5a7505b6e366061df1c24df1cf860f537c02f"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.unpack",
+      "size": 2364,
+      "sha256": "ea4825a5008b94b3e1feb0511bb1f79cd8c87506d8dc56a744145bfffaa74a97"
+    },
+    {
+      "path": "research/YI-M1-firmware-3.2-int.zip",
+      "size": 10274703,
+      "sha256": "52e3b0cb6ec5dccb851ab48675ba5bc813c6799631c18a84d8546ef86a422c87"
+    },
+    {
+      "path": "yi-m1-remote-control/prot_ble/ble_keyhack.py",
+      "size": 19275,
+      "sha256": "754b6d833064815f843e10abc340e939ba798fda74986ff90ed11c01acc826df"
+    },
+    {
+      "path": "yi-m1-remote-control/prot_ble/const_ble_uuid.py",
+      "size": 1310,
+      "sha256": "3e622ed358f5f32ce3e97e40fcae1827330a883d65540a0fd597f27acf5033ef"
+    },
+    {
+      "path": "yi-mirrorless-firmware-tools/firmware.js",
+      "size": 23623,
+      "sha256": "9e20292b8beb35375f15bb5da590b6648f58c7ab0a5d7717088377d3f5716623"
+    },
+    {
+      "path": "yi-mirrorless-firmware-tools/lzss.js",
+      "size": 13451,
+      "sha256": "25468c3033119518e78eef8f60ffe8238ded7cd1bc5b07506bd7993b1b8d76a5"
+    },
+    {
+      "path": "research/P7060630.DNG",
+      "size": 31931408,
+      "sha256": "761b5606b84ae7e1068b1223ed5696dfdc2c2b5fdd5f3a7f36f82c0407a86b69"
+    },
+    {
+      "path": "research/P7070474.DNG",
+      "size": 31931408,
+      "sha256": "cbcab789a8b71b9f07c323755a0bd8e65e75f60d33c93d40edd397fd27273583"
+    },
+    {
+      "path": "yi-m1-remote-control/fable research/wifi-experiment-results/run_20260724_123309_clips_lens/P7240004.MP4",
+      "size": 7958184,
+      "sha256": "ae1a945dab0eab43dfacd6abfe871174ec488969a27ab8ccbeb21cde7279b328"
+    },
+    {
+      "path": "yi-m1-remote-control/fable research/wifi-experiment-results/run_20260724_123309_clips_lens/P7240003.MP4",
+      "size": 8158936,
+      "sha256": "1c99437eda5c3c51640918a58270a00e3f86ea2182bd3baa4a6b55c1d7b4c971"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Генерируется программой ui_render, воспроизводится командами из README.md
+out/
+before/
+before_toprow/

@@ -1,0 +1,29 @@
+======== research/P7070474.DNG
+[SubIFD]        BitsPerSample                   : 12
+[SubIFD]        WhiteLevel                      : 4095
+[SubIFD]        BlackLevel                      : 256 256 256 256
+[SubIFD]        CFARepeatPatternDim             : 2 2
+[SubIFD]        CFAPattern2                     : 0 1 1 2
+[IFD0]          DNGVersion                      : 1 4 0 0
+[IFD0]          DNGBackwardVersion              : 1 4 0 0
+[SubIFD]        ImageWidth                      : 5200
+[SubIFD]        ImageHeight                     : 3902
+[SubIFD]        DefaultCropSize                 : 5200 3902
+[SubIFD]        Compression                     : 1
+[SubIFD]        StripByteCounts                 : 30435600
+[SubIFD]        StripOffsets                    : 1495808
+======== research/P7060630.DNG
+[SubIFD]        BitsPerSample                   : 12
+[SubIFD]        WhiteLevel                      : 4095
+[SubIFD]        BlackLevel                      : 256 256 256 256
+[SubIFD]        CFARepeatPatternDim             : 2 2
+[SubIFD]        CFAPattern2                     : 0 1 1 2
+[IFD0]          DNGVersion                      : 1 4 0 0
+[IFD0]          DNGBackwardVersion              : 1 4 0 0
+[SubIFD]        ImageWidth                      : 5200
+[SubIFD]        ImageHeight                     : 3902
+[SubIFD]        DefaultCropSize                 : 5200 3902
+[SubIFD]        Compression                     : 1
+[SubIFD]        StripByteCounts                 : 30435600
+[SubIFD]        StripOffsets                    : 1495808
+    2 image files read

@@ -1,0 +1,1277 @@
+--- a/app/monitor/CMakeLists.txt
++++ b/app/monitor/CMakeLists.txt
+@@ -27,6 +27,8 @@
+     Network.h
+     Network.cpp
+     CameraControl.cpp
++    UsageLog.h
++    UsageLog.cpp
+ )
+ 
+ target_link_libraries(yi-monitor PRIVATE
+--- /dev/null
++++ b/app/monitor/UsageLog.h
+@@ -0,0 +1,100 @@
++#pragma once
++#include <QByteArray>
++#include <QElapsedTimer>
++#include <QMutex>
++#include <QString>
++#include <QVector>
++#include <QWaitCondition>
++
++class QJsonObject;
++class QThread;
++
++/*
++ * Журнал действий оператора: JSON Lines в /var/log/yi-usage.log.
++ *
++ * Зачем отдельный класс: запись на eMMC — единственное место, где интерфейс мог
++ * бы встать. Поэтому файл трогает отдельный поток, а окно только кладёт готовую
++ * строку в очередь под коротким замком. Заполненный диск или зависшая eMMC
++ * стоят этого потока, но не кадра.
++ *
++ * Включается НАЛИЧИЕМ файла /etc/yi-monitor/usage-log. Без него не создаётся ни
++ * файл, ни каталог: start() проверяет только существование флага, а содержимое
++ * флага не читается вовсе.
++ *
++ * Общие поля каждой строки: t — миллисекунды QElapsedTimer от старта
++ * приложения, wall — локальное время в ISO 8601 (часы прибора могут быть
++ * неверными, поэтому оба), ev — тип события. Остальные поля — по типу.
++ */
++class UsageLog {
++public:
++    /* Читает флаг и запускает поток записи. Вызывается один раз из main(). */
++    static void start();
++    /* Дописывает последние строки (панель, плашка, конец сеанса) и
++       останавливает поток. Вызывается из main() после разрушения окна. */
++    static void stop();
++
++    static void touch(int x, int y, const QString& action, qint64 durMs,
++                      const QString& note = QString());
++    static void keyEvent(int code, const QString& action, bool screenOff, bool handled);
++    /* outcome: 1 — выполнено, 0 — заведомо не выполнено, -1 — исход придёт
++       позже отдельным событием (record/setting). При -1 поля ok в строке нет. */
++    static void action(const QString& name, int outcome);
++    static void setting(const QString& key, const QString& from, const QString& to,
++                        bool ok, int touches);
++    static void record(const QString& what, const QString& reason = QString());
++
++    /* Панель: открытие, закрытие, счёт касаний с момента открытия. Счёт нужен
++       событию setting: ответ камеры приходит, когда панель уже закрыта. */
++    static void sheetOpened(const QString& name, const QString& layout, const QString& field);
++    /* Сменить вид открытой панели, не закрывая её: список настроек переходит в
++       выбор значения, а панель остаётся той же. */
++    static void sheetContext(const QString& layout, const QString& field);
++    static void sheetClosed();
++    static void touchCounted();
++    static int sheetTouches();
++
++    /* Состояние и плашка пишутся по ИЗМЕНЕНИЮ, а не по кадру: noteState зовут
++       на каждой отрисовке, но строку она даёт только когда что-то поменялось. */
++    static void noteState(const char* link, bool recording, bool videoMode, bool screenOn);
++    static void noteWarning(const QString& text);
++
++private:
++    UsageLog();
++    ~UsageLog();
++    UsageLog(const UsageLog&) = delete;
++    UsageLog& operator=(const UsageLog&) = delete;
++
++    void enqueue(const QString& ev, const QJsonObject& fields);
++    void writerLoop();
++
++    static UsageLog* s_instance;
++
++    QElapsedTimer m_clock;
++    QThread* m_thread = nullptr;
++
++    /* Очередь GUI-поток → поток записи. Замок держится только на append, без
++       единого обращения к файлу. */
++    QMutex m_mutex;
++    QWaitCondition m_wake;
++    QVector<QByteArray> m_queue;
++    int m_queuedBytes = 0;
++    bool m_stopRequested = false;
++    qint64 m_dropped = 0;       // сколько строк не влезло в очередь
++
++    /* Только GUI-поток. */
++    bool m_sheetOpen = false;
++    QString m_sheetName;
++    QString m_sheetLayout;
++    QString m_sheetField;
++    QElapsedTimer m_sheetClock;
++    int m_sheetTouches = 0;
++
++    QString m_warningText;
++    QElapsedTimer m_warningClock;
++
++    bool m_stateKnown = false;
++    QByteArray m_lastLink;
++    bool m_lastRecording = false;
++    bool m_lastVideoMode = false;
++    bool m_lastScreenOn = true;
++};
+--- /dev/null
++++ b/app/monitor/UsageLog.cpp
+@@ -0,0 +1,353 @@
++#include "UsageLog.h"
++
++#include <QCoreApplication>
++#include <QDateTime>
++#include <QDebug>
++#include <QFile>
++#include <QJsonDocument>
++#include <QJsonObject>
++#include <QMutexLocker>
++#include <QThread>
++
++/* Пути заданы заданием. Флаг проверяется один раз при старте: его наличие и
++   есть включатель, содержимое не читается. */
++static const char* FLAG_PATH = "/etc/yi-monitor/usage-log";
++static const char* LOG_PATH = "/var/log/yi-usage.log";
++
++/* Предел одного файла. 2 МиБ — это примерно полтора десятка тысяч строк, а
++   событий в журнале не больше, чем действий человека: отрисовка кадров сюда не
++   попадает. Обоснование на съёмочный день — в отчёте. */
++static const qint64 MAX_FILE_BYTES = 2 * 1024 * 1024;
++
++/* Потолок очереди. При зависшей eMMC события теряются, но память не растёт, а
++   GUI-поток не ждёт: строка не влезла — выходим сразу. */
++static const int MAX_QUEUED_BYTES = 256 * 1024;
++
++/* Такт записи. Раз в секунду — достаточно часто, чтобы при аварийном выключении
++   потерять не больше секунды действий, и достаточно редко, чтобы eMMC не
++   тратила ресурс на строку за строкой. */
++static const int FLUSH_MS = 1000;
++
++UsageLog* UsageLog::s_instance = nullptr;
++
++UsageLog::UsageLog() = default;
++UsageLog::~UsageLog() = default;
++
++void UsageLog::start() {
++    if (s_instance)
++        return;
++    /* Нет флага — нет журнала. Ни файла, ни каталога не создаём. */
++    if (!QFile::exists(QString::fromLatin1(FLAG_PATH)))
++        return;
++
++    s_instance = new UsageLog;
++    s_instance->m_clock.start();
++
++    UsageLog* self = s_instance;
++    s_instance->m_thread = QThread::create([self]() { self->writerLoop(); });
++    s_instance->m_thread->start();
++
++    QJsonObject f;
++    f.insert(QStringLiteral("what"), QStringLiteral("start"));
++    /* Своей константы версии в проекте нет (см. отчёт), поэтому пишем то, что
++       действительно известно: applicationVersion() и время сборки бинарника. */
++    f.insert(QStringLiteral("version"), QCoreApplication::applicationVersion());
++    f.insert(QStringLiteral("build"), QString::fromLatin1(__DATE__ " " __TIME__));
++    s_instance->enqueue(QStringLiteral("session"), f);
++}
++
++void UsageLog::stop() {
++    if (!s_instance)
++        return;
++
++    /* Панель и плашка могли остаться открытыми: закрываем их ДО конца сеанса,
++       иначе их длительности в журнале не будет вовсе. */
++    sheetClosed();
++    noteWarning(QString());
++
++    QJsonObject f;
++    f.insert(QStringLiteral("what"), QStringLiteral("stop"));
++    f.insert(QStringLiteral("uptime_ms"), double(s_instance->m_clock.elapsed()));
++    if (s_instance->m_dropped > 0)
++        f.insert(QStringLiteral("dropped"), double(s_instance->m_dropped));
++    s_instance->enqueue(QStringLiteral("session"), f);
++
++    {
++        QMutexLocker<QMutex> lock(&s_instance->m_mutex);
++        s_instance->m_stopRequested = true;
++        s_instance->m_wake.wakeAll();
++    }
++    QThread* t = s_instance->m_thread;
++    s_instance->m_thread = nullptr;
++    if (!t->wait(3000)) {
++        /* eMMC зависла: ждать её на выходе нельзя, а убивать поток посреди
++           write() опаснее, чем не дописать хвост. Процесс всё равно
++           завершается, поэтому поток и журнал оставляем как есть. */
++        qWarning("поток журнала не остановился за 3 с — хвост мог не записаться");
++        s_instance = nullptr;
++        return;
++    }
++    delete t;
++    delete s_instance;
++    s_instance = nullptr;
++}
++
++void UsageLog::enqueue(const QString& ev, const QJsonObject& fields) {
++    /* JSON собирается ДО замка: под ним остаётся только append. */
++    QJsonObject o = fields;
++    o.insert(QStringLiteral("t"), double(m_clock.elapsed()));
++    o.insert(QStringLiteral("wall"),
++             QDateTime::currentDateTime().toString(Qt::ISODateWithMs));
++    o.insert(QStringLiteral("ev"), ev);
++    const QByteArray line = QJsonDocument(o).toJson(QJsonDocument::Compact) + '\n';
++
++    QMutexLocker<QMutex> lock(&m_mutex);
++    if (m_queuedBytes + line.size() > MAX_QUEUED_BYTES) {
++        ++m_dropped;
++        return;
++    }
++    m_queue.append(line);
++    m_queuedBytes += line.size();
++    // Поток не будим: он сам просыпается раз в секунду и забирает очередь целиком.
++}
++
++void UsageLog::writerLoop() {
++    QFile file(QString::fromLatin1(LOG_PATH));
++    bool isOpen = false;
++    qint64 size = 0;
++
++    for (;;) {
++        QVector<QByteArray> batch;
++        {
++            QMutexLocker<QMutex> lock(&m_mutex);
++            if (m_queue.isEmpty() && !m_stopRequested)
++                m_wake.wait(&m_mutex, FLUSH_MS);
++            if (m_stopRequested && m_queue.isEmpty())
++                break;
++            batch.swap(m_queue);
++            m_queuedBytes = 0;
++        }
++
++        if (!isOpen) {
++            isOpen = file.open(QIODevice::WriteOnly | QIODevice::Append);
++            if (!isOpen)
++                continue;       // нет прав/каталога: пакет теряем, повтор через секунду
++            size = file.size();
++        }
++
++        for (const QByteArray& line : batch) {
++            if (size + line.size() > MAX_FILE_BYTES) {
++                /* Ротация целиком здесь, в потоке записи: GUI о ней не знает. */
++                file.close();
++                const QString path = QString::fromLatin1(LOG_PATH);
++                const QString rotated = path + QStringLiteral(".1");
++                QFile::remove(rotated);     // старая половина перезаписывается
++                if (QFile::rename(path, rotated)) {
++                    isOpen = file.open(QIODevice::WriteOnly | QIODevice::Append);
++                } else {
++                    /* Переименовать не вышло (каталог только на чтение и т.п.):
++                       предел важнее прошлой половины, обрезаем на месте. */
++                    isOpen = file.open(QIODevice::WriteOnly | QIODevice::Truncate);
++                }
++                if (!isOpen)
++                    break;
++                size = file.size();
++            }
++            if (file.write(line) != line.size()) {
++                /* Диск полон или eMMC не отвечает. Хвост пакета теряем, файл
++                   закрываем: следующая попытка — на следующем витке, через
++                   секунду. GUI-поток об этом не узнает и не ждёт. */
++                file.close();
++                isOpen = false;
++                break;
++            }
++            size += line.size();
++        }
++        if (isOpen)
++            file.flush();
++    }
++
++    if (file.isOpen())
++        file.close();
++}
++
++void UsageLog::touch(int x, int y, const QString& action, qint64 durMs,
++                     const QString& note) {
++    if (!s_instance)
++        return;
++    QJsonObject f;
++    f.insert(QStringLiteral("x"), x);
++    f.insert(QStringLiteral("y"), y);
++    f.insert(QStringLiteral("action"), action);
++    f.insert(QStringLiteral("dur_ms"), double(durMs));
++    if (!note.isEmpty())
++        f.insert(QStringLiteral("note"), note);
++    s_instance->enqueue(QStringLiteral("touch"), f);
++}
++
++void UsageLog::keyEvent(int code, const QString& action, bool screenOff, bool handled) {
++    if (!s_instance)
++        return;
++    QJsonObject f;
++    f.insert(QStringLiteral("code"), code);
++    f.insert(QStringLiteral("action"), action);
++    f.insert(QStringLiteral("screen_off"), screenOff);
++    f.insert(QStringLiteral("handled"), handled);
++    s_instance->enqueue(QStringLiteral("key"), f);
++}
++
++void UsageLog::action(const QString& name, int outcome) {
++    if (!s_instance)
++        return;
++    QJsonObject f;
++    f.insert(QStringLiteral("name"), name);
++    if (outcome >= 0)
++        f.insert(QStringLiteral("ok"), outcome > 0);
++    s_instance->enqueue(QStringLiteral("action"), f);
++}
++
++void UsageLog::setting(const QString& key, const QString& from, const QString& to,
++                       bool ok, int touches) {
++    if (!s_instance)
++        return;
++    QJsonObject f;
++    f.insert(QStringLiteral("key"), key);
++    f.insert(QStringLiteral("from"), from);
++    f.insert(QStringLiteral("to"), to);
++    f.insert(QStringLiteral("ok"), ok);
++    f.insert(QStringLiteral("touches"), touches);
++    s_instance->enqueue(QStringLiteral("setting"), f);
++}
++
++void UsageLog::record(const QString& what, const QString& reason) {
++    if (!s_instance)
++        return;
++    QJsonObject f;
++    f.insert(QStringLiteral("what"), what);
++    if (!reason.isEmpty())
++        f.insert(QStringLiteral("reason"), reason);
++    s_instance->enqueue(QStringLiteral("record"), f);
++}
++
++void UsageLog::sheetOpened(const QString& name, const QString& layout,
++                           const QString& field) {
++    if (!s_instance)
++        return;
++    /* Панель сменилась, не закрывшись (например, из настроек сразу в файлы):
++       прежнюю закрываем здесь, иначе её длительность потеряется. */
++    if (s_instance->m_sheetOpen)
++        sheetClosed();
++
++    s_instance->m_sheetOpen = true;
++    s_instance->m_sheetName = name;
++    s_instance->m_sheetLayout = layout;
++    s_instance->m_sheetField = field;
++    s_instance->m_sheetTouches = 0;
++    s_instance->m_sheetClock.start();
++
++    QJsonObject f;
++    f.insert(QStringLiteral("what"), QStringLiteral("open"));
++    f.insert(QStringLiteral("name"), name);
++    f.insert(QStringLiteral("layout"), layout);
++    if (!field.isEmpty())
++        f.insert(QStringLiteral("field"), field);
++    s_instance->enqueue(QStringLiteral("sheet"), f);
++}
++
++void UsageLog::sheetContext(const QString& layout, const QString& field) {
++    if (!s_instance || !s_instance->m_sheetOpen)
++        return;
++    s_instance->m_sheetLayout = layout;
++    s_instance->m_sheetField = field;
++}
++
++void UsageLog::sheetClosed() {
++    if (!s_instance || !s_instance->m_sheetOpen)
++        return;
++    const qint64 dur = s_instance->m_sheetClock.elapsed();
++    s_instance->m_sheetOpen = false;
++
++    QJsonObject f;
++    f.insert(QStringLiteral("what"), QStringLiteral("close"));
++    f.insert(QStringLiteral("name"), s_instance->m_sheetName);
++    f.insert(QStringLiteral("layout"), s_instance->m_sheetLayout);
++    if (!s_instance->m_sheetField.isEmpty())
++        f.insert(QStringLiteral("field"), s_instance->m_sheetField);
++    f.insert(QStringLiteral("dur_ms"), double(dur));
++    s_instance->enqueue(QStringLiteral("sheet"), f);
++}
++
++void UsageLog::touchCounted() {
++    if (s_instance && s_instance->m_sheetOpen)
++        ++s_instance->m_sheetTouches;
++}
++
++int UsageLog::sheetTouches() {
++    return (s_instance && s_instance->m_sheetOpen) ? s_instance->m_sheetTouches : 0;
++}
++
++void UsageLog::noteState(const char* link, bool recording, bool videoMode,
++                         bool screenOn) {
++    if (!s_instance)
++        return;
++    UsageLog* u = s_instance;
++    if (!u->m_stateKnown) {
++        /* Первый кадр — это точка отсчёта, а не событие: состояние на старте
++           описывает session start. */
++        u->m_lastLink = link;
++        u->m_lastRecording = recording;
++        u->m_lastVideoMode = videoMode;
++        u->m_lastScreenOn = screenOn;
++        u->m_stateKnown = true;
++        return;
++    }
++
++    auto changed = [u](const char* what, const QString& value) {
++        QJsonObject f;
++        f.insert(QStringLiteral("what"), QString::fromLatin1(what));
++        f.insert(QStringLiteral("value"), value);
++        u->enqueue(QStringLiteral("state"), f);
++    };
++    if (u->m_lastLink != link) {
++        changed("link", QString::fromLatin1(link));
++        u->m_lastLink = link;
++    }
++    if (recording != u->m_lastRecording) {
++        changed("recording", recording ? QStringLiteral("on") : QStringLiteral("off"));
++        u->m_lastRecording = recording;
++    }
++    if (videoMode != u->m_lastVideoMode) {
++        changed("mode", videoMode ? QStringLiteral("video") : QStringLiteral("photo"));
++        u->m_lastVideoMode = videoMode;
++    }
++    if (screenOn != u->m_lastScreenOn) {
++        changed("screen", screenOn ? QStringLiteral("on") : QStringLiteral("off"));
++        u->m_lastScreenOn = screenOn;
++    }
++}
++
++void UsageLog::noteWarning(const QString& text) {
++    if (!s_instance)
++        return;
++    UsageLog* u = s_instance;
++    if (text == u->m_warningText)
++        return;
++
++    /* Прежняя плашка уходит — показываем, сколько она провисела. Это же
++       закрывает случай «одна плашка заменила другую». */
++    if (!u->m_warningText.isEmpty()) {
++        QJsonObject h;
++        h.insert(QStringLiteral("what"), QStringLiteral("hide"));
++        h.insert(QStringLiteral("text"), u->m_warningText);
++        h.insert(QStringLiteral("dur_ms"), double(u->m_warningClock.elapsed()));
++        u->enqueue(QStringLiteral("warning"), h);
++    }
++    u->m_warningText = text;
++    if (!text.isEmpty()) {
++        u->m_warningClock.start();
++        QJsonObject s;
++        s.insert(QStringLiteral("what"), QStringLiteral("show"));
++        s.insert(QStringLiteral("text"), text);
++        u->enqueue(QStringLiteral("warning"), s);
++    }
++}
+--- a/app/monitor/MonitorWindow.h
++++ b/app/monitor/MonitorWindow.h
+@@ -33,6 +33,7 @@
+     void exposeEvent(QExposeEvent* event) override;
+     void touchEvent(QTouchEvent* event) override;
+     void mousePressEvent(QMouseEvent* event) override;
++    void mouseReleaseEvent(QMouseEvent* event) override;
+     void render();
+ 
+ private slots:
+@@ -94,6 +95,14 @@
+     QPointF logicalToNdc(double lx, double ly) const;
+     QPointF screenToLogical(const QPointF& screen) const;
+ 
++    /* Журнал действий оператора. Длительность касания известна только по
++       отпусканию, а раскладка реагирует на нажатие: поэтому нажатие
++       запоминаем здесь, а строку пишем в endTouchLog(). На поведение это не
++       влияет — ветка отпускания больше ничего не делает. */
++    void beginTouchLog(const QPointF& logical, UiAction action,
++                       const QString& note = QString());
++    void endTouchLog();
++
+     QOpenGLContext* m_context;
+     QOpenGLShaderProgram* m_program;
+     QOpenGLShaderProgram* m_blitProgram = nullptr;  // наложение слоя оформления
+@@ -202,6 +211,11 @@
+        ответа; HTTP-очередь камеры сохраняет порядок, и ответы приходят в том же
+        порядке. commandDone приносит только имя команды — значение берём отсюда. */
+     QQueue<QPair<QString, QString>> m_settingInFlight;
++    /* Снимок для журнала: (старое значение, касаний с открытия панели) на
++       момент выбора. Ответ камеры приходит позже, а панель к тому времени уже
++       закрыта — восстановить эти числа из состояния было бы нечем. Очередь
++       идёт параллельно m_settingInFlight: ответы приходят в том же порядке. */
++    QQueue<QPair<QString, int>> m_settingLog;
+     /* Настройка, которая ещё не подтверждена камерой: поле → показать значение.
+        Сюда попадает выбор, на который за 3 с не пришёл ответ с ok, и ImageAspect
+        (эту настройку камера не отражает в заголовке в принципе). В m_settings
+@@ -232,6 +246,13 @@
+     bool m_screenOn = true;
+     int m_savedBrightness = 128;
+ 
++    /* Касание, ещё не попавшее в журнал: ждём отпускания, чтобы знать
++       длительность. Невалидный m_touchClock — касания в работе нет. */
++    QElapsedTimer m_touchClock;
++    QPointF m_touchPoint;
++    UiAction m_touchAction = UiAction::None;
++    QString m_touchNote;
++
+     /* Ожидание закрытия сеанса перед отключением сети камеры. Выставляется по
+        «Disconnect», снимается, когда CameraControl::sessionClosed подтвердил,
+        что команды освобождения слота отработали (или сработала страховка). */
+--- a/app/monitor/MonitorWindow.cpp
++++ b/app/monitor/MonitorWindow.cpp
+@@ -19,6 +19,7 @@
+ #include <QJsonObject>
+ #include <QVector2D>
+ #include <turbojpeg.h>
++#include "UsageLog.h"
+ 
+ /* 4:3 — состояние по умолчанию, и камера в заголовке потока всегда сообщает
+    именно его. «unconfirmed» имеет смысл только для выбранного кропа: там
+@@ -143,6 +144,8 @@
+         qWarning("%s", qPrintable(why));
+         /* Сеанс потерян — запись больше никем не подтверждена. Без этого REC,
+            таймер и номер клипа продолжали бы идти на несуществующей записи. */
++        if (m_uiState.recording)
++            UsageLog::record("self-stop", "session-failed");
+         m_uiState.recording = false;
+         m_uiState.recordingSeconds = 0;
+         m_uiState.recordingClip = 0;
+@@ -385,6 +388,10 @@
+     m_recTimer->stop();
+ 
+     // Первым делом отпускаем слот у камеры, пока сеть ещё жива.
++    /* Запись, оборванная выходом, — тоже конец записи: без этой строки в
++       журнале не видно, чем закончился последний клип. */
++    if (m_uiState.recording)
++        UsageLog::record("stop", "exit");
+     if (m_camera)
+         m_camera->releaseSessionBlocking(m_uiState.recording);
+     /* quit() останавливает цикл событий, а у приёмника его нет: он крутит
+@@ -613,10 +620,16 @@
+             qWarning("ответ %s не совпал с очередью настроек (%s) — сопоставление сброшено",
+                      qPrintable(command), qPrintable(m_settingInFlight.head().first));
+             m_settingInFlight.clear();
++            m_settingLog.clear();
+         }
+         return;
+     }
++    /* Пара из очереди — снимок, сделанный при выборе значения: старое значение
++       нужно журналу, потому что ниже m_settings его уже заменит новое. */
+     const QString value = m_settingInFlight.dequeue().second;
++    const QPair<QString, int> logged =
++            m_settingLog.isEmpty() ? QPair<QString, int>(QString(), 0)
++                                   : m_settingLog.dequeue();
+     if (m_settingsPending.value(field) == value)
+         m_settingsPending.remove(field);
+ 
+@@ -655,6 +668,10 @@
+             m_settingsUnconfirmed.insert(field, value);
+     }
+ 
++    /* Смена настройки пишется ЗДЕСЬ, а не при нажатии: только тут известен
++       ответ камеры. Отказ — тоже смена (её не приняли), просто ok=false. */
++    UsageLog::setting(field, logged.first, value, ok, logged.second);
++
+     if (m_uiState.sheet == UiSheet::Settings && m_uiState.sheetLayout == SheetLayout::List)
+         refreshSettingsSheet();
+     if (isExposed())
+@@ -762,7 +779,9 @@
+     return LinkState::Off;
+ }
+ 
+-static QString stateWord(ConnState st) {
++/* Ключ состояния для журнала: та же таблица, но без QString — stateKey зовут
++   на каждой отрисовке, а строка нужна только когда состояние изменилось. */
++static const char* stateKey(ConnState st) {
+     switch (st) {
+         case ConnState::Disconnected:  return "disconnected";
+         case ConnState::Pairing:       return "pairing";
+@@ -774,7 +793,12 @@
+     return "";
+ }
+ 
++static QString stateWord(ConnState st) {
++    return QString::fromLatin1(stateKey(st));
++}
++
+ void MonitorWindow::openConnectionSheet() {
++    UsageLog::sheetOpened("connection", "list", QString());
+     m_uiState.sheet = UiSheet::Connection;
+     m_uiState.sheetNote.clear();
+     refreshConnectionSheet();
+@@ -812,6 +836,9 @@
+    полей состояния, и забытое при закрытии всплывало бы в следующей открытой
+    (например, страница выбора значения — в списке настроек). */
+ void MonitorWindow::closeSheet() {
++    /* Единственный выход из панели: длительность считается здесь, а не в
++       нескольких местах, которые её закрывают. */
++    UsageLog::sheetClosed();
+     m_uiState.sheet = UiSheet::None;
+     m_uiState.sheetRows.clear();
+     m_uiState.sheetLayout = SheetLayout::List;
+@@ -852,6 +879,13 @@
+                 const QString value = m_uiState.sheetRows[index].label;
+                 const QString field = m_valueField;
+ 
++                /* Снимок для журнала: старое значение и число касаний внутри
++                   панели. Камера ответит позже, когда панель уже закроется. */
++                QString oldValue = m_settings.value(field, QString());
++                if (field == "ImageAspect" && !m_aspectChosen.isEmpty())
++                    oldValue = m_aspectChosen;   // камера всегда отдаёт 4:3
++                m_settingLog.enqueue(QPair<QString, int>(oldValue, UsageLog::sheetTouches()));
++
+                 m_settingsPending.insert(field, value);
+                 /* Имя команды уникально для настройки — по нему в
+                    onCameraCommandDone находим поле и значение; значение
+@@ -900,7 +934,13 @@
+         /* Первая строка — переключатель прибора (см. refreshSettingsSheet),
+            поэтому настройки камеры смещены на единицу. */
+         if (index == 0) {
++            const bool wasAutoRestart = m_autoRestartClip;
+             m_autoRestartClip = !m_autoRestartClip;
++            /* Настройка самого прибора, камеру не спрашиваем: ok=true здесь
++               значит «применено», а не «камера ответила 200». */
++            UsageLog::setting("autoRestartClip", wasAutoRestart ? "ON" : "OFF",
++                              m_autoRestartClip ? "ON" : "OFF", true,
++                              UsageLog::sheetTouches());
+             qInfo("автопродолжение записи: %s", m_autoRestartClip ? "включено" : "выключено");
+             if (!m_autoRestartClip)
+                 m_recordingLimitSec = 0;    // текущую запись больше не трогаем
+@@ -936,6 +976,8 @@
+                фиксированные 1.5 с: команды могут стоять в HTTP-очереди дольше. */
+             m_camera->setAutoConnect(false);
+             m_leaveCameraPending = true;
++            if (m_uiState.recording)
++                UsageLog::record("stop", "disconnect");
+             m_camera->stopSession(m_uiState.recording);
+             m_uiState.recording = false;
+             /* Страховка: если подтверждение почему-то не придёт (команда
+@@ -1075,6 +1117,7 @@
+             if (m_fastWhileRecording >= 2) {
+                 qCritical("камера прекратила запись сама: поток вернулся к %d к/с",
+                           m_intakeFps);
++                UsageLog::record("self-stop", "fps");
+                 m_uiState.recording = false;
+                 m_recordingLimitSec = 0;
+                 m_slowWhileRecording = 0;
+@@ -1107,6 +1150,7 @@
+             m_camera->startRecording([this](bool ok, const QString& body) {
+                 m_recordCmdInFlight = false;
+                 if (ok) {
++                    UsageLog::record("auto-restart");
+                     m_uiState.recordingClip++;
+                     m_recordingClock.restart();
+                     m_uiState.recordingSeconds = 0;
+@@ -1118,6 +1162,7 @@
+                        по-прежнему REC и бегущий таймер, оператор снимает в
+                        пустоту и узнает об этом дома. */
+                     qCritical("перезапуск записи НЕ УДАЛСЯ: %s", qPrintable(body.left(120)));
++                    UsageLog::record("restart-failed");
+                     m_uiState.recording = false;
+                     m_recordingLimitSec = 0;
+                     m_uiState.warning = "RECORDING STOPPED - restart failed";
+@@ -1174,6 +1219,113 @@
+ static const int KEY_CAP_MIDDLE = 59;
+ static const int KEY_CAP_BOTTOM = 125;
+ 
++/* Какая кнопка какое действие вызывает. Вынесено отдельно, потому что журналу
++   нужно ровно то же соответствие, что и обработчику: код без действия и
++   действие без кода в журнале одинаково бесполезны.
++   Громкость переключает режим съёмки двумя раздельными кнопками, а не одной по
++   кругу: вслепую, не глядя на экран, «вверх — фото, вниз — видео» однозначно,
++   а переключатель по кругу требует смотреть. */
++static UiAction keyAction(int code) {
++    switch (code) {
++        case KEY_VOLUMEUP:   return UiAction::ModePhoto;
++        case KEY_VOLUMEDOWN: return UiAction::ModeVideo;
++        case KEY_CAP_TOP:    return UiAction::Shutter;
++        case KEY_CAP_MIDDLE: return UiAction::Settings;
++        case KEY_CAP_BOTTOM: return UiAction::Files;
++        default:             return UiAction::None;
++    }
++}
++
++/* Имя UiAction для журнала — латиницей и ровно как в перечислении, чтобы
++   строки журнала считались без словаря. actionName() ниже для этого не
++   годится: она по-русски и только для сообщений в системный журнал. */
++static const char* actionKey(UiAction a) {
++    switch (a) {
++        case UiAction::FieldTips:       return "FieldTips";
++        case UiAction::Peaking:         return "Peaking";
++        case UiAction::Zebra:           return "Zebra";
++        case UiAction::FalseColor:      return "FalseColor";
++        case UiAction::Crop:            return "Crop";
++        case UiAction::Thirds:          return "Thirds";
++        case UiAction::Diagonals:       return "Diagonals";
++        case UiAction::Shutter:         return "Shutter";
++        case UiAction::Settings:        return "Settings";
++        case UiAction::Files:           return "Files";
++        case UiAction::ModePhoto:       return "ModePhoto";
++        case UiAction::ModeVideo:       return "ModeVideo";
++        case UiAction::QuickIso:        return "QuickIso";
++        case UiAction::QuickShutter:    return "QuickShutter";
++        case UiAction::QuickWb:         return "QuickWb";
++        case UiAction::OpenConnection:  return "OpenConnection";
++        case UiAction::SheetClose:      return "SheetClose";
++        case UiAction::ConnectBle:      return "ConnectBle";
++        case UiAction::ConnectDirect:   return "ConnectDirect";
++        case UiAction::Disconnect:      return "Disconnect";
++        case UiAction::ResetConnection: return "ResetConnection";
++        case UiAction::SheetRow0:       return "SheetRow0";
++        case UiAction::SheetRow1:       return "SheetRow1";
++        case UiAction::SheetRow2:       return "SheetRow2";
++        case UiAction::SheetRow3:       return "SheetRow3";
++        case UiAction::SheetRow4:       return "SheetRow4";
++        case UiAction::SheetRow5:       return "SheetRow5";
++        case UiAction::SheetRow6:       return "SheetRow6";
++        case UiAction::SheetRow7:       return "SheetRow7";
++        case UiAction::SheetRow8:       return "SheetRow8";
++        case UiAction::SheetRow9:       return "SheetRow9";
++        case UiAction::SheetRow10:      return "SheetRow10";
++        case UiAction::SheetRow11:      return "SheetRow11";
++        case UiAction::SheetRow12:      return "SheetRow12";
++        case UiAction::SheetRow13:      return "SheetRow13";
++        case UiAction::SheetRow14:      return "SheetRow14";
++        case UiAction::SheetRow15:      return "SheetRow15";
++        case UiAction::SheetRow16:      return "SheetRow16";
++        case UiAction::SheetRow17:      return "SheetRow17";
++        case UiAction::SheetRow18:      return "SheetRow18";
++        case UiAction::SheetRow19:      return "SheetRow19";
++        case UiAction::SheetRow20:      return "SheetRow20";
++        case UiAction::SheetRow21:      return "SheetRow21";
++        case UiAction::SheetRow22:      return "SheetRow22";
++        case UiAction::SheetRow23:      return "SheetRow23";
++        case UiAction::SheetPrevPage:   return "SheetPrevPage";
++        case UiAction::SheetNextPage:   return "SheetNextPage";
++        case UiAction::SheetBack:       return "SheetBack";
++        case UiAction::None:            return "none";
++    }
++    return "none";
++}
++
++/* Исход действия, известный СРАЗУ: 1 — выполнено, 0 — заведомо не выполнено,
++   -1 — исход придёт позже отдельным событием (record/setting). */
++static int actionOutcome(UiAction a) {
++    if (a >= UiAction::SheetRow0 && a <= UiAction::SheetRow23)
++        return -1;          // настройка и удаление подтверждаются камерой
++    switch (a) {
++        case UiAction::Peaking:
++        case UiAction::Zebra:
++        case UiAction::FalseColor:
++        case UiAction::Crop:
++        case UiAction::Thirds:
++        case UiAction::Diagonals:
++        case UiAction::ModePhoto:
++        case UiAction::ModeVideo:
++        case UiAction::OpenConnection:
++        case UiAction::Settings:
++        case UiAction::Files:
++        case UiAction::QuickIso:
++        case UiAction::QuickShutter:
++        case UiAction::QuickWb:
++        case UiAction::SheetBack:
++        case UiAction::SheetPrevPage:
++        case UiAction::SheetNextPage:
++        case UiAction::SheetClose:
++            return 1;
++        case UiAction::FieldTips:
++            return 0;       // кнопка есть, подсказок нет: «выполнено» будет ложью
++        default:
++            return -1;      // спуск, строки панели, подключение
++    }
++}
++
+ void MonitorWindow::openHardwareKeys() {
+     for (const char* path : {"/dev/input/event0", "/dev/input/event1",
+                              "/dev/input/event2", "/dev/input/event3"}) {
+@@ -1199,6 +1351,10 @@
+ 
+         if (ev.code == KEY_POWER) {
+             if (ev.value == 1) {
++                /* У питания действие не UiAction: короткое и долгое нажатие
++                   различаются по отпусканию. В журнале остаются код и состояние
++                   экрана, а результат — событием state. */
++                UsageLog::keyEvent(ev.code, QStringLiteral("none"), !m_screenOn, true);
+                 /* Отсчёт идёт ПОКА КНОПКА ЗАЖАТА, а не после отпускания:
+                    иначе непонятно, сколько ещё держать и понял ли прибор
+                    команду. Порог 1.5 с — меньше легко нажать случайно в поле,
+@@ -1221,6 +1377,13 @@
+ 
+         if (ev.value != 1)      // остальные кнопки — только по нажатию
+             continue;
++
++        /* Журнал пишется ДО проверки экрана: «нажали при погашенном» — тот
++           самый факт, ради которого в событии есть screen_off. */
++        const UiAction ka = keyAction(ev.code);
++        UsageLog::keyEvent(ev.code, QString::fromLatin1(actionKey(ka)),
++                           !m_screenOn, m_screenOn && ka != UiAction::None);
++
+         /* ЭКРАН ПОГАШЕН — ЗНАЧИТ ЗАБЛОКИРОВАН. Ни сенсорные клавиши, ни
+            громкость его не будят и ничего не делают: прибор в это время висит
+            на камере или лежит в сумке, и случайное касание не должно ни
+@@ -1231,18 +1394,10 @@
+         if (!m_screenOn)
+             continue;
+ 
+-        switch (ev.code) {
+-            /* Громкость переключает режим съёмки. Не одной кнопкой по кругу, а
+-               двумя раздельно: вслепую, не глядя на экран, «вверх — фото, вниз —
+-               видео» однозначно, а переключатель по кругу требует смотреть. */
+-            case KEY_VOLUMEUP:   handleAction(UiAction::ModePhoto); break;
+-            case KEY_VOLUMEDOWN: handleAction(UiAction::ModeVideo); break;
+-
+-            case KEY_CAP_TOP:    handleAction(UiAction::Shutter); break;
+-            case KEY_CAP_MIDDLE: handleAction(UiAction::Settings); break;
+-            case KEY_CAP_BOTTOM: handleAction(UiAction::Files); break;
+-            default: break;
+-        }
++        /* Соответствие «код → действие» одно на журнал и на обработчик: две
++           копии таблицы однажды разошлись бы. */
++        if (ka != UiAction::None)
++            handleAction(ka);
+     }
+ }
+ 
+@@ -1264,6 +1419,10 @@
+     }
+     m_screenOn = on;
+     qInfo("экран %s", on ? "включён" : "погашен");
++    /* Журнал: погашение экрана не вызывает render(), поэтому состояние пишем
++       здесь, не дожидаясь следующего кадра. */
++    UsageLog::noteState(stateKey(m_camera->state()), m_uiState.recording,
++                        m_uiState.videoMode, m_screenOn);
+     if (on && isExposed())
+         render();
+ }
+@@ -1292,6 +1451,7 @@
+ // ─────────────────────────── файлы на карте ───────────────────────────
+ 
+ void MonitorWindow::openFilesSheet() {
++    UsageLog::sheetOpened("files", "grid", QString());
+     m_uiState.sheet = UiSheet::Files;
+     m_uiState.sheetLayout = SheetLayout::Grid;
+     m_uiState.sheetPage = 0;
+@@ -1360,6 +1520,7 @@
+ // ─────────────────────────── настройки камеры ───────────────────────────
+ 
+ void MonitorWindow::openSettingsSheet() {
++    UsageLog::sheetOpened("settings", "list", QString());
+     m_uiState.sheet = UiSheet::Settings;
+     m_uiState.sheetLayout = SheetLayout::List;
+     m_uiState.sheetPage = 0;
+@@ -1419,6 +1580,12 @@
+ void MonitorWindow::openValueSheet(const QString& field) {
+     /* Панель может быть ещё закрыта: сюда приходят и быстрые настройки прямо с
+        кадра, а не только строки из списка. */
++    /* Список настроек и выбор значения — одна панель: открывать её заново,
++       когда оператор просто выбрал строку, значило бы разрезать её время. */
++    if (m_uiState.sheet != UiSheet::Settings)
++        UsageLog::sheetOpened("settings", "grid", field);
++    else
++        UsageLog::sheetContext("grid", field);
+     m_uiState.sheet = UiSheet::Settings;
+     m_valueField = field;
+     m_uiState.sheetLayout = SheetLayout::Grid;
+@@ -1468,49 +1635,93 @@
+ // ─────────────────────────── касания ───────────────────────────
+ 
+ void MonitorWindow::mousePressEvent(QMouseEvent* event) {
+-    if (!m_screenOn)
++    const QPointF lg = screenToLogical(event->position());
++    if (!m_screenOn) {
++        beginTouchLog(lg, UiAction::None, "screen-off");
+         return;
++    }
++    UsageLog::touchCounted();
+     if (!m_uiState.review.isNull()) {        // то же, что и для касания
++        beginTouchLog(lg, UiAction::None, "review");
+         m_uiState.review = QImage();
+         if (isExposed())
+             render();
+         return;
+     }
+-    const QPointF lg = screenToLogical(event->position());
+     qInfo("нажатие: экран %.0f,%.0f -> раскладка %.0f,%.0f",
+           event->position().x(), event->position().y(), lg.x(), lg.y());
+-    handleAction(m_ui.hit(lg, m_uiState));
++    const UiAction a = m_ui.hit(lg, m_uiState);
++    beginTouchLog(lg, a);
++    handleAction(a);
+ }
+ 
++void MonitorWindow::mouseReleaseEvent(QMouseEvent*) {
++    endTouchLog();
++}
++
+ void MonitorWindow::touchEvent(QTouchEvent* event) {
+-    /* Заблокированный экран касаний не принимает вовсе — см. разбор в
+-       onKeyEvent. Разблокировка только кнопкой питания. */
+-    if (!m_screenOn)
+-        return;
+     // touchPoints() в Qt6 объявлено устаревшим, points() — замена.
+     if (event->points().isEmpty())
+         return;
+     const QEventPoint& p = event->points().first();
++    /* Отпускание нужно только журналу: до него длительность касания неизвестна.
++       Ветка ничего, кроме записи, не делает, поэтому поведение не меняется. */
++    if (p.state() == QEventPoint::Released) {
++        endTouchLog();
++        return;
++    }
+     if (p.state() != QEventPoint::Pressed)
+         return;
+ 
++    const QPointF lg = screenToLogical(p.position());
++    /* Касание по погашенному экрану тоже попадает в журнал: «трогали
++       заблокированный прибор» — такой же факт использования. Но в счёт касаний
++       панели оно не идёт: панель в этот момент не работает. */
++    if (!m_screenOn) {
++        beginTouchLog(lg, UiAction::None, "screen-off");
++        return;
++    }
++    UsageLog::touchCounted();
+     /* Пока показан снятый кадр, касание ТОЛЬКО убирает его и дальше не идёт.
+        Иначе нажатие пришлось бы на кнопку, спрятанную под предпросмотром: три
+        секунды — достаточный срок, чтобы попасть в спуск или переключить режим,
+        целясь закрыть картинку. */
+     if (!m_uiState.review.isNull()) {
++        beginTouchLog(lg, UiAction::None, "review");
+         m_uiState.review = QImage();
+         m_haptics.tap();
+         if (isExposed())
+             render();
+         return;
+     }
+-    const QPointF lg = screenToLogical(p.position());
+     qInfo("касание: экран %.0f,%.0f -> раскладка %.0f,%.0f",
+           p.position().x(), p.position().y(), lg.x(), lg.y());
+-    handleAction(m_ui.hit(lg, m_uiState));
++    const UiAction a = m_ui.hit(lg, m_uiState);
++    beginTouchLog(lg, a);
++    handleAction(a);
+ }
+ 
++/* Нажатие запоминается, строка пишется на отпускании: только тогда известна
++   длительность. Промах (UiAction::None) тоже попадает в журнал — по нему видно,
++   сколько касаний уходит в пустое место. */
++void MonitorWindow::beginTouchLog(const QPointF& logical, UiAction action,
++                                  const QString& note) {
++    m_touchClock.start();
++    m_touchPoint = logical;
++    m_touchAction = action;
++    m_touchNote = note;
++}
++
++void MonitorWindow::endTouchLog() {
++    if (!m_touchClock.isValid())
++        return;             // отпускание без нажатия (экран был погашен и т.п.)
++    const qint64 durMs = m_touchClock.elapsed();
++    m_touchClock.invalidate();
++    UsageLog::touch(qRound(m_touchPoint.x()), qRound(m_touchPoint.y()),
++                    QString::fromLatin1(actionKey(m_touchAction)), durMs, m_touchNote);
++    m_touchNote.clear();
++}
++
+ static const char* actionName(UiAction a) {
+     switch (a) {
+         case UiAction::Peaking:    return "пикинг";
+@@ -1546,6 +1757,11 @@
+        должно дождаться человека, а не истечь по таймеру, пока он отвернулся. */
+     if (a != UiAction::None)
+         m_uiState.warning.clear();
++    /* Журнал: действие пишется на отправке. Исход, который камера подтверждает
++       позже, живёт отдельным событием record/setting; здесь ok только там, где
++       результат действительно известен сразу. */
++    if (a != UiAction::None)
++        UsageLog::action(QString::fromLatin1(actionKey(a)), actionOutcome(a));
+     switch (a) {
+         case UiAction::Peaking:    m_uiState.peaking = !m_uiState.peaking; break;
+         case UiAction::Zebra:      m_uiState.zebra = !m_uiState.zebra; break;
+@@ -1602,8 +1818,10 @@
+                             m_recordingLimitSec = m_autoRestartClip
+                                     ? clipLimitFor(m_uiState.videoFormat) : 0.0;
+                         }
++                        UsageLog::record(wasRecording ? "stop" : "start");
+                     } else {
+                         qCritical("команда записи отклонена: %s", qPrintable(body.left(120)));
++                        UsageLog::record(wasRecording ? "stop-failed" : "start-failed");
+                         m_uiState.warning = wasRecording ? "STOP FAILED - camera still recording"
+                                                          : "START FAILED - not recording";
+                     }
+@@ -1643,6 +1861,7 @@
+                 openFilesSheet();
+             break;
+         case UiAction::SheetBack:
++            UsageLog::sheetContext("list", QString());
+             m_uiState.sheetLayout = SheetLayout::List;
+             m_uiState.sheetBack = false;
+             m_uiState.sheetPages = 1;
+@@ -1996,6 +2215,14 @@
+ }
+ 
+ void MonitorWindow::render() {
++    /* Журнал: состояние и плашка сравниваются с прошлым на КАЖДОЙ отрисовке, но
++       строка пишется только при изменении. render() — единственное место, через
++       которое проходят все смены состояния, в том числе случившиеся при
++       погашенном экране: tickRecording зовёт его раз в секунду. */
++    UsageLog::noteState(stateKey(m_camera->state()), m_uiState.recording,
++                        m_uiState.videoMode, m_screenOn);
++    UsageLog::noteWarning(m_uiState.warning);
++
+     if (!isExposed() || !m_context->makeCurrent(this))
+         return;
+     if (!m_screenOn) {
+--- a/app/monitor/main.cpp
++++ b/app/monitor/main.cpp
+@@ -3,6 +3,7 @@
+ #include <csignal>
+ #include "MonitorWindow.h"
+ #include "Splash.h"
++#include "UsageLog.h"
+ 
+ /* По SIGTERM (так нас останавливает OpenRC) выходим ЧЕРЕЗ цикл событий, а не
+    мгновенно: только так успеет отработать освобождение слота у камеры в
+@@ -56,11 +57,21 @@
+     }
+ 
+     QGuiApplication app(argc, argv);
++    /* Журнал включается флагом /etc/yi-monitor/usage-log. Запускаем до окна:
++       первая строка — старт сеанса, и она должна быть раньше первого касания. */
++    UsageLog::start();
+     loadAppFont();
+     std::signal(SIGTERM, onTerm);
+     std::signal(SIGINT, onTerm);
+-    MonitorWindow window;
+-    window.resize(1280, 720);
+-    window.showFullScreen();
+-    return app.exec();
++    int rc = 0;
++    {
++        /* Окно живёт в отдельном блоке: к моменту UsageLog::stop() оно уже
++           отпустило камеру, и сеанс закрывается последней строкой журнала. */
++        MonitorWindow window;
++        window.resize(1280, 720);
++        window.showFullScreen();
++        rc = app.exec();
++    }
++    UsageLog::stop();
++    return rc;
+ }
+--- /dev/null
++++ b/tools/usage_report.py
+@@ -0,0 +1,213 @@
++#!/usr/bin/env python3
++"""Отчёт по журналу действий оператора YI M1.
++
++Читает JSON Lines из /var/log/yi-usage.log (или из путей, переданных
++аргументами) и печатает:
++
++  1. число касаний по действиям;
++  2. смены настроек и число касаний на смену по каждому параметру;
++  3. время на панелях;
++  4. частоту событий записи;
++  5. сколько раз плашка warning висела дольше 10 секунд.
++
++Внешних библиотек не нужно: только стандартная библиотека Python 3.
++
++Если журнал уже ротировался, передайте оба файла — отчёт сшивает их по
++порядку аргументов:
++
++    usage_report.py /var/log/yi-usage.log.1 /var/log/yi-usage.log
++"""
++
++import json
++import sys
++from collections import Counter, defaultdict
++
++DEFAULT_LOG = "/var/log/yi-usage.log"
++WARNING_LONG_MS = 10_000.0
++
++
++def read_events(paths):
++    """Читает все файлы подряд. Битую строку пропускает и считает."""
++    events = []
++    bad = 0
++    for path in paths:
++        try:
++            with open(path, "r", encoding="utf-8", errors="replace") as f:
++                for line in f:
++                    line = line.strip()
++                    if not line:
++                        continue
++                    try:
++                        event = json.loads(line)
++                    except json.JSONDecodeError:
++                        bad += 1
++                        continue
++                    if isinstance(event, dict):
++                        events.append(event)
++                    else:
++                        bad += 1
++        except OSError as exc:
++            print("не удалось прочитать %s: %s" % (path, exc), file=sys.stderr)
++    return events, bad
++
++
++def num(value, default=0.0):
++    if isinstance(value, bool):
++        return default
++    if isinstance(value, (int, float)):
++        return float(value)
++    return default
++
++
++def secs(ms):
++    return "%.1f" % (num(ms) / 1000.0)
++
++
++def main(argv):
++    paths = argv[1:] or [DEFAULT_LOG]
++    events, bad = read_events(paths)
++    if not events:
++        print("В журнале нет ни одной строки: " + ", ".join(paths))
++        return 2
++
++    t_values = [num(e.get("t")) for e in events if "t" in e]
++    sessions = [e for e in events if e.get("ev") == "session"]
++
++    print("Журнал действий оператора YI M1")
++    print("=" * 62)
++    print("Файлы: " + ", ".join(paths))
++    print("Строк: %d, не разобрано: %d" % (len(events), bad))
++    if t_values:
++        print("Период по монотонным часам: %.1f с" % ((max(t_values) - min(t_values)) / 1000.0))
++    for event in sessions:
++        what = event.get("what", "?")
++        if what == "start":
++            print("Сеанс, старт: версия=%r сборка=%r"
++                  % (event.get("version", ""), event.get("build", "")))
++        elif what == "stop":
++            line = "Сеанс, конец: %.1f с" % (num(event.get("uptime_ms")) / 1000.0)
++            if "dropped" in event:
++                line += ", потеряно строк: %d" % int(num(event.get("dropped")))
++            print(line)
++
++    # ── 1. Касания по действиям ───────────────────────────────────────────────
++    touches = [e for e in events if e.get("ev") == "touch"]
++    by_action = Counter(str(e.get("action") or "none") for e in touches)
++    print("\n1. Касания по действиям")
++    print("   %-24s %8s" % ("действие", "касаний"))
++    for action, count in by_action.most_common():
++        print("   %-24s %8d" % (action, count))
++    print("   %-24s %8d" % ("ВСЕГО", len(touches)))
++    misses = by_action.get("none", 0)
++    if touches:
++        print("   промахов (none): %d (%.0f%%)"
++              % (misses, 100.0 * misses / len(touches)))
++    by_note = Counter(str(e.get("note")) for e in touches if e.get("note"))
++    for note, count in by_note.most_common():
++        print("   с пометкой %r: %d" % (note, count))
++
++    # ── 2. Настройки и касания на смену ──────────────────────────────────────
++    settings = [e for e in events if e.get("ev") == "setting"]
++    print("\n2. Смены настроек")
++    groups = defaultdict(list)
++    for event in settings:
++        groups[str(event.get("key") or "?")].append(event)
++    print("   %-18s %7s %7s %7s %7s %7s" %
++          ("параметр", "смен", "ok", "отказ", "кас/см", "касаний"))
++    total_touches = 0
++    for key in sorted(groups, key=lambda k: (-len(groups[k]), k)):
++        rows = groups[key]
++        counts = [int(num(e.get("touches"))) for e in rows]
++        ok = sum(1 for e in rows if e.get("ok") is True)
++        rejected = len(rows) - ok
++        total_touches += sum(counts)
++        average = (sum(counts) / len(counts)) if counts else 0.0
++        print("   %-18s %7d %7d %7d %7.1f %7d" %
++              (key, len(rows), ok, rejected, average, sum(counts)))
++    if settings:
++        print("   %-18s %7d %7s %7s %7.1f %7d" %
++              ("ВСЕГО", len(settings), "", "",
++               total_touches / len(settings), total_touches))
++
++    # ── 3. Время на панелях ──────────────────────────────────────────────────
++    sheets = [e for e in events if e.get("ev") == "sheet"]
++    opens = [e for e in sheets if e.get("what") == "open"]
++    closes = [e for e in sheets if e.get("what") == "close"]
++    print("\n3. Время на панелях")
++    print("   открытий: %d, закрытий: %d" % (len(opens), len(closes)))
++    by_panel = defaultdict(list)
++    for event in closes:
++        by_panel[str(event.get("name") or "?")].append(num(event.get("dur_ms")))
++    print("   %-18s %7s %8s %8s %8s" %
++          ("панель", "раз", "всего,с", "средн,с", "макс,с"))
++    for name in sorted(by_panel, key=lambda k: -sum(by_panel[k])):
++        durations = by_panel[name]
++        print("   %-18s %7d %8s %8s %8s" %
++              (name, len(durations), secs(sum(durations)),
++               secs(sum(durations) / len(durations)), secs(max(durations))))
++    by_field = defaultdict(list)
++    for event in closes:
++        if event.get("field"):
++            by_field[str(event.get("field"))].append(num(event.get("dur_ms")))
++    if by_field:
++        print("   выбор значения (по параметрам):")
++        for field in sorted(by_field, key=lambda k: -sum(by_field[k])):
++            durations = by_field[field]
++            print("   %-18s %7d %8s %8s" %
++                  (field, len(durations), secs(sum(durations)),
++                   secs(sum(durations) / len(durations))))
++    if len(closes) < len(opens):
++        print("   ВНИМАНИЕ: открытий больше, чем закрытий — "
++              "часть панелей осталась открытой на конце журнала.")
++
++    # ── 4. Частота событий записи ────────────────────────────────────────────
++    records = [e for e in events if e.get("ev") == "record"]
++    print("\n4. События записи")
++    span_ms = 0.0
++    for event in sessions:
++        if event.get("what") == "stop":
++            span_ms = max(span_ms, num(event.get("uptime_ms")))
++    if span_ms <= 0 and t_values:
++        span_ms = max(t_values) - min(t_values)
++    by_record = Counter(str(e.get("what") or "?") for e in records)
++    print("   %-20s %7s %10s" % ("событие", "раз", "в час"))
++    for what in sorted(by_record, key=lambda k: (-by_record[k], k)):
++        count = by_record[what]
++        rate = (count * 3_600_000.0 / span_ms) if span_ms > 0 else 0.0
++        print("   %-20s %7d %10.1f" % (what, count, rate))
++    print("   %-20s %7d" % ("ВСЕГО", len(records)))
++    if span_ms <= 0:
++        print("   длительность сеанса неизвестна — частота в час не считается")
++
++    # ── 5. Плашка warning ────────────────────────────────────────────────────
++    warnings = [e for e in events if e.get("ev") == "warning"]
++    print("\n5. Плашка warning")
++    shown = 0
++    long_count = 0
++    longest = (0.0, "")
++    pending = False
++    for event in warnings:
++        what = event.get("what")
++        if what == "show":
++            shown += 1
++            pending = True
++        elif what == "hide":
++            duration = num(event.get("dur_ms"))
++            text = str(event.get("text") or "")
++            if duration > WARNING_LONG_MS:
++                long_count += 1
++                print("   %8s с  %s" % (secs(duration), text))
++            if duration > longest[0]:
++                longest = (duration, text)
++            pending = False
++    print("   показов: %d" % shown)
++    print("   дольше 10 с: %d" % long_count)
++    if longest[1]:
++        print("   дольше всех: %s с — %s" % (secs(longest[0]), longest[1]))
++    if pending:
++        print("   одна плашка не снята до конца журнала — её длительность неизвестна")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv))

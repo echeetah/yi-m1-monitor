@@ -1,0 +1,21 @@
+#!/sbin/openrc-run
+description="Fixed CPU frequency for video decoding"
+
+depend() { after modules; }
+
+start() {
+	ebegin "Setting performance governor"
+	# Декодирование MJPEG однопоточное. При регуляторе schedutil нагрузка
+	# размазывается по четырём ядрам, ни одно не догружается до порога
+	# повышения, и частота стоит на 800 МГц вместо 998.4.
+	#
+	# Замер на живом аппарате, кадр 800x600:
+	#   schedutil   19-20 мс на кадр
+	#   performance  8.8 мс на кадр
+	# при бюджете 33 мс. Прибору важна задержка, а не экономия: экран всё
+	# равно горит, и он потребляет заметно больше процессора.
+	for g in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do
+		[ -w "$g" ] && echo performance > "$g"
+	done
+	eend 0
+}

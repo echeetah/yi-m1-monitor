@@ -1,0 +1,56 @@
+#!/sbin/openrc-run
+description="YI M1 field monitor application"
+
+supervisor=supervise-daemon
+command="/usr/local/bin/yi-monitor"
+command_user="root"
+output_log="/var/log/yi-monitor.log"
+error_log="/var/log/yi-monitor.log"
+
+# Прибор, а не рабочая станция: приложение поднимается само и само
+# перезапускается, если упало. Задержка нужна, чтобы при устойчивом сбое
+# не крутить перезапуск в цикле на полной скорости.
+respawn_delay=3
+respawn_max=0
+
+depend() {
+	need localmount
+	after udev cpufreq-perf
+}
+
+start_pre() {
+	# Вывод прямо в KMS/DRM, без композитора и оконной системы.
+	export QT_QPA_PLATFORM=eglfs
+	# Панель одна; без этого eglfs при нескольких выходах может выбрать не тот.
+	export QT_QPA_EGLFS_ALWAYS_SET_MODE=1
+	# Шрифтов в системе не было вовсе, поэтому подписи выходили квадратами.
+	# DejaVu распакован из пакета вручную; fontconfig не установлен, а Qt без
+	# него берёт шрифты из этого каталога.
+	export QT_QPA_FONTDIR=/usr/share/fonts/dejavu
+	# Касания. Штатный ввод eglfs идёт через libinput, а тот отказывался от всех
+	# устройств: "libinput: skip unconfigured input device /dev/input/eventN".
+	# Ему нужна разметка от udev (ID_INPUT_*), которой в этой системе нет.
+	# Поэтому libinput отключаем и берём тачскрин напрямую через evdev.
+	export QT_QPA_EGLFS_DISABLE_INPUT=1
+	# Устройство указано явно: Goodix на event2 (по /proc/bus/input/devices).
+	export QT_QPA_GENERIC_PLUGINS=evdevtouch:/dev/input/event2
+	checkpath -d -m 0755 /var/log
+
+	# Журнал приложения писался без ограничения и дорос до 20 МБ (раз в секунду
+	# строки статистики потока). При запуске службы свыше 4 МБ откладываем в
+	# .1 (одну копию) и начинаем новый.
+	if [ -f /var/log/yi-monitor.log ] && \
+	   [ "$(stat -c %s /var/log/yi-monitor.log)" -gt 4194304 ]; then
+		mv -f /var/log/yi-monitor.log /var/log/yi-monitor.log.1
+	fi
+
+	# ЭНЕРГОСБЕРЕЖЕНИЕ Wi-Fi ВЫКЛЮЧАЕТСЯ. Замерено 28.07.2026, три прогона по
+	# пять минут на исправленном приёмнике:
+	#   как есть          — среднее 14.1 к/с, 62 секунды из 254 ниже десяти;
+	#   keep-alive 100 мс — среднее 11.0, 90 из 225 ниже десяти (ХУЖЕ);
+	#   power_save off    — среднее 15.6, ДВЕ секунды из 300 ниже десяти.
+	# То есть провалы до нуля порождало засыпание радио прибора, а не камера.
+	# Плата: секунд с честными тридцатью кадрами почти не остаётся (2 против
+	# 28) — поток становится ровным на 15-18. Для монитора ровность важнее.
+	iw dev wlan0 set power_save off 2>/dev/null || true
+}

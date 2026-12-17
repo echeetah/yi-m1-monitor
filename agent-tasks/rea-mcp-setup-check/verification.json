@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-17",
+  "registered": true,
+  "other_configuration_unchanged": true,
+  "backup": "~/.codex/config.toml.rea.backup",
+  "configuration": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "rea-agents@6.5.0",
+      "mcp"
+    ],
+    "startup_timeout_sec": 30,
+    "tool_timeout_sec": 300,
+    "env": {
+      "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.2/libexec",
+      "JAVA_HOME": "/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home"
+    }
+  },
+  "server": {
+    "name": "rea",
+    "version": "6.5.0"
+  },
+  "protocol": "2025-11-25",
+  "advertised_tools": 207,
+  "mcp_native_test": {
+    "passed": true,
+    "function": "0x163f10",
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.2"
+    },
+    "evidence_id": "ev_3ed23d510574f1ca054098a887a9ffaab4c118c4420b635436a63edcb27b2cac",
+    "target_sha256": "b1502556805e122dd2de12657ff6c272f0e61d52c214946ee1c883de18693516"
+  },
+  "analysis_session_closed": true,
+  "current_chat_catalog": "REA tools not yet loaded; Codex restart/reconnection required"
+}

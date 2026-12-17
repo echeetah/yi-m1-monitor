@@ -1,0 +1,17 @@
+{
+  "status": "ready",
+  "appliedActions": [
+    "configured_codex",
+    "installed_skill"
+  ],
+  "clients": {
+    "codex": {
+      "status": "configured",
+      "backupPath": "~/.codex/config.toml.rea.backup"
+    }
+  },
+  "doctor": {
+    "healthy": true,
+    "scope_checks": null
+  }
+}

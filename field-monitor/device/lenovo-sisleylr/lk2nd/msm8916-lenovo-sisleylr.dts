@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+#include <skeleton64.dtsi>
+#include <lk2nd.dtsi>
+
+/ {
+	/*
+	 * Значения прочитаны из заводского device tree аппарата (dtb #4 в стоковом
+	 * boot.img, model "Qualcomm Technologies, Inc. MSM 8916 MTP SISLEYL"):
+	 *   qcom,msm-id   = <0xce 0x00 ...>   0xce = 206 = MSM8916
+	 *   qcom,board-id = <0x08 0x51>       8 = MTP, 0x51 = 81
+	 * Сходится с /sys/devices/soc0: hw_platform MTP, platform_subtype_id 81.
+	 */
+	qcom,msm-id = <QCOM_ID_MSM8916 0>;
+	qcom,board-id = <QCOM_BOARD_ID_MTP 81>;
+};
+
+&lk2nd {
+	lenovo-sisleylr {
+		model = "Lenovo S60-A";
+		/*
+		 * Заводское дерево объявляет "lenovo,sisleyl" (без r), а ro.product.device
+		 * сообщает "sisleylr". Здесь и в mainline используется sisleylr — так
+		 * называется наш .dts, и на него ссылается lk2nd,dtb-files ниже.
+		 */
+		compatible = "lenovo,sisleylr";
+
+		lk2nd,dtb-files = "msm8916-lenovo-sisleylr";
+
+		/*
+		 * Панель (Orise OTM1284A, BOE, 720x1280) здесь НЕ описана намеренно:
+		 * заводской первичный загрузчик инициализирует её сам и передаёт готовой,
+		 * а lk2nd подхватывает уже работающий кадровый буфер через cont-splash
+		 * (lk2nd/display/cont-splash/target_display.c:54).
+		 */
+
+		gpio-keys {
+			compatible = "gpio-keys";
+			/* Источник: узел gpio-keys заводского дерева, <0x4c 0x6b 0x01> */
+			vol-up {
+				lk2nd,code = <KEY_VOLUMEUP>;
+				gpios = <&tlmm 107 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			};
+		};
+	};
+};

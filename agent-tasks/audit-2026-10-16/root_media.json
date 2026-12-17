@@ -1,0 +1,64 @@
+[
+  {
+    "path": "yi-m1-remote-control/fable research/wifi-experiment-results/run_20260724_123309_clips_lens/P7240003.MP4",
+    "size": 8158936,
+    "sha256": "1c99437eda5c3c51640918a58270a00e3f86ea2182bd3baa4a6b55c1d7b4c971",
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Constrained Baseline",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "24000/1001",
+          "duration": "4.004000",
+          "nb_frames": "96"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "duration": "4.004000",
+          "nb_frames": "188"
+        }
+      ]
+    }
+  },
+  {
+    "path": "yi-m1-remote-control/fable research/wifi-experiment-results/run_20260724_123309_clips_lens/P7240004.MP4",
+    "size": 7958184,
+    "sha256": "ae1a945dab0eab43dfacd6abfe871174ec488969a27ab8ccbeb21cde7279b328",
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "Constrained Baseline",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "30000/1001",
+          "duration": "4.004000",
+          "nb_frames": "120"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "duration": "4.004000",
+          "nb_frames": "188"
+        }
+      ]
+    }
+  }
+]

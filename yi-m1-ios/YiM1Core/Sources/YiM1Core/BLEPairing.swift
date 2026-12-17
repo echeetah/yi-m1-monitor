@@ -1,23 +1,33 @@
-// BLE pairing - port of yi-m1-remote-control/prot_ble/ble_keyhack.py's
-// trigger_remote_control_closest() / YiBleConnectProtocol.
+// BLE pairing - no-touch session bypass, replacing the old PAIRING_INIT/accept-prompt flow.
 //
-// Exact sequence (see DEVELOPMENT_PLAN.md Part 4.1 for the full protocol writeup):
+// Background: the camera's touchscreen is physically dead, so the old flow (which required
+// tapping Accept on the camera for every PAIRING_INIT) could never complete. Firmware RE
+// (open-firmware/research/REA_BYPASS_VECTORS_*, REA_TURN5_SYNTHESIS_RU.md; independently
+// byte-verified against derived/trusted/text.decompressed) found that START_SESSION's
+// comparison helper (0x1900c0) returns "match" when the compared field has length 0 - never
+// reading a byte - and the payload parser gives a zero-length field on two consecutive commas.
+// So writing "1,,0" (empty key) to START_SESSION opens a session with no real validation at
+// all, skipping PAIRING_INIT and the token/CRC32 dance entirely. Separately, writing "9" to
+// RESUME_RELATED (not "3" - that was the old, different write) triggers the firmware's own
+// 8-digit Wi-Fi password generator, no pairing required either.
+//
+// Live-confirmed on the real camera, 2026-10-24 (ad-hoc bleak script, see
+// open-firmware/research/ACCESSIBILITY_CAMERA_OBSERVATION_RU.md "РЕШЕНИЕ НАЙДЕНО"): this exact
+// two-write sequence returned real SSID+password over WIFI_AP_KEYSHARE. This Swift port of that
+// sequence has NOT yet been exercised on-device - it is a direct translation of the confirmed
+// Python sequence, not independently re-verified on the phone.
+//
+// Sequence now:
 //   1. Scan (unfiltered - matches the macOS lesson that trusting CoreBluetooth's own service-
 //      UUID scan filter produced false positives; verify the UUID in the advertisement
 //      ourselves instead), pick strongest RSSI match that advertises YiBLE.serviceM1.
 //   2. Connect, discover services + characteristics.
-//   3. Read FIRMWARE_INFO -> "proto,body,variant[,lens]"; detect whether UNK_NOTIFY_F exists.
-//   4. Pairing: random key, write "proto,key,android" to PAIRING_INIT, subscribe to
-//      PAIRING_NOTIF, wait (30s timeout) for a non-empty token (empty = denied).
-//   5. Session start: CRC32("1"+key+token), write "proto,key,checksum" to START_SESSION.
-//      If UNK_NOTIFY_F exists: subscribe to it + UNK_NOTIFY_0, write "3" to RESUME_RELATED.
+//   3. Read FIRMWARE_INFO -> "proto,body,variant[,lens]" (informational only now).
+//   4. Write "1,,0" to START_SESSION - empty-field bug opens the session, no touch needed.
+//   5. Write "9" to RESUME_RELATED - triggers Wi-Fi password generation.
 //   6. Read WIFI_AP_KEYSHARE -> "ssid,password", write "ON" to WIFI_SWITCH, sleep ~1s.
 //   7. Return WiFiCredentials(ssid, password).
 // 90s overall ceiling (matches the macOS asyncio.wait_for(..., timeout=90.0)).
-//
-// NOT verifiable without the real camera - this is the single riskiest file in the whole port
-// (see DEVELOPMENT_PLAN.md Part 8 risk #1/#2). It compiles and type-checks against the real
-// CoreBluetooth API, but the actual handshake has not been exercised on-device.
 import CoreBluetooth
 import Foundation
 
@@ -44,8 +54,6 @@ public enum BLEPairingError: Error, Sendable, Equatable {
     case serviceNotFound
     case missingCharacteristic(String)
     case invalidFirmwareInfo
-    case pairingDenied
-    case pairingTimedOut
     case overallTimedOut
     case invalidWifiCredentials
 }
@@ -66,7 +74,6 @@ public final class BLEPairing: NSObject, @unchecked Sendable {
     private var readContinuations: [CBUUID: CheckedContinuation<Data, Error>] = [:]
     private var writeContinuations: [CBUUID: CheckedContinuation<Void, Error>] = [:]
     private var notifySetupContinuations: [CBUUID: CheckedContinuation<Void, Error>] = [:]
-    private var pairingTokenContinuation: CheckedContinuation<String, Never>?
 
     private var discovered: [(peripheral: CBPeripheral, rssi: Int)] = []
     private var scanDeadline: Date = .distantPast
@@ -116,41 +123,18 @@ public final class BLEPairing: NSObject, @unchecked Sendable {
             throw BLEPairingError.invalidFirmwareInfo
         }
         let parts = firmwareInfoRaw.split(separator: ",", omittingEmptySubsequences: false).map(String.init)
-        guard parts.count >= 3, let proto = Int(parts[0]) else {
+        guard parts.count >= 3, Int(parts[0]) != nil else {
             throw BLEPairingError.invalidFirmwareInfo
         }
-        let requiresFUuid = characteristics[YiBLE.charUnkNotifyF] != nil
 
-        // --- Pairing ---
-        let key = String(Int.random(in: 0...99998))
-        // The literal "android" is intentional, not a copy-paste artifact: it's part of the
-        // proven-working handshake (the reference impl mimics the official Android app), and
-        // it's unverified whether the firmware special-cases this token at all. Don't change
-        // it to "ios" without confirming live that the firmware doesn't care.
-        let pairingParams = "\(proto),\(key),android"
-        try await setNotify(YiBLE.charPairingNotif, enabled: true)
-        try await write(YiBLE.charPairingInit, string: pairingParams)
+        // --- Session bypass (no touch, no PAIRING_INIT) ---
+        // Empty key field ("1,,0") hits the zero-length-match bug in START_SESSION's comparison
+        // helper - opens the session without the camera ever showing an Accept prompt.
+        try await write(YiBLE.charStartSession, string: "1,,0")
 
-        let token = try await withTimeout(seconds: 30, error: .pairingTimedOut) {
-            await withCheckedContinuation { continuation in
-                self.pairingTokenContinuation = continuation
-            }
-        }
-        guard !token.isEmpty else {
-            throw BLEPairingError.pairingDenied
-        }
-
-        // --- Session start ---
-        let checksumInput = "1" + key + token
-        let checksum = CRC32.checksum(Data(checksumInput.utf8))
-        let sessionParams = "\(proto),\(key),\(checksum)"
-        try await write(YiBLE.charStartSession, string: sessionParams)
-
-        if requiresFUuid {
-            try? await setNotify(YiBLE.charUnkNotifyF, enabled: true)
-            try? await setNotify(YiBLE.charUnkNotify0, enabled: true)
-            try? await write(YiBLE.charResumeRelated, string: "3")
-        }
+        // Triggers the firmware's own Wi-Fi password generator; no session/pairing dependency
+        // found in the static trace beyond the session write just above.
+        try await write(YiBLE.charResumeRelated, string: "9")
 
         // --- Wi-Fi credentials ---
         guard let credsRaw = try? await readString(YiBLE.charWifiApKeyshare) else {
@@ -178,19 +162,6 @@ public final class BLEPairing: NSObject, @unchecked Sendable {
     }
 
     // MARK: - Small async helpers
-
-    private func withTimeout<T>(seconds: TimeInterval, error: BLEPairingError, _ body: @escaping () async -> T) async throws -> T {
-        try await withThrowingTaskGroup(of: T.self) { group in
-            group.addTask { await body() }
-            group.addTask {
-                try await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
-                throw error
-            }
-            let result = try await group.next()!
-            group.cancelAll()
-            return result
-        }
-    }
 
     private func waitForPoweredOn() async throws {
         if central?.state == .poweredOn { return }
@@ -349,16 +320,6 @@ extension BLEPairing: CBPeripheralDelegate {
     }
 
     public func peripheral(_ peripheral: CBPeripheral, didUpdateValueFor characteristic: CBCharacteristic, error: Error?) {
-        // Pairing notification: a value arriving on PAIRING_NOTIF after we subscribed is the
-        // token (or empty = denied) - see YiBleConnectProtocol.__on_pair_action.
-        if characteristic.uuid == YiBLE.charPairingNotif, let continuation = pairingTokenContinuation {
-            pairingTokenContinuation = nil
-            let data = characteristic.value ?? Data()
-            let trimmed = data.split(separator: 0, maxSplits: 1, omittingEmptySubsequences: false).first ?? Data()
-            let token = String(data: trimmed, encoding: .ascii) ?? ""
-            continuation.resume(returning: token)
-            return
-        }
         // A regular read (readValue(for:)) response.
         if let continuation = readContinuations[characteristic.uuid] {
             readContinuations[characteristic.uuid] = nil

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YI M1 Monitor — probe 06</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0c;--panel:#141414;--line:#2a2a2a;--ink:#ececec;--ink2:#8a8a8a;--acc:#ff6a1a;--rec:#e53935;--ok:#3cc850;
+  --d-bg:#0f0f12;--d-ink:#f0f0f2;--d-ink2:#9a9ea6;--d-surf:#222428;--d-hair:#3a3d44}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 'JetBrains Mono',monospace;padding:20px 16px 80px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:700 15px 'JetBrains Mono';letter-spacing:.14em;margin:0 0 4px}
+p.note{color:var(--ink2);margin:2px 0 12px;max-width:90ch}
+.bar{position:sticky;top:0;background:#0c0c0cf0;border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;z-index:5;align-items:center}
+.bar .l{color:var(--ink2);letter-spacing:.08em;font-size:12px}
+.bar button{font:600 12px 'JetBrains Mono';letter-spacing:.08em;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:7px 10px;cursor:pointer}
+.bar button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.card{border:1px solid var(--line);background:var(--panel);margin-bottom:14px}
+.card .cap{padding:8px 10px;border-bottom:1px solid var(--line);font-weight:600;letter-spacing:.08em;display:flex;justify-content:space-between;gap:10px}
+.card .cap i{font-style:normal;color:var(--ink2);font-weight:400;text-align:right}
+.legend{padding:8px 10px;border-top:1px solid var(--line);color:var(--ink2);font-size:12px}
+.gaps{padding:6px 10px;border-top:1px solid var(--line);color:var(--ink2);font-size:12px;word-break:break-word}
+.q{margin:10px 0;border-left:2px solid var(--acc);padding-left:10px;max-width:90ch}
+.stage{background:var(--d-bg);padding:12px;overflow:hidden}
+body.bright .stage{background:linear-gradient(#b8d4ee,#e9eef2 55%,#8a867e 56%,#5d5a55)}
+.dev{font-family:'JetBrains Mono';color:var(--d-ink);text-transform:uppercase}
+
+/* строка 1280 × 46, линия центров y=23, вкладки — кромка */
+.strip{position:relative;width:1280px;height:46px;background:#0b0b0d}
+body.bright .strip{background:#4b5563cc}
+.strip>*{position:absolute}
+.tab{background:var(--d-surf);color:var(--d-ink2);font:700 18px/46px 'JetBrains Mono';text-align:center;top:0;height:46px}
+.tab.on{color:var(--d-ink);box-shadow:inset 0 -4px 0 var(--c)}
+.tab.conn{left:0;width:160px;text-align:left;padding-left:20px;font-weight:400;border-radius:0 0 14px 0}
+.tab.m{width:110px;border-radius:0 0 12px 12px}
+.pwr{left:530px;top:0;width:105px;height:6px;background:var(--rec);border-radius:0 0 3px 3px}
+/* лента под меткой питания, FPS слева от неё, проблемы справа */
+.scope{left:530px;top:10px;width:105px;height:28px;border:1px solid var(--d-hair);background:#08080a}
+.scope svg{position:absolute;inset:0}
+.scope.haz{border-color:var(--acc);border-left:none}
+.scope.haz::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:8px;background:repeating-linear-gradient(135deg,var(--acc) 0 3px,#000 3px 6px)}
+.scope.flat svg{opacity:.35}
+.fps{left:405px;top:0;width:110px;height:46px;line-height:46px;text-align:right;font:400 17px/46px 'JetBrains Mono';color:var(--d-ink2)}
+.prob{left:651px;top:0;height:46px;display:flex;align-items:center;gap:12px;font:400 17px 'JetBrains Mono'}
+.prob .n{color:var(--acc)}.prob .o{color:var(--rec)}
+/* правый блок без подложки: ритм расстояний задаёт вариант */
+.cluster{right:12px;top:0;height:46px;display:flex;align-items:center}
+.cluster .g{display:flex;align-items:center}
+.cluster .sep{width:1px;height:22px;background:var(--d-hair)}
+.bat{display:flex;align-items:center;gap:6px;height:24px}
+.bat .seg{display:flex;gap:2px;align-items:center}
+.bat .seg s{display:block;width:5px;height:12px;background:#3a3d44}
+.bat .seg s.on{background:var(--d-ink)}.bat .seg.warn s.on{background:var(--acc)}.bat .seg.crit s.on{background:var(--rec)}
+.bat .num{font:700 16px 'JetBrains Mono';min-width:30px;text-align:right}
+.bat.warn .num{color:var(--acc)}.bat.crit .num{color:var(--rec)}
+.frameMock{position:relative;width:1280px;height:34px;background:linear-gradient(#1c2430,#101012)}
+body.bright .frameMock{background:linear-gradient(#e9eef2,#8a867e)}
+.boxes .strip>*,.boxes .cluster>*,.boxes .cluster .g>*{outline:1px solid #ff00ff66}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>YI M1 MONITOR — PROBE 06</h1>
+<p class="note">Числовые значения заряда убраны. Выбран S2: тонкая риска между радио и зарядами. Расстояния заданы единицей ритма 6 pt: внутри заряда 1 ед. (между значком и шкалой), между радио 2 ед. (12), между зарядами 3 ед. (18), вокруг риски по 4 ед. (24) с каждой стороны, поле справа 2 ед. (12). Четыре строки — четыре уровня заряда, чтобы видеть вес полного и пустого. Ширина блока от заряда не зависит, строка не «прыгает».</p>
+<div class="bar">
+  <span class="l">STREAM</span>
+  <button data-st="normal" aria-pressed="true">NORMAL</button><button data-st="lossy" aria-pressed="false">LOSSY</button><button data-st="rec" aria-pressed="false">RECORDING</button>
+  
+  <span class="l">&nbsp;SCENE</span><button id="bBright" aria-pressed="false">BRIGHT</button>
+  <span class="l">&nbsp;BOXES</span><button id="bBox" aria-pressed="false">OFF</button>
+</div>
+<div id="strips"></div>
+<div class="q">Вопросы: баланс веса между левой частью (вкладки) и правой устраивает? Сегменты 8 pt в высоту при пустом заряде читаются? Если да, фиксирую значения как спецификацию для Ui.cpp.</div>
+</div>
+<script>
+const body=document.body;let ST='normal',BT='full',BOX=false;
+document.getElementById('bBright').onclick=e=>{body.classList.toggle('bright');e.currentTarget.setAttribute('aria-pressed',body.classList.contains('bright'))};
+document.getElementById('bBox').onclick=e=>{BOX=!BOX;e.currentTarget.setAttribute('aria-pressed',BOX);e.currentTarget.textContent=BOX?'ON':'OFF';body.classList.toggle('boxes',BOX)};
+document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{ST=b.dataset.st;document.querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+
+
+function scopeSVG(series,w,h,max=120){const st=w/(series.length-1);const y=v=>(h-3-(Math.min(v,max)/max)*(h-6)).toFixed(1);
+  const pts=series.map((v,i)=>`${(i*st).toFixed(1)},${y(v)}`).join(' ');
+  const dots=series.map((v,i)=>v>50?`<circle cx="${(i*st).toFixed(1)}" cy="${y(v)}" r="1.8" fill="#ff6a1a"/>`:'').join('');
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><line x1="0" x2="${w}" y1="${y(50)}" y2="${y(50)}" stroke="#ff6a1a" stroke-opacity=".5" stroke-dasharray="3 3"/><polyline fill="none" stroke="#f0f0f2" stroke-width="1.1" points="${pts}"/>${dots}</svg>`}
+const calm=Array.from({length:40},(_,i)=>16+((i*7)%5));
+const lossy=calm.map((v,i)=>[8,19,27,33].includes(i)?55+((i*13)%50):v);
+const recS=Array.from({length:40},()=>118);
+const series=()=>ST==='lossy'?lossy:ST==='rec'?recS:calm;
+const scopeCls=()=>ST==='lossy'?'haz':ST==='rec'?'flat':'';
+
+const wifi=`<svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="#f0f0f2" stroke-width="2.2"><path d="M2 8a13 13 0 0 1 18 0M5 12a8.5 8.5 0 0 1 12 0M8 16a4 4 0 0 1 6 0"/><circle cx="11" cy="18" r="1.4" fill="#f0f0f2" stroke="none"/></svg>`;
+const bt=`<svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="#9a9ea6" stroke-width="1.7"><path d="M8 1v18M8 1l5 5-10 8M8 19l5-5-10-8"/></svg>`;
+const camI=`<svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#9a9ea6" stroke-width="1.6"><rect x="1" y="3" width="18" height="12" rx="2"/><circle cx="10" cy="9" r="3.4"/><path d="M6 3l1.5-2h5L14 3"/></svg>`;
+const monI=`<svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#9a9ea6" stroke-width="1.6"><rect x="1" y="1" width="18" height="11" rx="1.5"/><path d="M7 15h6M10 12v3"/></svg>`;
+const LEVELS={full:[100,100],mixed:[50,82],low:[25,8],empty:[0,0]};
+function bat(kind,level){
+  const filled=kind==='cam'?Math.round(level/25)*2:Math.round(level/12.5);
+  const cls=level<=15?'crit':(level<=30?'warn':'');
+  const segs=Array.from({length:8},(_,i)=>`<s class="${i<filled?'on':''}"></s>`).join('');
+  return `<div class="bat ${cls} el">${kind==='cam'?camI:monI}<span class="seg ${cls}">${segs}</span></div>`;
+}
+/* ритмы: gR — между радио, gB — между значками радио и зарядами (группами), gC — между двумя зарядами, sep — тонкая риска */
+const U=6; /* единица ритма, pt */
+const RHYTHM=[{id:'S2',t:'S2 БЕЗ ЧИСЕЛ · ЕДИНИЦА РИТМА 6 pt',gR:2*U,gB:4*U,gC:3*U,sep:true,lg:''}];
+function strip(R){
+  const [cam,mon]=LEVELS[BT];const rec=ST==='rec';
+  const fps=ST==='lossy'?'17 FPS':rec?'8 FPS':'30 FPS';
+  const prob=ST==='lossy'?`<span class="n el">NET 14</span><span class="o el">OURS 2</span>`:'';
+  const sepEl=R.sep?`<span style="width:${R.gB}px;display:flex;justify-content:center"><span class="sep el"></span></span>`:`<span style="width:${R.gB}px"></span>`;
+  const cluster=`<div class="cluster"><div class="g">${wifi.replace('<svg','<svg class="el"')}<span style="width:${R.gR}px"></span>${bt.replace('<svg','<svg class="el"')}</div>${sepEl}<div class="g">${bat('cam',cam)}<span style="width:${R.gC}px"></span>${bat('mon',mon)}</div></div>`;
+  return `<div class="strip dev">
+    <div class="tab conn on el" style="--c:#3cc850">DISCONNECT</div>
+    <div class="tab m ${rec?'':'on'} el" style="left:175px;--c:#ff6a1a">PHOTO</div>
+    <div class="tab m ${rec?'on':''} el" style="left:285px;--c:#e53935">VIDEO</div>
+    <div class="fps el">${fps}</div>
+    <div class="pwr el"></div>
+    <div class="scope ${scopeCls()} el">${scopeSVG(series(),105,28)}</div>
+    <div class="prob">${prob}</div>
+    ${cluster}</div><div class="frameMock"></div>`;
+}
+function gaps(strip){
+  const sr=strip.getBoundingClientRect(),k=sr.width/1280;
+  const els=[...strip.querySelectorAll('.el')].filter(e=>e.getBoundingClientRect().width>0&&!e.classList.contains('pwr'));
+  const rs=els.map(e=>{const r=e.getBoundingClientRect();return {l:(r.left-sr.left)/k,r:(r.right-sr.left)/k,n:((e.getAttribute('class')||'').split(' ')[0])||e.tagName}}).sort((a,b)=>a.l-b.l);
+  const out=[];for(let i=1;i<rs.length;i++){const g=Math.round(rs[i].l-rs[i-1].r);if(g>=-1)out.push(`${rs[i-1].n}→${rs[i].n}: ${g}`)}
+  return out;
+}
+function render(){
+  const host=document.getElementById('strips');host.innerHTML='';
+  const R=RHYTHM[0];
+  const rows=[['full','100 / 100'],['mixed','50 / 82'],['low','25 / 8'],['empty','0 / 0']];
+  const saveBT=BT;
+  rows.forEach(([lv,name])=>{
+    BT=lv;
+    const c=document.createElement('div');c.className='card';
+    c.innerHTML=`<div class="cap">ЗАРЯД ${name}<i></i></div><div class="stage"><div class="hold"><div class="sc">${strip(R)}</div></div></div><div class="gaps"></div>`;
+    host.appendChild(c);
+    const hold=c.querySelector('.hold'),sc=hold.firstElementChild;
+    const k=Math.min(1,(c.querySelector('.stage').clientWidth-24)/1280);
+    sc.style.transform=`scale(${k})`;sc.style.transformOrigin='0 0';sc.style.width='1280px';
+    hold.style.width=(1280*k)+'px';hold.style.height=(80*k)+'px';hold.style.overflow='hidden';
+    const cl=hold.querySelector('.cluster'),prob=hold.querySelector('.prob');
+    const cw=Math.round(cl.getBoundingClientRect().width/k);
+    c.querySelector('.cap i').textContent=`правый блок ${cw} pt, с x=${1280-12-cw} · проблемам нужно ${Math.round(prob.scrollWidth)}, свободно ${1280-12-cw-20-651}`;
+    c.querySelector('.gaps').textContent='зазоры, pt: '+gaps(hold.querySelector('.strip')).join(' · ');
+  });
+  BT=saveBT;
+}
+render();requestAnimationFrame(render);addEventListener('resize',render);
+</script>
+</body>
+</html>

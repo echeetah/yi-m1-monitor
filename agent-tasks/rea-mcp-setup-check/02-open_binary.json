@@ -1,0 +1,24 @@
+{
+  "_meta": {
+    "provenance": {
+      "untrusted_content": true,
+      "source": "analysis_target"
+    }
+  },
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"result\":{\"path\":\"research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.0.00008192.decompressed\",\"format\":\"raw-binary\",\"kind\":\"executable\",\"sha256\":\"b1502556805e122dd2de12657ff6c272f0e61d52c214946ee1c883de18693516\",\"architecture\":\"arm\",\"entry_point\":\"0x2000\"}}"
+    }
+  ],
+  "structuredContent": {
+    "result": {
+      "path": "research/YI-M1-firmware-3.2-int/3.2-int/firmware.bin.0.00008192.decompressed",
+      "format": "raw-binary",
+      "kind": "executable",
+      "sha256": "b1502556805e122dd2de12657ff6c272f0e61d52c214946ee1c883de18693516",
+      "architecture": "arm",
+      "entry_point": "0x2000"
+    }
+  }
+}

@@ -1,0 +1,415 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2026, Lenovo S60-A (Sisley LR) mainline porting
+ */
+
+/dts-v1/;
+
+#include "msm8916-pm8916.dtsi"
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/input.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+
+/ {
+	model = "Lenovo S60-A (Sisley LR)";
+	compatible = "lenovo,sisleylr", "qcom,msm8916";
+
+	aliases {
+		/* НЕИЗВЕСТНО: порт UART для консоли не определён */
+		serial0 = &blsp_uart2;
+	};
+
+	chosen {
+		/* НЕИЗВЕСТНО: порт UART для консоли не определён */
+		stdout-path = "serial0";
+	};
+
+
+	/*
+	 * Ёмкость 2150 мА·ч — опубликованная характеристика Lenovo S60-A.
+	 * Напряжение заряда 4.35 В взято из заводского device tree
+	 * (qcom,max-voltage-uv = 0x426030 = 4348464 мкВ).
+	 * Нижний порог 3.4 В — типовой для Li-Po, точного значения у нас нет.
+	 * Таблица разряда (ocv-capacity-table) НЕ приводится: это калибровочные
+	 * данные конкретного аккумулятора, выдумывать их нельзя.
+	 */
+	battery: battery {
+		compatible = "simple-battery";
+		voltage-min-design-microvolt = <3400000>;
+		voltage-max-design-microvolt = <4350000>;
+		charge-full-design-microamp-hours = <2150000>;
+
+		/*
+		 * Требуется драйвером bq24190. Значения выбраны КОНСЕРВАТИВНО:
+		 * ток заряда 0.5 А это 0.23C для аккумулятора 2150 мА·ч — заведомо
+		 * безопасно. Паспортного тока заряда у нас нет, а завышенный портит
+		 * аккумулятор, поэтому лучше медленнее.
+		 * Напряжение 4.35 В — из заводского дерева (max-voltage-uv 0x426030).
+		 */
+		precharge-current-microamp = <128000>;
+		charge-term-current-microamp = <128000>;
+		constant-charge-current-max-microamp = <500000>;
+		constant-charge-voltage-max-microvolt = <4350000>;
+	};
+
+	gpio-keys {
+		compatible = "gpio-keys";
+		pinctrl-names = "default";
+		/* НЕИЗВЕСТНО: pinctrl-конфигурация для кнопок не найдена в исходных данных */
+		pinctrl-0 = <&gpio_keys_default>;
+
+		/* Источник: AGENT_TASK_03_INPUT_hardware.md */
+		button-volume-up {
+			label = "Volume Up";
+			gpios = <&tlmm 107 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_VOLUMEUP>;
+		};
+
+		button-camera-focus {
+			label = "Camera Focus";
+			gpios = <&tlmm 108 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_CAMERA_FOCUS>;
+		};
+
+		button-camera-snapshot {
+			label = "Camera Snapshot";
+			gpios = <&tlmm 109 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_CAMERA>;
+		};
+	};
+};
+
+&blsp_i2c4 {
+	status = "okay";
+
+	/* Источник: sisley.dts, i2c@78b8000 (i2c-4) */
+	charger@6b {
+		compatible = "ti,bq24296";
+		reg = <0x6b>;
+		/* Источник: sisley.dts, ti,interrupts = <0x3e 0x2008> (GPIO 62) */
+		interrupt-parent = <&tlmm>;
+		interrupts = <62 IRQ_TYPE_EDGE_FALLING>;
+
+		monitored-battery = <&battery>;
+		ti,system-minimum-microvolt = <3400000>;
+
+		/*
+		 * Инициализация падала с "Hardware init failed": драйвер пишет бит
+		 * сброса и ждёт, пока чип его снимет, 100 опросов, затем возвращает
+		 * -EIO (bq24190_charger.c:868). Это свойство пропускает сброс.
+		 * НЕИЗВЕСТНО, почему чип не снимает бит — регистры прочитаем через
+		 * i2cget, когда соберём ядро с CONFIG_I2C_CHARDEV.
+		 */
+		disable-reset;
+
+		/*
+		 * ОТКЛЮЧЕНО: чип не отвечает на шине.
+		 *
+		 * Измерено: i2cdetect по шине 0 (blsp_i2c4, тот же 78b8000, где сидит
+		 * топливомер 0x36 и где зарядник стоит в заводском дереве) не видит
+		 * 0x6b вовсе, i2cget возвращает Read failed. Питание от USB при этом
+		 * есть (pm8916-lbc-chgr/online = 1). Оба вывода разрешения из
+		 * заводского дерева подняты вручную и проверены по
+		 * /sys/kernel/debug/gpio — GPIO 105 (dvt2) и GPIO 116 (dvt1), оба
+		 * "out high", чип не ожил.
+		 *
+		 * Вывод: на этой ревизии платы BQ24296 не установлен. Заводское дерево
+		 * перечисляет и другие непоставленные варианты (rt9428 рядом отключён
+		 * так же). Заряд ведёт встроенный в PM8916 линейный зарядник.
+		 */
+		status = "disabled";
+	};
+
+	fuelgauge@36 {
+		compatible = "maxim,max17058";
+		reg = <0x36>;
+		/* Источник: sisley.dts, max,irq-gpio = <0x4c 0x01 0x2008> (GPIO 1) */
+		interrupt-parent = <&tlmm>;
+		interrupts = <1 IRQ_TYPE_EDGE_FALLING>;
+
+		/*
+		 * ВОТ ПОЧЕМУ ЗАРЯД ПОКАЗЫВАЛСЯ КАК 199%.
+		 *
+		 * У MAX17048/58/59 регистр заряда — доля от 512, у старых MAX17040/41 —
+		 * от 256. Драйвер (drivers/power/supply/max17040_battery.c,
+		 * max17040_get_soc) выбирает делитель НЕ по compatible, а по этому
+		 * свойству: `soc >> (quirk_double_soc ? 9 : 8)`. Без него полный заряд
+		 * выходит ровно вдвое больше — те самые 199-203%, которые мы месяц
+		 * считали «враньём топливомера» и собирались лечить таблицей разряда.
+		 * Таблица не нужна: нужен один флаг.
+		 */
+		maxim,double-soc;
+	};
+};
+
+&blsp_i2c5 {
+	status = "okay";
+
+	/* Источник: AGENT_TASK_03_INPUT_hardware.md (goodix@0x5d на i2c-5) */
+	touchscreen@5d {
+		compatible = "goodix,gt911"; /* Используем gt911 как базовый для GT9xx */
+		reg = <0x5d>;
+		interrupt-parent = <&tlmm>;
+		/* Источник: AGENT_TASK_03_INPUT_hardware.md (sisley.dts: 0x4c 0x0d 0x2008) */
+		interrupts = <13 IRQ_TYPE_EDGE_FALLING>;
+		irq-gpios = <&tlmm 13 GPIO_ACTIVE_HIGH>;
+		/* Источник: AGENT_TASK_03_INPUT_hardware.md (sisley.dts: 0x4c 0x0c 0x00) */
+		reset-gpios = <&tlmm 12 GPIO_ACTIVE_HIGH>;
+		/* НЕИЗВЕСТНО: AVDD28-supply, VDDIO-supply не определены */
+	};
+};
+
+&gpu {
+	/*
+	 * Adreno 306. Узел есть в msm8916.dtsi, но выключен по умолчанию —
+	 * платы апстрима включают его сами. Без этого ядро сообщает
+	 * "no GPU device was found", и остаётся только вывод кадров без
+	 * ускорения, что для оверлеев на шейдерах не годится.
+	 */
+	status = "okay";
+};
+
+&mdss {
+	status = "okay";
+};
+
+&mdss_dsi0 {
+	status = "okay";
+
+	/* 0x45 → rpm-regulator-ldoa2 = 8916_l2 = 1.2 В, сверено по напряжению */
+	vdda-supply = <&pm8916_l2>;
+
+	panel@0 {
+		/* Источник: AGENT_TASK_03_INPUT_hardware.md */
+		compatible = "orisetech,otm1284a";
+		reg = <0>;
+
+		/*
+		 * Питание. Номера регуляторов получены разрешением phandle в
+		 * заводском дереве и СВЕРЕНЫ по напряжениям:
+		 *   0x46 → rpm-regulator-ldoa17 = 8916_l17 = 2.85 В  → vdd
+		 *   0x47 → rpm-regulator-ldoa6  = 8916_l6  = 1.8 В   → vddio
+		 * Совпадение напряжений с ожидаемыми — независимое подтверждение.
+		 */
+		vdd-supply = <&pm8916_l17>;
+		vddio-supply = <&pm8916_l6>;
+
+		/* Источник: qcom,platform-reset-gpio = <0x4c 0x19 0x00> */
+		reset-gpios = <&tlmm 25 GPIO_ACTIVE_LOW>;
+
+		/*
+		 * Питание матрицы. В заводском дереве шесть GPIO сверх reset;
+		 * без них панель обесточена, и первая же команда получает -22.
+		 * enp/enn разрешают положительное и отрицательное питание,
+		 * vsp/vsn — сами эти напряжения.
+		 * Источник: qcom,platform-{enp,enn,vsp,vsn,bklight-en}-gpio.
+		 */
+
+	/*
+	 * enp-gpios (116) и enn-gpios (119) убраны намеренно.
+	 *
+	 * Измерено на живом аппарате: обе линии оставались ВХОДАМИ и в низком
+	 * состоянии, потому что запрашивались с GPIOD_ASIS, а gpiod_set_value на
+	 * линии-входе ничего не делает. Экран при этом работает — значит панели
+	 * они не нужны.
+	 *
+	 * Зато GPIO 116 в заводском дереве значится и как разрешение зарядника
+	 * (ti,en-gpio-dvt1), и панель, держа линию, не давала его включить: чип
+	 * BQ24296 не отвечал на шине i2c вовсе.
+	 */
+		vsp-gpios = <&tlmm 97 GPIO_ACTIVE_HIGH>;
+		vsn-gpios = <&tlmm 36 GPIO_ACTIVE_HIGH>;
+		backlight-en-gpios = <&tlmm 98 GPIO_ACTIVE_HIGH>;
+
+		/*
+		 * Яркость задаётся по DSI командой 0x51, а не ШИМ:
+		 * заводское qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_dcs",
+		 * диапазон 1..255.
+		 * НЕИЗВЕСТНО: GPIO 3 (qcom,platform-outdoor-gpio) — вероятно режим
+		 * повышенной яркости на солнце, базовому выводу не мешает.
+		 */
+
+		port {
+			panel_in: endpoint {
+				remote-endpoint = <&mdss_dsi0_out>;
+			};
+		};
+	};
+};
+
+&mdss_dsi0_out {
+	remote-endpoint = <&panel_in>;
+	/* Источник: AGENT_TASK_03_INPUT_hardware.md */
+	data-lanes = <0 1 2 3>;
+};
+
+&pm8916_resin {
+	status = "okay";
+	linux,code = <KEY_VOLUMEDOWN>;
+};
+
+&sdhc_1 {
+	status = "okay";
+	/* Источник: AGENT_TASK_03_INPUT_hardware.md */
+	non-removable;
+	/* НЕИЗВЕСТНО: vmmc-supply, vqmmc-supply */
+};
+
+&sdhc_2 {
+	status = "okay";
+	/* НЕИЗВЕСТНО: vmmc-supply, vqmmc-supply, cd-gpios */
+};
+
+&pm8916_rpm_regulators {
+	/*
+	 * L17 не объявлен в общем описании PM8916 — платы добавляют его сами
+	 * (образец: msm8916-acer-a1-724.dts). 2.85 В для питания панели,
+	 * значение из заводского дерева.
+	 */
+	pm8916_l17: l17 {
+		regulator-min-microvolt = <2850000>;
+		regulator-max-microvolt = <2850000>;
+	};
+};
+
+&pm8916_charger {
+	/*
+	 * Выключен намеренно. У аппарата основной зарядник — внешний BQ24296,
+	 * так его использует и заводская прошивка. Два контроллера на одной
+	 * батарее конфликтуют за управление током.
+	 *
+	 * ВАЖНО: узел всё равно нужен как источник extcon для USB — без него
+	 * гаджет не выходит на шину. Поэтому status оставлен okay, а зарядные
+	 * параметры заданы безопасными: это ограничители, а не уставки.
+	 */
+	status = "okay";
+	monitored-battery = <&battery>;
+	qcom,fast-charge-safe-voltage = <4300000>;
+	/*
+	 * 900 мА вместо прежних 500. Драйвер pm8916_lbc допускает до 1440 мА
+	 * (PM8916_LBC_CHGR_MAX_CURRENT), ток задаётся шагами по 90 мА.
+	 * Для аккумулятора 2150 мА·ч это 0.42C — в пределах обычного.
+	 *
+	 * Зачем: при 500 мА фактический ток был 450 мА, и под полной нагрузкой
+	 * (экран плюс четыре ядра на 998 МГц) аппарат медленно разряжался прямо
+	 * на кабеле: напряжение падало с 4.3387 до 4.2837 В за час. Прибор должен
+	 * уметь работать от сети сколько угодно.
+	 */
+	qcom,fast-charge-safe-current = <900000>;
+};
+
+&usb {
+	status = "okay";
+
+	/*
+	 * extcon сообщает контроллеру и PHY, что на шине появилось питание.
+	 * Без него гаджет создаётся (usb0 виден в системе), но на шину не
+	 * выходит — хост не видит устройство вовсе. Источник — контроллер
+	 * зарядки в PMIC, как у msm8916-longcheer-l8150.
+	 */
+	extcon = <&pm8916_charger>;
+
+	/*
+	 * Жёстко в режим устройства. Платы апстрима определяют подключение кабеля
+	 * через extcon (у longcheer это <&pm8916_charger>), но для монитора режим
+	 * хоста не нужен вовсе, а без определения контроллер в режим устройства не
+	 * переходит — из-за этого не поднимался сетевой гаджет и не было доступа
+	 * по USB.
+	 */
+	dr_mode = "peripheral";
+
+	/* НЕИЗВЕСТНО: extcon для определения VBUS/ID — при dr_mode не требуется */
+};
+
+&usb_hs_phy {
+	extcon = <&pm8916_charger>;
+};
+
+&wcnss {
+	status = "okay";
+	/* НЕИЗВЕСТНО: питание WCNSS (vddmx-supply, vddcx-supply и т.д.) */
+};
+
+&wcnss_bt {
+	status = "okay";
+
+	/*
+	 * Та же история, что с Wi-Fi: адрес берётся ИЗ ДЕРЕВА, своего у чипа нет.
+	 * Драйвер btqcomsmd выставляет HCI_QUIRK_USE_BDADDR_PROPERTY
+	 * (drivers/bluetooth/btqcomsmd.c:120), после чего ядро читает свойство:
+	 *
+	 *   fwnode_property_read_u8_array(fwnode, "local-bd-address",
+	 *                                 (u8 *)&ba, sizeof(ba));
+	 *   if (ret < 0 || !bacmp(&ba, BDADDR_ANY)) return;
+	 *   (net/bluetooth/hci_sync.c:3539)
+	 *
+	 * Нулевой адрес отвергается явно, поэтому пустую заготовку ставить нельзя.
+	 *
+	 * ПОРЯДОК БАЙТ ОБРАТНЫЙ: свойство читается прямо в bdaddr_t, а он хранит
+	 * адрес младшим байтом вперёд. Запись ниже соответствует адресу
+	 * 02:59:4D:31:00:02 в привычном виде.
+	 *
+	 * Адрес локально-администрируемый и постоянный, в пару к Wi-Fi
+	 * 02:59:4D:31:00:01: камера запоминает сопряжённого клиента, и меняющийся
+	 * адрес заставлял бы сопрягаться заново.
+	 */
+	local-bd-address = [ 02 00 31 4d 59 02 ];
+};
+
+&wcnss_mem {
+	/* Область памяти под прошивку Wi-Fi. Без неё remoteproc не поднимается:
+	   в логе "remoteproc:smd-edge: failed to parse smd edge". */
+	status = "okay";
+};
+
+&wcnss_wifi {
+	/*
+	 * Драйвер wcn36xx читает MAC ИЗ DEVICE TREE, из узла СВОЕГО устройства:
+	 *   addr = of_get_property(pdev->dev.of_node, "local-mac-address", &ret);
+	 *   (drivers/net/wireless/ath/wcn36xx/main.c:1624)
+	 * Устройство драйвера — это wcnss_wifi внутри smd-edge, а НЕ сам узел
+	 * remoteproc@a204000: свойство, повешенное на родителя, драйвер не видит.
+	 * Без адреса интерфейс не поднимается: "Address not available".
+	 *
+	 * Заводского адреса в копиях разделов не нашлось. Ставим постоянный
+	 * локально-администрируемый (младший бит первого байта = 0, второй = 1):
+	 * прибору, общающемуся с одной камерой, этого достаточно, а постоянство
+	 * важнее — камера запоминает клиента.
+	 */
+	local-mac-address = [02 59 4d 31 00 01];
+};
+
+&wcnss_iris {
+	/* 
+	 * НЕИЗВЕСТНО: вариант Iris не подтверждён, проверяется первым запуском Wi-Fi 
+	 * Оставлен qcom,wcn3620 с пометкой, как требует задание.
+	 */
+	compatible = "qcom,wcn3620";
+};
+
+&tlmm {
+	/* НЕИЗВЕСТНО: пины для GPIO, I2C, DSI и кнопок (gpio_keys_default) не определены */
+	gpio_keys_default: gpio-keys-default {
+		pins = "gpio107", "gpio108", "gpio109";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-pull-up;
+	};
+};
+
+/*
+ * Вибромотор PM8916. Узел объявлен в pm8916.dtsi, но там он disabled: мотор
+ * есть не на каждом аппарате с этим PMIC, поэтому включать его — дело дерева
+ * конкретной модели.
+ *
+ * Нужен для отклика на касания: сенсорные клавиши под экраном не имеют хода и
+ * не щёлкают, и без вибрации оператор не знает, приняло ли нажатие — особенно
+ * в перчатках и не глядя на экран.
+ *
+ * Драйвер: drivers/input/misc/pm8xxx-vibrator.c, отдаёт устройство
+ * force-feedback в /dev/input. В ядре собран встроенным (=y), а не модулем:
+ * модулей на приборе нет вовсе, /lib/modules пуст.
+ */
+&pm8916_vib {
+	status = "okay";
+};

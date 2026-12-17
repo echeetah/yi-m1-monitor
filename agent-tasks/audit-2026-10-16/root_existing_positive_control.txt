@@ -1,0 +1,24 @@
+=== Positive & Negative Control Verification ===
+
+1. SDK triggers in .rodata:
+  [POSITIVE CONTROL] NOSLEEP   : 1 hits (first at 0x00531180)
+  [POSITIVE CONTROL] SLEEP1    : 1 hits (first at 0x0053118c)
+  [POSITIVE CONTROL] IMAGER    : 1 hits (first at 0x00531197)
+  [POSITIVE CONTROL] BATLIFE   : 1 hits (first at 0x005311a2)
+  [POSITIVE CONTROL] NONAIL    : 1 hits (first at 0x005311ae)
+  [POSITIVE CONTROL] NODIST    : 1 hits (first at 0x005311b9)
+  [POSITIVE CONTROL] AUDIOADJ  : 1 hits (first at 0x005311c4)
+  [POSITIVE CONTROL] WIFIDUMP  : 1 hits (first at 0x005311d1)
+  [POSITIVE CONTROL] SHORTPIC  : 1 hits (first at 0x005311de)
+  [POSITIVE CONTROL] SHORTMOV  : 1 hits (first at 0x005311eb)
+  [NEGATIVE TEST]    UART.SDK  : 0 hits (ABSENT as expected)
+  [NEGATIVE TEST]    FORMAT.SDK: 0 hits (ABSENT as expected)
+  [NEGATIVE TEST]    BATTDUMP.SDK: 0 hits (ABSENT as expected)
+
+2. BLE Base UUID & Characteristics in .data / .rodata:
+  Base prefix 41106d in rodata: 0 hits
+
+3. USB Stack Classes:
+  [POSITIVE CONTROL] 'Mass Storage': 0 hits
+  [POSITIVE CONTROL] 'UVC': 0 hits
+  [POSITIVE CONTROL] 'PTP': 2 hits

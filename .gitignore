@@ -27,6 +27,10 @@ wifi-experiment-results/
 # reports in agent-tasks/ itself are ours and may be published.
 agent-tasks/work/
 
+# Open firmware research lives in its own repository:
+# https://github.com/echeetah/yi-m1-open-firmware
+open-firmware/
+
 # ---------------------------------------------------------------------------
 # Build artifacts & environments
 # ---------------------------------------------------------------------------

@@ -93,8 +93,10 @@ Core protocol logic lives in the `YiM1Core` Swift package and is unit-tested
 
 ## Connecting to the camera
 
-1. Wake the camera. In the app, **Connect (Bluetooth)** — accept the pairing
-   prompt on the camera screen. The app reads the (per-session) Wi-Fi password.
+1. Wake the camera. In the app, **Connect (Bluetooth)** — the current build
+   opens the BLE session without a tap on the camera screen (the original
+   pairing flow needed an Accept tap); the app reads the (per-session) Wi-Fi
+   password.
 2. Join the camera's Wi-Fi network (the app shows the credentials).
 3. **Turn Bluetooth OFF during the session.** The phone shares one 2.4 GHz
    antenna between Bluetooth and Wi-Fi; leaving BT on measurably stutters the
@@ -174,6 +176,28 @@ Highlights worth knowing before working with this camera:
   `fable research/final-assessment.md` for the evidence (USB is Mass-Storage-only,
   the required write bandwidth is ~700–870 MB/s, the official app sends no
   video-format commands, and the firmware repack tool isn't byte-identical).
+
+---
+
+## Later research (October 2026) and related projects
+
+The repository has continued to grow beyond the application protocol work:
+
+- **Open firmware research** — a separate repository,
+  [`echeetah/yi-m1-open-firmware`](https://github.com/echeetah/yi-m1-open-firmware):
+  firmware container/PTBL/LZSS tools, reconstructed RTOS components with host
+  tests, the loader/update pipeline analysis, USB-mode/accessibility notes, and
+  the security findings (including the BLE session bypass and the HTTP RC API
+  stack-overflow research). The full research notes mark each claim as
+  `[статически]` or `[проверено на камере]`.
+- **Field monitor** — `field-monitor/` in this repository is the standalone
+  monitor built for a Lenovo S60-A (`sisleylr`, MSM8916) running Alpine/Linux:
+  lk2nd + mainline kernel, OTM1284A panel driver, touch/button handling and the
+  Qt/eglfs camera monitor app (`field-monitor/HANDOVER.md`).
+- **Long-recording correction** — FHD_24 was measured at **37:33**, not the
+  assumed 30-minute limit: the binding limit is the 4 GB FAT32 file ceiling, so
+  lower-bitrate modes last longer. The iOS and macOS apps now use a separate
+  37-minute auto-restart interval for FHD_24.
 
 ---
 

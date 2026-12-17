@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('fs');
+const path=require('path');
+const lz=require('../work/task03/tools/lzss.js');
+const p=path.join(__dirname,'repack_overlap_probe_');
+const raw=fs.readFileSync(p+'input.bin');
+const c=lz.compress(raw);
+fs.writeFileSync(p+'compressed.bin',Buffer.concat([c,Buffer.alloc(32)]));
+const d=lz.decompress(Buffer.concat([c,Buffer.alloc(32)]));
+console.log('Input',raw.length,'compressed',c.length,'project decoded',d.length,'prefixEqual',raw.equals(d.subarray(0,raw.length)));

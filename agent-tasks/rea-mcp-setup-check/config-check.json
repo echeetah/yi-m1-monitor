@@ -1,0 +1,20 @@
+{
+  "backup_path": "~/.codex/config.toml.rea.backup",
+  "backup_sha256": "01779b0877e64efe9f8f5188546417a0dea6e93a4b8eda55aabfabfe729fbf28",
+  "other_configuration_unchanged": true,
+  "rea": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "rea-agents@6.5.0",
+      "mcp"
+    ],
+    "startup_timeout_sec": 30,
+    "tool_timeout_sec": 300,
+    "env": {
+      "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.2/libexec",
+      "JAVA_HOME": "/opt/homebrew/Cellar/openjdk@21/21.0.11/libexec/openjdk.jdk/Contents/Home"
+    }
+  },
+  "skill_installed": true
+}

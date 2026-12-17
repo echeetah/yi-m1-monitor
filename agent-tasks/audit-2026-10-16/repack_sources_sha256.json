@@ -1,0 +1,7 @@
+{
+  "agent-tasks/repack_firmware.js": "ef38d2db02ad41b3558eaa7d918571683e1a042f3dfca15d251b63e87ada725f",
+  "agent-tasks/firmware_patcher.py": "39834a585ac421611487dc611fe34a16ed145ffdfc6d7809b5ab856e268283ee",
+  "agent-tasks/work/task03/tools/lzss.js": "1ce2e8883bf1e940ca243b588017c11e1282dfe2674a243cc793ed5ea531430d",
+  "yi-mirrorless-firmware-tools/lzss.js": "25468c3033119518e78eef8f60ffe8238ded7cd1bc5b07506bd7993b1b8d76a5",
+  "agent-tasks/work/unpack_original/firmware.bin.0.00004096": "73089acbaca31998b18c0107f96f0591483ff08186982fe27a6b7b779ab0f1c5"
+}

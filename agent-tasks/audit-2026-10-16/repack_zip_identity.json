@@ -1,0 +1,8 @@
+{
+  "zip_path": "research/YI-M1-firmware-3.2-int.zip",
+  "zip_SHA256": "52e3b0cb6ec5dccb851ab48675ba5bc813c6799631c18a84d8546ef86a422c87",
+  "member": "3.2-int/firmware.bin",
+  "member_length": 11704832,
+  "member_SHA256": "360dc207fcbd5596b2fbdc63056996ea97fe2a823f289ac1fe6469ebb4bd61b2",
+  "equal_to_unpacked_original": true
+}

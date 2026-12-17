@@ -525,7 +525,7 @@ struct RootView<Session: CameraSessionProtocol>: View {
     private var statusText: String {
         switch session.connectionState {
         case .disconnected: return "Disconnected"
-        case .pairing: return "Pairing — check the camera screen…"
+        case .pairing: return "Pairing…"
         case .awaitingWiFiJoin: return "Waiting for Wi-Fi"
         case .connecting: return "Connecting…"
         case .connected:

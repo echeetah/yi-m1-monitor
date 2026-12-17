@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YI M1 Monitor — probe 09</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0c;--panel:#141414;--line:#2a2a2a;--ink:#ececec;--ink2:#8a8a8a;--acc:#ff6a1a;
+  --d-bg:#0f0f12;--d-ink:#f0f0f2;--d-ink2:#9a9ea6;--d-surf:#222428;--d-hair:#3a3d44}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 'JetBrains Mono',monospace;padding:20px 16px 80px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:700 15px 'JetBrains Mono';letter-spacing:.14em;margin:0 0 4px}
+p.note{color:var(--ink2);margin:2px 0 12px;max-width:92ch}
+.bar{position:sticky;top:0;background:#0c0c0cf0;border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:10px;display:flex;gap:8px;z-index:5;align-items:center;flex-wrap:wrap}
+.bar .l{color:var(--ink2);letter-spacing:.08em;font-size:12px}
+.bar button{font:600 12px 'JetBrains Mono';letter-spacing:.08em;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:7px 10px;cursor:pointer}
+.bar button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px}
+.card{border:1px solid var(--line);background:var(--panel)}
+.card .cap{padding:8px 10px;border-bottom:1px solid var(--line);font-weight:600;letter-spacing:.08em;display:flex;justify-content:space-between;gap:10px}
+.card .cap i{font-style:normal;color:var(--ink2);font-weight:400;text-align:right}
+.legend{padding:8px 10px;border-top:1px solid var(--line);color:var(--ink2);font-size:12px}
+.stage{background:var(--d-bg);padding:16px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+body.bright .stage{background:linear-gradient(#b8d4ee,#e9eef2 55%,#8a867e 56%,#5d5a55)}
+.k{width:78px;height:78px;display:grid;place-items:center;position:relative;flex:none}
+.k svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:butt}
+.tabdemo{display:flex;gap:0;align-items:flex-start;margin-left:6px}
+.tab{width:110px;height:46px;background:var(--d-surf);color:var(--d-ink2);font:700 18px/42px 'JetBrains Mono';text-align:center;border-radius:0 0 12px 12px}
+.tab.on{color:var(--d-ink);box-shadow:inset 0 -4px 0 var(--acc)}
+.q{margin:10px 0;border-left:2px solid var(--acc);padding-left:10px;max-width:92ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>YI M1 MONITOR — PROBE 09</h1>
+<p class="note">Кнопки левого столбца: радиус углов и цвет. Показаны четыре кнопки — пикинг (включён, оранжевый), зебра, ложные цвета, трети — и вкладка PHOTO рядом (её радиус «свисает» от края и остаётся, как решено). V0 — как сейчас на приборе: радиус 16, полупрозрачная заливка #181a1e, линия 1 pt #3a3d44, значок серый. Остальное — варианты формы и цвета. Размер кнопки везде 78×78 pt.</p>
+<div class="bar"><span class="l">SCENE</span><button id="bBright" aria-pressed="false">BRIGHT</button><span class="l">&nbsp;SIZE</span><button id="bPhys" aria-pressed="false">PHYSICAL (≈ REAL)</button></div>
+<div class="grid" id="g"></div>
+<div class="q">Вопросы: какой радиус (0, 4 или оставить круглые)? Кнопки серые тёмные (V0–V4) или светлые клавиши (V5)? Если тёмные, то с контуром поярче (V3) или в цвет вкладок без контура (V4)?</div>
+</div>
+<script>
+document.getElementById('bBright').onclick=e=>{document.body.classList.toggle('bright');e.currentTarget.setAttribute('aria-pressed',document.body.classList.contains('bright'))};
+document.getElementById('bPhys').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);document.querySelectorAll('.stage').forEach(s=>s.style.zoom=on?0.4:1)};
+const ICONS={
+ peak:'<svg viewBox="0 0 36 36"><path d="M2 12V2h10M24 2h10v10M34 24v10H24M12 34H2V24"/><circle cx="18" cy="18" r="2.2" fill="currentColor" stroke="none"/></svg>',
+ zebra:'<svg viewBox="0 0 36 36"><rect x="2" y="2" width="32" height="32"/><path d="M2 12L12 2M2 22L22 2M2 32L32 2M12 34L34 12M22 34L34 22M6 34L34 6" stroke-width="1.6"/></svg>',
+ fc:'<svg viewBox="0 0 36 36" stroke="none"><rect x="2" y="3" width="32" height="10" fill="#2f5fb0"/><rect x="2" y="13" width="32" height="10" fill="#2f8a43"/><rect x="2" y="23" width="32" height="10" fill="#9a3a34"/></svg>',
+ third:'<svg viewBox="0 0 36 36"><path d="M12 2v32M24 2v32M2 12h32M2 24h32"/></svg>'
+};
+const V=[
+ {n:'V0 · КАК СЕЙЧАС',r:16,fill:'rgba(24,26,30,.59)',line:'1px solid #3a3d44',ic:'#9a9ea6',on:{fill:'rgba(255,106,26,.235)',line:'1px solid #ff6a1a',ic:'#ff6a1a'},lg:'радиус 16, полупрозрачная заливка, контур 1 pt, значок серый'},
+ {n:'V1 · БЕЗ ЗАКРУГЛЕНИЙ',r:0,fill:'rgba(24,26,30,.59)',line:'1px solid #3a3d44',ic:'#9a9ea6',on:{fill:'rgba(255,106,26,.235)',line:'1px solid #ff6a1a',ic:'#ff6a1a'},lg:'то же, радиус 0'},
+ {n:'V2 · РАДИУС 4',r:4,fill:'rgba(24,26,30,.59)',line:'1px solid #3a3d44',ic:'#9a9ea6',on:{fill:'rgba(255,106,26,.235)',line:'1px solid #ff6a1a',ic:'#ff6a1a'},lg:'радиус 4: углы чуть смягчены, как у приборных клавиш'},
+ {n:'V3 · БЕЗ ЗАКРУГЛЕНИЙ, КОНТУР ПОЯРЧЕ',r:0,fill:'rgba(16,16,18,.72)',line:'1.5px solid #7a7e86',ic:'#d0d3d8',on:{fill:'rgba(255,106,26,.30)',line:'1.5px solid #ff6a1a',ic:'#ff6a1a'},lg:'контур 1,5 pt светло-серый, значок светлее: больше контраст на солнце и на светлом кадре'},
+ {n:'V4 · ЦВЕТ ВКЛАДОК, БЕЗ КОНТУРА',r:4,fill:'#222428',line:'1px solid transparent',ic:'#9a9ea6',on:{fill:'#222428',line:'1px solid transparent',ic:'#ff6a1a',edge:true},lg:'та же поверхность #222428, что у вкладок; включённое отмечено оранжевой кромкой снизу, как вкладки'},
+ {n:'V5 · СВЕТЛЫЕ КЛАВИШИ (OP-1 / BRAUN)',r:4,fill:'#d9dadd',line:'1px solid #d9dadd',ic:'#1a1a1c',on:{fill:'#ff6a1a',line:'1px solid #ff6a1a',ic:'#1a1a1c'},lg:'светлые клавиши, включённая — оранжевая. Для сравнения: яркие блоки по краям отвлекают от кадра'}
+];
+const g=document.getElementById('g');
+V.forEach(v=>{
+  const mk=(icon,state)=>{const s=state?v.on:v;
+    const extra=state&&v.on.edge?'box-shadow:inset 0 -4px 0 #ff6a1a;':'';
+    return `<div class="k" style="border-radius:${v.r}px;background:${s.fill};border:${s.line};color:${s.ic};${extra}">${icon}</div>`;};
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="cap">${v.n}<i>радиус ${v.r}</i></div><div class="stage">${mk(ICONS.peak,true)}${mk(ICONS.zebra,false)}${mk(ICONS.fc,false)}${mk(ICONS.third,false)}<div class="tabdemo"><div class="tab on">PHOTO</div><div class="tab">VIDEO</div></div></div><div class="legend">${v.lg}</div>`;
+  g.appendChild(c);
+});
+</script>
+</body>
+</html>

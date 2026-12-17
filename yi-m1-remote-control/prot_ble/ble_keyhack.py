@@ -1,4 +1,6 @@
 import asyncio
+import json
+import os
 import time
 from bleak import BleakClient, BleakGATTCharacteristic, BleakScanner
 from bleak.exc import BleakError
@@ -7,6 +9,28 @@ from .const_ble_uuid import *
 from typing import List, Tuple, Optional
 from traceback import print_exc
 from zlib import crc32
+
+TOKEN_CACHE_FILE = os.path.expanduser("~/.yi_m1_token.json")
+
+def load_cached_token() -> Optional[Tuple[str, str]]:
+    try:
+        if os.path.exists(TOKEN_CACHE_FILE):
+            with open(TOKEN_CACHE_FILE, "r") as f:
+                d = json.load(f)
+                key = str(d.get("key", "")).strip()
+                token = str(d.get("token", "")).strip()
+                if key and token:
+                    return (key, token)
+    except Exception:
+        pass
+    return None
+
+def save_cached_token(key: str, token: str):
+    try:
+        with open(TOKEN_CACHE_FILE, "w") as f:
+            json.dump({"key": key, "token": token, "updated_at": time.time()}, f, indent=2)
+    except Exception:
+        pass
 
 def trim_byte_to_str(data : bytearray) -> str:
     return data.decode('ascii').rstrip('\x00')
@@ -145,6 +169,14 @@ class YiBleConnectProtocol():
     
     def can_start_session(self):
         return self.__ble_key_negotiated and not(self.__ble_session_started)
+
+    def set_saved_credentials(self, key : str, token : str):
+        self.__ble_key = key
+        self.__ble_token = token
+        self.__ble_key_negotiated = True
+
+    def get_credentials(self) -> Tuple[str, str]:
+        return (self.__ble_key, self.__ble_token)
 
     def get_device_info(self) -> Tuple[str, str, str, str]:
         """Returns (manufacturer, model_number, firmware_body, is_global_variant) gathered during retrieve_info()."""
@@ -294,6 +326,22 @@ def trigger_remote_control_closest() -> Optional[Tuple[str,str]]:
                 manufacturer, model, firmware_body, is_global = debug.get_device_info()
                 log("[BLE] Device info: manufacturer=%s model=%s firmware=%s global=%s" % (manufacturer, model, firmware_body, is_global))
 
+                cached = load_cached_token()
+                if cached:
+                    cached_key, cached_token = cached
+                    log("[BLE] Found cached token (key=%s, token=%s...). Trying direct session start (no screen prompt)..." % (cached_key, cached_token[:6]))
+                    debug.set_saved_credentials(cached_key, cached_token)
+                    try:
+                        await debug.do_session_start(client)
+                        result = await debug.start_wifi_connect(client)
+                        if result:
+                            log("[BLE] Successfully connected using cached token without touching camera screen!")
+                            return result
+                        else:
+                            log("[BLE] Cached token was rejected or expired by camera. Falling back to fresh pairing.")
+                    except Exception as exc:
+                        log("[BLE] Direct session start failed (%r). Falling back to pairing." % (exc,))
+
                 log("[BLE] Sending pairing request. *** CHECK THE CAMERA SCREEN NOW for an Accept prompt. ***")
                 await debug.do_pairing(client)
                 # Bound the wait - there was previously no timeout here at all, so if the
@@ -311,6 +359,11 @@ def trigger_remote_control_closest() -> Optional[Tuple[str,str]]:
                     log("[BLE] Pairing accepted. Starting session and reading Wi-Fi credentials...")
                     await debug.do_session_start(client)
                     result = await debug.start_wifi_connect(client)
+                    if result:
+                        k, t = debug.get_credentials()
+                        if k and t:
+                            save_cached_token(k, t)
+                            log("[BLE] Saved negotiated token to %s for future screenless connects." % TOKEN_CACHE_FILE)
                     log("[BLE] Handshake finished, result=%r" % (result,))
                     return result
                 log("[BLE] Pairing was not completed (denied or timed out).")

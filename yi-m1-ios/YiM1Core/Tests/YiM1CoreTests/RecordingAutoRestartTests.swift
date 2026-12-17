@@ -9,6 +9,10 @@ final class RecordingAutoRestartTests: XCTestCase {
 
     func testRestartIntervalPerFormatTiers() {
         XCTAssertEqual(RecordingAutoRestart.restartInterval(forVideoFormat: "FHD_30"), RecordingAutoRestart.fhdRestartInterval)
+        // FHD_24 замерен отдельно (37:33 на камере) и НЕ должен получать общий
+        // порог FHD: при 24 кадрах битрейт ниже и файл 4 ГБ набирается позже.
+        XCTAssertEqual(RecordingAutoRestart.restartInterval(forVideoFormat: "FHD_24"), RecordingAutoRestart.fhd24RestartInterval)
+        XCTAssertNotEqual(RecordingAutoRestart.fhd24RestartInterval, RecordingAutoRestart.fhdRestartInterval)
         XCTAssertEqual(RecordingAutoRestart.restartInterval(forVideoFormat: "2K_30"), RecordingAutoRestart.twoKRestartInterval)
         XCTAssertEqual(RecordingAutoRestart.restartInterval(forVideoFormat: nil), RecordingAutoRestart.defaultRestartInterval)
     }

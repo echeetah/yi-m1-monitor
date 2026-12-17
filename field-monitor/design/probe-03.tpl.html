@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YI M1 Monitor — probe 03</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@400;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0c;--panel:#141414;--line:#2a2a2a;--ink:#ececec;--ink2:#8a8a8a;--acc:#ff6a1a;--rec:#e53935;--ok:#3cc850;
+  --d-bg:#0f0f12;--d-ink:#f0f0f2;--d-ink2:#9a9ea6;--d-surf:#222428;--d-hair:#3a3d44}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 'JetBrains Mono',monospace;padding:20px 16px 80px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:700 15px 'JetBrains Mono';letter-spacing:.14em;margin:0 0 4px}
+h2{font:700 13px 'JetBrains Mono';letter-spacing:.14em;margin:38px 0 4px}h2 b{color:var(--acc)}
+p.note{color:var(--ink2);margin:2px 0 12px;max-width:86ch}
+.bar{position:sticky;top:0;background:#0c0c0cf0;border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap;z-index:5}
+.bar span.l{align-self:center;color:var(--ink2);letter-spacing:.08em;font-size:12px}
+.bar button{font:600 12px 'JetBrains Mono';letter-spacing:.08em;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:7px 10px;cursor:pointer}
+.bar button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.card{border:1px solid var(--line);background:var(--panel);margin-bottom:14px}
+.card .cap{padding:8px 10px;border-bottom:1px solid var(--line);font-weight:600;letter-spacing:.08em;display:flex;justify-content:space-between;gap:10px}
+.card .cap i{font-style:normal;color:var(--ink2);font-weight:400;text-align:right}
+.legend{padding:8px 10px;border-top:1px solid var(--line);color:var(--ink2);font-size:12px}
+.q{margin:10px 0;border-left:2px solid var(--acc);padding-left:10px;max-width:86ch}
+.stage{background:var(--d-bg);padding:12px 12px 12px;overflow-x:auto}
+body.bright .stage{background:linear-gradient(#b8d4ee,#e9eef2 55%,#8a867e 56%,#5d5a55)}
+.dev{font-family:'JetBrains Mono';color:var(--d-ink);text-transform:uppercase}
+
+/* ---------- верхняя строка 1280 × 46: всё центрировано на y=23 ---------- */
+.strip{position:relative;width:1280px;height:46px;background:#0b0b0d}
+body.bright .strip{background:#4b5563cc}
+.strip>*{position:absolute}
+.tab{top:0;height:46px;font:700 18px/46px 'JetBrains Mono';text-align:center;background:var(--d-surf);color:var(--d-ink2)}
+.tab.conn{left:0;width:160px;border-radius:0 0 14px 0;text-align:left;padding-left:20px;font-weight:400}
+.tab.m{width:110px;border-radius:0 0 12px 12px}
+/* EDGE: активное = нижняя кромка цвета + светлый текст */
+.edge .tab.on{color:var(--d-ink);box-shadow:inset 0 -4px 0 var(--c)}
+/* FILL: активное = заливка цветом */
+.fill .tab.on{background:var(--c);color:#101012}
+.pwr{left:530px;top:0;width:105px;height:6px;background:var(--rec);border-radius:0 0 3px 3px}
+.cluster{right:12px;top:0;height:46px;display:flex;align-items:center;gap:14px}
+.diag{left:655px;top:0;height:46px;display:flex;align-items:center;gap:12px;font:400 17px 'JetBrains Mono';color:var(--d-ink2)}
+.diag .n{color:var(--acc)}.diag .o{color:var(--rec)}
+.free{outline:1px dashed #ffffff26}
+
+/* значки радио и заряд — одна строка, высота 28 */
+.bat{display:flex;align-items:center;gap:5px;height:28px}
+.bat svg{display:block}
+.bat .seg{display:flex;gap:2px;align-items:center}
+.bat .seg s{display:block;background:#3a3d44}
+.bat .seg s.on{background:var(--d-ink)}.bat .seg.warn s.on{background:var(--acc)}.bat .seg.crit s.on{background:var(--rec)}
+.bat .num{font:700 16px 'JetBrains Mono';min-width:26px;text-align:right}
+.bat.warn .num{color:var(--acc)}.bat.crit .num{color:var(--rec)}
+
+/* лента потока */
+.scope{position:relative;height:28px;border:1px solid var(--d-hair);background:#08080a;flex:none}
+.scope svg{position:absolute;inset:0}
+.scope .fps{position:absolute;left:6px;top:1px;font:700 11px 'JetBrains Mono';color:var(--d-ink)}
+.scope.haz{border-color:var(--acc);border-left:none}
+.scope.haz::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:10px;background:repeating-linear-gradient(135deg,var(--acc) 0 3px,#000 3px 6px)}
+.scope.flat svg{opacity:.35}
+
+/* декаль диагностики на кадре (кнопка «i») */
+.frameMock{position:relative;width:1280px;height:70px;background:linear-gradient(#1c2430,#101012)}
+body.bright .frameMock{background:linear-gradient(#e9eef2,#8a867e)}
+.decal{position:absolute;left:12px;bottom:10px;font:600 12px 'JetBrains Mono';letter-spacing:.08em;color:var(--d-ink2);background:#000000a0;padding:4px 8px;border-left:3px solid var(--acc)}
+.decal b{color:var(--d-ink);font-weight:700}
+
+/* ---------- P3: линейка с фиксированной раскладкой ---------- */
+.frame{position:relative;width:100%;max-width:920px;height:250px;background:linear-gradient(#1c2430,#2a2e36 60%,#101012);overflow:hidden}
+body.bright .frame{background:linear-gradient(#b8d4ee,#e9eef2 55%,#8a867e 56%,#5d5a55)}
+.frame .box{position:absolute;left:300px;top:50px;width:90px;height:100px;background:#40485088}
+.ruler{position:absolute;left:0;right:0;bottom:0;height:150px;background:#0f0f12ee;border-top:1px solid var(--d-hair)}
+.ruler .hd{position:absolute;left:14px;top:8px;font:600 12px 'JetBrains Mono';letter-spacing:.12em;color:var(--d-ink2)}
+.ruler .pos{position:absolute;right:14px;top:8px;font:600 12px 'JetBrains Mono';color:var(--d-ink2)}
+.ruler .cur{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:700 34px/1.1 'JetBrains Mono';color:var(--d-ink)}
+.ruler .btn{position:absolute;bottom:12px;height:76px;border-radius:10px;background:var(--d-surf);display:grid;place-items:center;font:700 24px 'JetBrains Mono';cursor:pointer;user-select:none}
+.ruler .btn.big{width:64px}.ruler .btn.fine{width:56px}
+.ruler .btn:active{background:#34363c}
+.ruler .win{position:absolute;left:150px;right:150px;top:56px;bottom:12px;overflow:hidden}
+.ruler .win::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--acc)}
+.ruler .tick{position:absolute;top:6px;width:2px;background:#5a5d64;height:12px}
+.ruler .tick.maj{background:#cfd2d8;height:24px}
+.ruler .vib{position:absolute;top:0;width:6px;height:6px;border-radius:50%;background:var(--acc);transform:translateX(-50%)}
+.ruler .lbl{position:absolute;top:34px;transform:translateX(-50%);font:600 14px 'JetBrains Mono';color:var(--d-ink2);white-space:nowrap}
+.buzz .cur{animation:buzz .18s}
+@keyframes buzz{0%{transform:translateX(-50%) translateX(-3px)}25%{transform:translateX(-50%) translateX(3px)}50%{transform:translateX(-50%) translateX(-2px)}100%{transform:translateX(-50%)}}
+.chk{padding:6px 10px;font-size:12px;border-top:1px solid var(--line)}
+.ok{color:var(--ok)}.bad{color:var(--rec)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>YI M1 MONITOR — PROBE 03</h1>
+<p class="note">По вашему отзыву на probe 02. Верхняя строка: единая высота и общая линия центров, кнопка связи состыкована с верхним и левым краем как режимы, один язык заливки. FPS: три способа убрать перегруженность. Заряд: одной строкой вместе с радио. Линейка: у всех параметров ровно две риски между крупными шагами, подписи проверяются на наложение.</p>
+<div class="bar">
+  <span class="l">STATE</span>
+  <button data-st="normal" aria-pressed="true">NORMAL</button>
+  <button data-st="lossy" aria-pressed="false">LOSSY</button>
+  <button data-st="rec" aria-pressed="false">RECORDING</button>
+  <span class="l">&nbsp;SCENE</span><button id="bBright" aria-pressed="false">BRIGHT</button>
+  <span class="l">&nbsp;DIAG (i)</span><button id="bDiag" aria-pressed="false">ON</button>
+</div>
+
+<h2><b>S</b> ВЕРХНЯЯ СТРОКА В НАТУРАЛЬНУЮ ШИРИНУ (1280 pt), ВЫСОТА 46</h2>
+<p class="note">Сейчас: строка 56 pt, вкладки режима 46 pt, плашка связи 40 pt в y=8…48, значки и заряд центрированы на 28 pt — разные высоты и три разных линии центров. Здесь всё на одной линии y=23, строка и вкладки по 46 pt (на 10 pt больше места под кадр — это изменение константы TOPBAR в Ui.cpp). Пунктир — свободное место диагностики между режимами и правым блоком; число pt в подписи карточки.</p>
+<div id="strips"></div>
+<div class="q">Вопросы: какой язык вкладок (кромка или заливка)? Какой вариант FPS? Какая плотность справа (полная или компактная) — места хватает или нет?</div>
+
+<h2><b>P3</b> ЛИНЕЙКА — ДВЕ РИСКИ МЕЖДУ КРУПНЫМИ ШАГАМИ ДЛЯ ВСЕХ</h2>
+<p class="note">Крупные шаги — длинные метки с подписью и оранжевой точкой (вибро). Между соседними крупными всегда две короткие риски, одинаковый интервал у всех параметров. Указатель движется по настоящему положению значения: у выдержки каждая риска — настоящее значение (треть ступени); у баланса белого между 500 К лежит до девяти значений, поэтому ◂ ▸ двигает указатель между рисками (честная шкала в кельвинах). Крупное значение вынесено наверх, чтобы подписи не налезали. Проверка наложения подписей — под каждой линейкой.</p>
+<div id="rulers"></div>
+<div class="q">Вопросы: правильно ли я понял про риски (они у всех, у выдержки они настоящие значения, у остальных — шкала)? ISO: фиксация на каждом значении, между ними две риски — не вводит ли это в заблуждение?</div>
+</div>
+
+<script>
+const DATA=/*__DATA__*/null;
+const body=document.body;let STATE='normal',DIAG=false;
+document.getElementById('bBright').onclick=e=>{body.classList.toggle('bright');e.currentTarget.setAttribute('aria-pressed',body.classList.contains('bright'))};
+document.getElementById('bDiag').onclick=e=>{DIAG=!DIAG;e.currentTarget.setAttribute('aria-pressed',DIAG);renderStrips()};
+document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{STATE=b.dataset.st;document.querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderStrips()});
+
+/* ---- лента ---- */
+function scopeSVG(series,w,h,max=120){const st=w/(series.length-1);
+  const y=v=>(h-3-(Math.min(v,max)/max)*(h-6)).toFixed(1);
+  const pts=series.map((v,i)=>`${(i*st).toFixed(1)},${y(v)}`).join(' ');
+  const dots=series.map((v,i)=>v>50?`<circle cx="${(i*st).toFixed(1)}" cy="${y(v)}" r="2" fill="#ff6a1a"/>`:'').join('');
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><line x1="0" x2="${w}" y1="${y(50)}" y2="${y(50)}" stroke="#ff6a1a" stroke-opacity=".5" stroke-dasharray="3 3"/><polyline fill="none" stroke="#f0f0f2" stroke-width="1.2" points="${pts}"/>${dots}</svg>`}
+const calm=Array.from({length:40},(_,i)=>16+((i*7)%5));
+const lossy=calm.map((v,i)=>[8,19,27,33].includes(i)?55+((i*13)%50):v);
+const recS=Array.from({length:40},()=>118);
+
+/* ---- значки ---- */
+const wifi=`<svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="#f0f0f2" stroke-width="2.2"><path d="M2 8a13 13 0 0 1 18 0M5 12a8.5 8.5 0 0 1 12 0M8 16a4 4 0 0 1 6 0"/><circle cx="11" cy="18" r="1.4" fill="#f0f0f2" stroke="none"/></svg>`;
+const bt=`<svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="#9a9ea6" stroke-width="1.7"><path d="M8 1v18M8 1l5 5-10 8M8 19l5-5-10-8"/></svg>`;
+const camI=`<svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#9a9ea6" stroke-width="1.6"><rect x="1" y="3" width="18" height="12" rx="2"/><circle cx="10" cy="9" r="3.4"/><path d="M6 3l1.5-2h5L14 3"/></svg>`;
+const monI=`<svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#9a9ea6" stroke-width="1.6"><rect x="1" y="1" width="18" height="11" rx="1.5"/><path d="M7 15h6M10 12v3"/></svg>`;
+function bat(kind,level,full){ // камера: 4 сегмента, прибор: 10
+  const n=kind==='cam'?4:10, filled=kind==='cam'?Math.ceil(level/25):Math.round(level/10);
+  const cls=level<=15?'crit':(level<=30?'warn':'');
+  const w=kind==='cam'?(full?12:9):(full?5:4), h=full?16:13;
+  const segs=Array.from({length:n},(_,i)=>`<s class="${i<filled?'on':''}" style="width:${w}px;height:${h}px"></s>`).join('');
+  return `<div class="bat ${cls}">${kind==='cam'?camI:monI}<span class="seg ${cls}">${segs}</span><span class="num">${level}</span></div>`;
+}
+const LV={normal:{cam:75,mon:87},lossy:{cam:75,mon:87},rec:{cam:50,mon:82}};
+
+function strip(o){
+  const c=(on,col)=>`--c:${col}`;
+  const video=STATE==='rec';
+  const link={c:'#3cc850'};
+  let diag='';
+  const lossyNow=STATE==='lossy';
+  if(o.fps==='F1'){ if(lossyNow) diag=`<span class="scope haz" style="width:100px">${scopeSVG(lossy,100,28)}</span><span class="n">NET 14</span><span class="o">OURS 2</span>`; }
+  if(o.fps==='F2'){
+    if(STATE==='rec') diag=`<span class="scope flat" style="width:110px"><span class="fps">8</span>${scopeSVG(recS,110,28)}</span>`;
+    else if(lossyNow) diag=`<span class="scope haz" style="width:110px"><span class="fps" style="left:14px">17</span>${scopeSVG(lossy,110,28)}</span><span class="n">NET 14</span><span class="o">OURS 2</span>`;
+    else diag=`<span class="scope" style="width:110px"><span class="fps">30</span>${scopeSVG(calm,110,28)}</span>`; }
+  if(o.fps==='F3'){ diag=lossyNow?`<span class="scope haz" style="width:100px">${scopeSVG(lossy,100,28)}</span>`:''; }
+  const lv=LV[STATE], full=o.bat==='full';
+  const dec=DIAG?`<div class="decal"><b>${STATE==='rec'?8:(lossyNow?17:30)}</b> FPS · <b>12.0</b> MS · NET <b>${lossyNow?14:0}</b> · OURS <b>${lossyNow?2:0}</b> · GAP <b>${lossyNow?120:22}</b> MS</div>`:'';
+  return `<div class="${o.tabs}">
+   <div class="strip dev">
+    <div class="tab conn on" style="--c:#3cc850">DISCONNECT</div>
+    <div class="tab m ${video?'':'on'}" style="left:175px;--c:#ff6a1a">PHOTO</div>
+    <div class="tab m ${video?'on':''}" style="left:285px;--c:#e53935">VIDEO</div>
+    <div class="pwr"></div>
+    <div class="diag free">${diag}</div>
+    <div class="cluster">${wifi}${bt}${bat('cam',lv.cam,full)}${bat('mon',lv.mon,full)}</div>
+   </div>
+   <div class="frameMock dev">${dec}</div></div>`;
+}
+const VARS=[
+ {id:'A',title:'A · ЯЗЫК «КРОМКА» · FPS ПРЯЧЕТСЯ, КОГДА ВСЁ ХОРОШО · ЗАРЯД КОМПАКТНО',tabs:'edge',fps:'F1',bat:'compact',
+  legend:'Вкладки одинаковые тёмные; включённое отмечено цветной нижней кромкой (связь зелёная, режим оранжевый/красный). FPS и лента появляются сами, только когда поток ухудшился; всё остальное — по кнопке «i» (декаль на кадре, кнопка DIAG вверху).'},
+ {id:'B',title:'B · ЯЗЫК «ЗАЛИВКА» · ЛЕНТА С ЧИСЛОМ FPS ВНУТРИ · ЗАРЯД ПОЛНЫЙ',tabs:'fill',fps:'F2',bat:'full',
+  legend:'Включённое залито цветом (связь зелёная, режим оранжевый/красный). Лента всегда на месте, число FPS внутри неё — один элемент вместо двух.'},
+ {id:'C',title:'C · ЯЗЫК «КРОМКА» · ПУСТАЯ СТРОКА · ЗАРЯД ПОЛНЫЙ',tabs:'edge',fps:'F3',bat:'full',
+  legend:'Диагностики в строке нет совсем, кроме ленты при потерях (с штриховой кромкой). Числа — только в декали на кадре по кнопке «i» (сейчас эта кнопка в приложении ничего не делает).'}
+];
+function renderStrips(){
+  const host=document.getElementById('strips');host.innerHTML='';
+  VARS.forEach(v=>{
+    const card=document.createElement('div');card.className='card';
+    card.innerHTML=`<div class="cap">${v.title}<i class="free-i"></i></div><div class="stage"><div class="hold">${strip(v)}</div></div><div class="legend">${v.legend}</div>`;
+    host.appendChild(card);
+    const hold=card.querySelector('.hold');const sc=hold.firstElementChild;
+    const k=Math.min(1,(card.querySelector('.stage').clientWidth-24)/1280);
+    sc.style.transform=`scale(${k})`;sc.style.transformOrigin='0 0';sc.style.width='1280px';
+    hold.style.width=(1280*k)+'px';hold.style.height=(116*k)+'px';hold.style.overflow='hidden';
+    // свободное место диагностики: от x=655 до левого края правого блока минус 20
+    const cl=hold.querySelector('.cluster');const free=(1280-12-cl.offsetWidth-14)-655;
+    card.querySelector('.free-i').textContent=`правый блок ${cl.offsetWidth} pt · свободно для диагностики ≈ ${Math.max(0,free)} pt`;
+    const d=hold.querySelector('.diag');d.style.width=Math.max(0,free)+'px';
+  });
+}
+renderStrips();addEventListener('resize',renderStrips);
+
+/* ---- линейки ---- */
+const MAJ=84; const buzzOK='vibrate' in navigator;
+function mkRuler(key,title,startVal){
+  const d=DATA[key],vals=d.vals,det=d.det;let idx=Math.max(0,vals.indexOf(startVal));
+  function pos(i){ // положение значения в «крупных интервалах»
+    if(det.length===1)return 0;
+    if(i<=det[0]){return (i-det[0])/(det[1]-det[0]);}
+    const L=det.length-1;
+    if(i>=det[L]){return L+(i-det[L])/(det[L]-det[L-1]);}
+    for(let j=0;j<L;j++)if(i<=det[j+1])return j+(i-det[j])/(det[j+1]-det[j]);
+  }
+  const host=document.createElement('div');host.className='card';
+  host.innerHTML=`<div class="cap">${title}<i>${vals.length} значений · ${det.length} крупных шагов</i></div>
+  <div class="stage" style="padding:0"><div class="frame"><div class="box"></div>
+   <div class="ruler dev"><div class="hd">${d.label}</div><div class="cur"></div><div class="pos"></div>
+    <div class="btn big" style="left:10px" data-a="-D">◂◂</div><div class="btn fine" style="left:78px" data-a="-1">◂</div>
+    <div class="win"></div>
+    <div class="btn fine" style="right:78px" data-a="+1">▸</div><div class="btn big" style="right:10px" data-a="+D">▸▸</div>
+   </div></div></div><div class="chk"></div>
+  <div class="legend">◂ ▸ одно значение · ◂◂ ▸▸ к следующему крупному шагу (оранжевая точка, вибро). Две короткие риски между крупными — всегда.</div>`;
+  const win=host.querySelector('.win'),cur=host.querySelector('.cur'),posEl=host.querySelector('.pos'),ruler=host.querySelector('.ruler'),chk=host.querySelector('.chk');
+  function draw(){
+    win.innerHTML='';const w=win.clientWidth||600,c=w/2,p0=pos(idx),span=Math.ceil(c/MAJ)+2;
+    const lbls=[];
+    for(let j=Math.floor(p0)-span;j<=Math.ceil(p0)+span;j++){
+      if(j<0||j>=det.length)continue;
+      const x=c+(j-p0)*MAJ;
+      const t=document.createElement('div');t.className='tick maj';t.style.left=x+'px';win.appendChild(t);
+      const v=document.createElement('div');v.className='vib';v.style.left=x+'px';win.appendChild(v);
+      const l=document.createElement('div');l.className='lbl';l.style.left=x+'px';l.textContent=vals[det[j]].toUpperCase();win.appendChild(l);lbls.push(l);
+      if(j+1<det.length){for(const f of [1/3,2/3]){const m=document.createElement('div');m.className='tick';m.style.left=(x+f*MAJ)+'px';win.appendChild(m);}}
+    }
+    cur.textContent=vals[idx].toUpperCase();posEl.textContent=`${idx+1}/${vals.length}`;
+    // проверка наложения подписей (только видимых в окне)
+    const rs=lbls.map(l=>l.getBoundingClientRect()).filter(r=>r.right>win.getBoundingClientRect().left&&r.left<win.getBoundingClientRect().right);
+    let bad=0;for(let a=0;a<rs.length;a++)for(let b=a+1;b<rs.length;b++){if(rs[a].left<rs[b].right-0.5&&rs[b].left<rs[a].right-0.5)bad++;}
+    const minGap=rs.length>1?Math.min(...rs.slice(1).map((r,i)=>r.left-rs[i].right)):null;
+    chk.innerHTML=bad?`<span class="bad">наложение подписей: ${bad}</span>`:`<span class="ok">наложения подписей нет</span> · видимых ${rs.length}${minGap!==null?` · минимальный зазор ${minGap.toFixed(0)} px`:''}`;
+  }
+  function go(a){let n=idx;
+    if(a==='-1')n--;else if(a==='+1')n++;
+    else{const dir=a==='+D'?1:-1;n=idx+dir;while(n>=0&&n<vals.length&&!det.includes(n))n+=dir;}
+    n=Math.max(0,Math.min(vals.length-1,n));if(n===idx)return;idx=n;draw();
+    if(det.includes(idx)){ruler.classList.remove('buzz');void ruler.offsetWidth;ruler.classList.add('buzz');if(buzzOK)navigator.vibrate(40);}}
+  host.querySelectorAll('.btn').forEach(b=>b.onclick=()=>go(b.dataset.a));
+  setTimeout(draw,0);addEventListener('resize',draw);
+  return host;
+}
+const R=document.getElementById('rulers');
+R.appendChild(mkRuler('ShutterSpeed','SHUTTER','1/250s'));
+R.appendChild(mkRuler('WB','WB · КЕЛЬВИНЫ','5600'));
+R.appendChild(mkRuler('ISOSetting','ISO','400'));
+</script>
+</body>
+</html>

@@ -1,0 +1,1068 @@
+agent-tasks/AGENT_RESULT_04_all_parameter_keys.md:1:# Результат: ключи параметров всех команд
+agent-tasks/AGENT_RESULT_04_all_parameter_keys.md:3:## Краткий ответ
+agent-tasks/AGENT_RESULT_04_all_parameter_keys.md:6:## 0. Калибровка (обязательно первым разделом)
+agent-tasks/AGENT_RESULT_04_all_parameter_keys.md:13:## 1. ИТОГОВАЯ ТАБЛИЦА
+agent-tasks/AGENT_RESULT_04_all_parameter_keys.md:62:## 2. Приоритетная пятёрка — подробно
+agent-tasks/AGENT_RESULT_04_all_parameter_keys.md:64:### 1. `RCEisSwitchSet` `0x001566b0`
+agent-tasks/AGENT_RESULT_04_all_parameter_keys.md:122:### 2. `RCVASwitchSet` `0x00156484`
+agent-tasks/AGENT_RESULT_04_all_parameter_keys.md:179:### 3. `RCVAVolSet` `0x00156588`
+agent-tasks/AGENT_RESULT_04_all_parameter_keys.md:239:### 4. `RCVANoiseReduceSet` `0x00156614`
+agent-tasks/AGENT_RESULT_04_all_parameter_keys.md:296:### 5. `StartMovieStream` `0x00155f88`
+agent-tasks/AGENT_RESULT_04_all_parameter_keys.md:314:## 3. Готовые к отправке JSON-запросы
+agent-tasks/AGENT_RESULT_04_all_parameter_keys.md:338:## 4. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_RESULT_04_all_parameter_keys.md:339:## Что не получилось
+agent-tasks/AGENT_RESULT_07_encoder_config_with_data.md:1:# Результат: конфигурация энкодера (с .data)
+agent-tasks/AGENT_RESULT_07_encoder_config_with_data.md:3:## Краткий ответ
+agent-tasks/AGENT_RESULT_07_encoder_config_with_data.md:6:## 0. Санити-чеки (обе секции)
+agent-tasks/AGENT_RESULT_07_encoder_config_with_data.md:10:## 1. ПРОВЕРКА ГИПОТЕЗЫ: xref на 4K_30 и на контрольный MF
+agent-tasks/AGENT_RESULT_07_encoder_config_with_data.md:18:## 2. Таблица режимов (записи по полям, с адресами)
+agent-tasks/AGENT_RESULT_07_encoder_config_with_data.md:35:## 3. Числовой поиск битрейта
+agent-tasks/AGENT_RESULT_07_encoder_config_with_data.md:41:## 4. Профиль H.264
+agent-tasks/AGENT_RESULT_07_encoder_config_with_data.md:44:## 5. Лимит записи
+agent-tasks/AGENT_RESULT_07_encoder_config_with_data.md:47:## 6. КАРТА НАХОДОК
+agent-tasks/AGENT_RESULT_07_encoder_config_with_data.md:54:## 7. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_RESULT_07_encoder_config_with_data.md:59:## Что не получилось
+agent-tasks/AGENT_RESULT_01_firmware_repack.md:1:# Результат: характеризация repack
+agent-tasks/AGENT_RESULT_01_firmware_repack.md:3:## Краткий ответ
+agent-tasks/AGENT_RESULT_01_firmware_repack.md:6:## A. Round-trip
+agent-tasks/AGENT_RESULT_01_firmware_repack.md:44:## B. Контрольная сумма SUM
+agent-tasks/AGENT_RESULT_01_firmware_repack.md:71:# Вывод: 937595081 (точно совпадает с оригинальным SUM=937595081)
+agent-tasks/AGENT_RESULT_01_firmware_repack.md:74:# Вывод: 937234957 (точно совпадает с пересобранным SUM=937234957)
+agent-tasks/AGENT_RESULT_01_firmware_repack.md:78:## C. Откуда 6144 байта
+agent-tasks/AGENT_RESULT_01_firmware_repack.md:97:## D. Padding
+agent-tasks/AGENT_RESULT_01_firmware_repack.md:110:## Что не получилось / чему я не доверяю
+agent-tasks/AGENT_RESULT_02_videoformat_handler.md:1:# Результат: обработчик RCVideoFormatSet
+agent-tasks/AGENT_RESULT_02_videoformat_handler.md:3:## Краткий ответ
+agent-tasks/AGENT_RESULT_02_videoformat_handler.md:7:## 0. Санити-чек разметки
+agent-tasks/AGENT_RESULT_02_videoformat_handler.md:16:## 1. Обработчик 0x0015641c (полный декомпилированный код + разбор)
+agent-tasks/AGENT_RESULT_02_videoformat_handler.md:75:## 2. Калибровка: RCISOSet (0x00155a08) — какой ключ дал мой метод
+agent-tasks/AGENT_RESULT_02_videoformat_handler.md:125:## 3. RCImageAspect (0x00155754)
+agent-tasks/AGENT_RESULT_02_videoformat_handler.md:174:## 4. Структурные отличия
+agent-tasks/AGENT_RESULT_02_videoformat_handler.md:183:## 5. Готовые к отправке JSON-запросы
+agent-tasks/AGENT_RESULT_02_videoformat_handler.md:193:## 6. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:1:# Xiaomi YI M1 (Socionext EV9x): Передовые фронтиры реверса (Wi-Fi STA, YI-Log, Gyroflow, Bulb Mode)
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:3:> **Статус документа:** Исчерпывающий технический отчет по передовым системным подсистемам (Advanced Frontiers A–D).  
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:4:> **Целевая платформа:** Xiaomi YI M1 Mirrorless Camera (Xacti / Socionext EV9x "Mimasaka", Dual-Core ARM926EJ-S, μITRON 4.0, Broadcom BCM43430, Sony IMX269).  
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:5:> **Прошивка:** Firmware v3.2-int (`firmware.bin` sha256: `18608ea8369269e802778a4877e814ceeb06b3a24ea1eeab2ff5d564fa7e85c0`).  
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:6:> **Методологическое соответствие:** `agent-tasks/METHODOLOGY.md` (Уровни данных 0–3, обязательные теги верификации, техническая самокритика с тремя сценариями отказа).
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:10:## Содержание
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:21:## 1. Фронтир A: Wi-Fi стек Broadcom BCM43430, SoftAP и разблокировка режима клиента (STA Mode)
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:23:### 1.1 Архитектура беспроводного модуля
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:30:### 1.2 Штатный режим точки доступа (SoftAP Mode)
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:42:### 1.3 Разблокировка режима клиента (Station / STA Mode)
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:65:> [!TIP]
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:66:> **Инженерный потенциал (Беспроводной студийный Tethering):**  
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:67:> При вызове события `NETWORK_EVENT_STA_START` вместо `NETWORK_EVENT_AP_START` камера активирует встроенный DHCP-клиент (`dhcpc`), подключается к внешнему домашнему/студийному Wi-Fi роутеру и получает статический или динамический локальный IP (например, `192.168.1.150`).  
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:68:> Это устраняет главную проблему штатной прошивки: смартфон или ПК может одновременно управлять камерой по HTTP/UDP и сохранять доступ в Интернет!
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:72:## 2. Фронтир B: Аппаратный гамма-пайплайн ISP, Knee-компрессия и кинематографический профиль "YI-Log"
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:74:### 2.1 Аппаратный блок гамма-преобразования Socionext EV9x
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:85:### 2.2 Раздел калибровочных LUT матриц (`.data2`)
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:88:### 2.3 Синтез логарифмического профиля "YI-Log"
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:103:## 3. Фронтир C: Стабилизация, внешний микроконтроллер «TEBURE MICON» и интеграция с Gyroflow
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:105:### 3.1 Аппаратный микроконтроллер гироскопа (`TEBURE MICON`)
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:111:### 3.2 Рабочий буфер электронной стабилизации (`0x5F36AC00`)
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:116:### 3.3 Экспорт сырой гиро-телеметрии в Gyroflow
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:126:## 4. Фронтир D: Контроллер развертки сенсора (Timing Generator) и длинные выдержки Bulb
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:128:### 4.1 Блок Timing Generator (`0x5FFD1000`)
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:137:### 4.2 Таблица выдержек (`0x00531D40`) и снятие лимита 30 секунд
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:155:### 4.3 Технология Dual Conversion Gain (DCG) сенсора IMX269
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:162:## 5. Техническая самокритика и потенциальные отказы анализа
+agent-tasks/ADVANCED_FRONTIERS_WIFI_LOG_GYRO_BULB.md:178:## 6. Сводная матрица верификации
+agent-tasks/AGENT_RESULT_03_byte_identical_repack.md:1:# Результат: repack с идентичной раскладкой
+agent-tasks/AGENT_RESULT_03_byte_identical_repack.md:3:## Краткий ответ
+agent-tasks/AGENT_RESULT_03_byte_identical_repack.md:6:## 1. Эталон (таблица подсекций оригинала: смещение, размер, полный sha256)
+agent-tasks/AGENT_RESULT_03_byte_identical_repack.md:15:## 2. Что я изменил в коде
+agent-tasks/AGENT_RESULT_03_byte_identical_repack.md:50:## 3. Проверка по 5 пунктам шага 4 (с конкретными числами)
+agent-tasks/AGENT_RESULT_03_byte_identical_repack.md:65:## 4. Двойной round-trip (шаг 5)
+agent-tasks/AGENT_RESULT_03_byte_identical_repack.md:73:## 5. Насколько решение общее, а не подогнанное
+agent-tasks/AGENT_RESULT_03_byte_identical_repack.md:76:## 6. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_RESULT_03_byte_identical_repack.md:82:## Что не получилось
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:1:# Xiaomi YI M1: CDAF Engine, MFT Lens Driver, APEX 3A & Electronic Shutter Specification
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:12:## Executive Summary
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:22:## 1. Contrast Detection Autofocus (CDAF) & Hardware Focus Peaking
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:24:### 1.1 The Hardware CDAF Filter Registers
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:48:### 1.2 Focus Peaking Implementation on LCD Framebuffer
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:71:### 1.3 Zebra Stripes (Highlight Clipping Warning)
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:78:## 2. Micro Four Thirds (MFT) Lens Driver Architecture & Focus Stacking
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:80:### 2.1 The `mFTS_*` Jump Table (`0x003bfbc4`–`0x003bfc04`)
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:94:### 2.2 Global Lens Context in BSS (`0xc14ac714` / `0xc14ac78c`)
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:113:### 2.3 Automated Focus Stacking Algorithm
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:129:## 3. APEX 3A Exposure Core & Telemetry Logger (`AWB_DEBUG_MODE`)
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:131:### 3.1 Mathematical Implementation of APEX
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:149:### 3.2 Still Capture 3A State Machine (`0x0036e308`)
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:180:### 3.3 Diagnostic SD Telemetry: `L%04d-%02d.TXT`
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:187:## 4. Electronic Shutter (Silent Shooting) & Readout Pipeline
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:189:### 4.1 Mechanical vs Electronic Shutter Architecture
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:203:### 4.2 Actuation Routine Analysis
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:210:## 5. Mandatory Technical Self-Critique & Failure Modes
+agent-tasks/ADVANCED_FRONTIERS_CDAF_LENS_APEX_ESHUTTER.md:223:## 6. Verification Summary & Status
+agent-tasks/AGENT_RESULT_06_encoder_config.md:1:# Результат: конфигурация энкодера
+agent-tasks/AGENT_RESULT_06_encoder_config.md:3:## Краткий ответ
+agent-tasks/AGENT_RESULT_06_encoder_config.md:6:## 1. Санити-чек загрузки
+agent-tasks/AGENT_RESULT_06_encoder_config.md:9:## 2. Направление A: 4K_30 vs 4K_30_LOW
+agent-tasks/AGENT_RESULT_06_encoder_config.md:13:## 3. Направление B: числовой поиск битрейта
+agent-tasks/AGENT_RESULT_06_encoder_config.md:20:## 4. Направление C: лимит записи
+agent-tasks/AGENT_RESULT_06_encoder_config.md:24:## 5. Направление D: профиль H.264
+agent-tasks/AGENT_RESULT_06_encoder_config.md:27:## 6. Направление E: конвейер кодека
+agent-tasks/AGENT_RESULT_06_encoder_config.md:33:## 7. КАРТА НАХОДОК
+agent-tasks/AGENT_RESULT_06_encoder_config.md:42:## 8. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md:1:# Исследование продвинутых направлений прошивки Xiaomi YI M1 (Directions 1–5)
+agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md:11:## Введение
+agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md:22:## 1. Направление 1: Практическая активация режима веб-камеры USB UVC 1.10
+agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md:24:### 1.1 Архитектурный контекст и логика выбора режима
+agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md:61:### 1.2 Однобайтный патч активации UVC
+agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md:75:## 2. Направление 2: Архитектура бутстрап-загрузчика (The Resident SD Loader)
+agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md:77:### 2.1 Анализ точки врезки в `ESTEG.DBG`
+agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md:88:### 2.2 Схема бутстрап-хука и управление кэшами ARM926EJ-S
+agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md:119:## 3. Направление 3: Протокол объективов Micro Four Thirds (`.lens_cpu` / MCU CXI606)
+agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md:121:### 3.1 Архитектура взаимодействия с объективом
+agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md:139:## 4. Направление 4: Аудиотракт, 24-бит LPCM и параметры записи звука
+agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md:141:### 4.1 Исследование конвейера звука
+agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md:154:## 5. Направление 5: Анализ недокументированной BLE характеристики `0x41106da3`
+agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md:156:### 5.1 Обнаружение и свойства характеристики
+agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md:162:### 5.2 Обработчик в прошивке и скрипт пассивного чтения
+agent-tasks/ADVANCED_RESEARCH_TRACKS_01_05.md:175:## 6. Обязательный раздел самокритики (Mandatory Self-Critique)
+agent-tasks/AGENT_RESULT_12c_track4_fixes.md:1:# Исправления: Track 4 по AUDIT_2026-10-15.md
+agent-tasks/AGENT_RESULT_12c_track4_fixes.md:3:## Краткий итог
+agent-tasks/AGENT_RESULT_12c_track4_fixes.md:11:## Пункт 1 аудита: Проверка точки перехвата и code cave
+agent-tasks/AGENT_RESULT_12c_track4_fixes.md:12:> *Верно: на 0x1dc20 стоит `ldrh r0,[r4]`, пещера 0x43f480 нулевая (928 байт: 0x43f479…0x43f820).*
+agent-tasks/AGENT_RESULT_12c_track4_fixes.md:16:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12c_track4_fixes.md:25:## Пункт 2 аудита: Сопоставление кодов Q/Playback и «одновременное нажатие»
+agent-tasks/AGENT_RESULT_12c_track4_fixes.md:26:> *НЕ ДОКАЗАНО: сопоставление Q/Playback. `subs r0,r4,#0xcb47; cmp r0,#2` доказывает только «событие ∈ {0xcb47,0xcb48}», но не то, какое из них Q, а какое Playback, и не «одновременное нажатие».*
+agent-tasks/AGENT_RESULT_12c_track4_fixes.md:30:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12c_track4_fixes.md:44:## Пункт 3 аудита: Процедура запуска Wi-Fi AP `0x00163868`
+agent-tasks/AGENT_RESULT_12c_track4_fixes.md:45:> *НЕ ДОКАЗАНО: `0x163868` как «чистый асинхронный запуск Wi-Fi». В теле есть условие `bl 0x309e58; beq` и вызовы UI (0x1497e4, 0x1862fc); контекст вызова из задачи кнопок и предусловия не проверены. «Unbound in Live View» — без доказательства.*
+agent-tasks/AGENT_RESULT_12c_track4_fixes.md:49:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12c_track4_fixes.md:71:## Пункт 4 аудита: Противоречие в сценарии Blueprint
+agent-tasks/AGENT_RESULT_12c_track4_fixes.md:72:> *Для хука нужна перепрошивка. Блюпринт приводит это как «без риска» в варианте 1 (см. Track 7 п.4).*
+agent-tasks/AGENT_RESULT_12c_track4_fixes.md:76:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12c_track4_fixes.md:82:## Критика собственного вывода
+agent-tasks/AGENT_RESULT_12c_track4_fixes.md:89:## Что не получилось
+agent-tasks/AGENT_RESULT_12a_track1_fixes.md:1:# Исправления: Track 1 по AUDIT_2026-10-15.md
+agent-tasks/AGENT_RESULT_12a_track1_fixes.md:3:## Краткий итог
+agent-tasks/AGENT_RESULT_12a_track1_fixes.md:11:## Пункт 1 аудита: «ВЫПОЛНЕНО» без запуска на камере и атрибуция APK
+agent-tasks/AGENT_RESULT_12a_track1_fixes.md:12:> *«ВЫПОЛНЕНО» без запуска на камере. Известно: после выключения питания камеры BLE-рукопожатие нужно заново, поэтому кэш токена может работать только пока питание не отключалось. Переименовать в «гипотеза».*
+agent-tasks/AGENT_RESULT_12a_track1_fixes.md:16:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12a_track1_fixes.md:49:## Критика собственного вывода
+agent-tasks/AGENT_RESULT_12a_track1_fixes.md:56:## Что не получилось
+agent-tasks/AGENT_RESULT_09_sdk_write_paths.md:1:# Результат: пути записи сервисных режимов
+agent-tasks/AGENT_RESULT_09_sdk_write_paths.md:3:## 1. ТАБЛИЦА ПО ВСЕМ 10 РЕЖИМАМ
+agent-tasks/AGENT_RESULT_09_sdk_write_paths.md:17:## 2. Потребители флагов (шаг 1)
+agent-tasks/AGENT_RESULT_09_sdk_write_paths.md:22:## 3. Разбор явных веток (шаг 2)
+agent-tasks/AGENT_RESULT_09_sdk_write_paths.md:34:## 4. Функции записи, найденные в прошивке (шаг 3)
+agent-tasks/AGENT_RESULT_09_sdk_write_paths.md:37:## 5. WIFIDUMP.SDK
+agent-tasks/AGENT_RESULT_09_sdk_write_paths.md:40:## 6. NOSLEEP.SDK
+agent-tasks/AGENT_RESULT_09_sdk_write_paths.md:43:## 7. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_RESULT_09_sdk_write_paths.md:44:## Что не получилось
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:1:# Исправления: Track 7 по AUDIT_2026-10-15.md
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:3:## Краткий итог
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:12:## Пункт 1 аудита: Ошибка ёмкости «ESTEG1–4 дают до 153 КБ»
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:13:> *ОШИБКА: «ESTEG1–4 дают до 153 КБ». `0xedc8` грузит каждый файл в один и тот же буфер `0x5f439c00` (литерал на 0xedf8), размер 0x7800. 5 × 30 714 = 153 570 — арифметика, а не ёмкость. Накопления в RAM нет, пока потребитель не копирует каждый блок.*
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:17:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:39:## Пункт 2 аудита и Практический вопрос: Передача управления в буфер `0x5f439c00`
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:40:> *НЕ ДОКАЗАНО: «код выполняется». Показано только чтение файла в буфер. Передача управления в `0x5f439c00` не найдена: ctgry=2 лишь записывает указатель в `[0xc14617f0]` как таблицу стабилизации, ctgry=15 идёт в `0x358dc4`/`0x370678`. Нужен конкретный путь управления, иначе «нулевой риск» и «Magic Lantern» не обоснованы.*
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:44:### Углублённый реверс-инжиниринг всех ссылок на `0x5f439c00` и `0xc14617f0`
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:66:## Пункт 3 аудита: Ошибка в описании архитектуры процессора (MMU vs MPU)
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:67:> *ОШИБКА в аргументации «нет защиты»: ARM926EJ-S имеет MMU и раздельные кэши, а не MPU. Для исполнения только что записанного кода нужны очистка D-cache и инвалидация I-cache. Ссылка на CP15 c6 как «MPU» требует проверки по 0x27cc–0x27f0.*
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:71:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:86:## Пункт 4 аудита: Противоречие в сценарии Blueprint
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:87:> *ПРОТИВОРЕЧИЕ в Blueprint (вариант 1): «долгое нажатие Playback → Wi-Fi без прошивки NAND». Хук кнопки (Track 4) лежит в `.text` (0x1dc20) и требует перепрошивки; ESTEG-буфер его не активирует.*
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:91:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:97:## Пункт 5 аудита: Подтверждённые факты парсера ESTEG.DBG
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:98:> *Верно: лимит `$datasize+6 > 0x7800`, разбор тегов, имена ESTEG..ESTEG4.DBG.*
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:107:## Критика собственного вывода
+agent-tasks/AGENT_RESULT_12f_track7_fixes.md:114:## Что не получилось
+agent-tasks/AGENT_RESULT_05_value_tables.md:1:# Результат: таблицы значений
+agent-tasks/AGENT_RESULT_05_value_tables.md:3:## Краткий ответ
+agent-tasks/AGENT_RESULT_05_value_tables.md:6:## 1. Границы пулов
+agent-tasks/AGENT_RESULT_05_value_tables.md:11:## 2. Карта: команда → значения
+agent-tasks/AGENT_RESULT_05_value_tables.md:30:## 3. 🔍 НОВЫЕ ЗНАЧЕНИЯ, которых нет в наших справочниках
+agent-tasks/AGENT_RESULT_05_value_tables.md:77:## 4. Проверка на ложные срабатывания
+agent-tasks/AGENT_RESULT_05_value_tables.md:85:## 5. Готовые к отправке JSON-запросы
+agent-tasks/AGENT_RESULT_05_value_tables.md:122:## 6. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_RESULT_05_value_tables.md:131:## Что не получилось
+agent-tasks/AGENT_RESULT_12b_track3_fixes.md:1:# Исправления: Track 3 по AUDIT_2026-10-15.md
+agent-tasks/AGENT_RESULT_12b_track3_fixes.md:3:## Краткий итог
+agent-tasks/AGENT_RESULT_12b_track3_fixes.md:11:## Пункт 1 аудита: «100% идемпотентно, SHA-256 match» противоречит проверке владельца
+agent-tasks/AGENT_RESULT_12b_track3_fixes.md:12:> *«100% идемпотентно, SHA-256 match» ПРОТИВОРЕЧИТ проверке владельца: размер сохранён (11 704 832) и патч 4 байт доходит, но упакованный файл отличается от заводского в ~7,28 млн байт (другое LZSS-кодирование). Заявлять «match» можно только про хэши распакованных секций. Принимает ли камера такую упаковку — неизвестно. Прошивать нельзя.*
+agent-tasks/AGENT_RESULT_12b_track3_fixes.md:16:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12b_track3_fixes.md:37:## Критика собственного вывода
+agent-tasks/AGENT_RESULT_12b_track3_fixes.md:44:## Что не получилось
+agent-tasks/AGENT_RESULT_08_service_sdk_modes.md:1:# Анализ функции проверки SDK-режимов (task08)
+agent-tasks/AGENT_RESULT_08_service_sdk_modes.md:3:## 1. Ответь по коду:
+agent-tasks/AGENT_RESULT_08_service_sdk_modes.md:4:### Как проверяется наличие файла? Какую функцию она вызывает — открытие файла, поиск по каталогу, stat? Приведи адрес вызываемой функции.
+agent-tasks/AGENT_RESULT_08_service_sdk_modes.md:8:### Где именно ищутся файлы — корень карты, подкаталог? Видна ли строка пути или имя тома?
+agent-tasks/AGENT_RESULT_08_service_sdk_modes.md:11:### Требуется ли содержимое файла, или достаточно самого факта существования? Читаются ли байты из него?
+agent-tasks/AGENT_RESULT_08_service_sdk_modes.md:14:### Как записывается результат в 0xc1510dc4/0xc1510dc8: битовая маска (какой бит какому индексу файла), массив байт, что-то ещё? Дай точную раскладку индекс→бит.
+agent-tasks/AGENT_RESULT_08_service_sdk_modes.md:26:### Что делают строки TEST MENU / PLAY TEST / DARK TEST / TSD TEST в этой же функции?
+agent-tasks/AGENT_RESULT_08_service_sdk_modes.md:32:## 2. Безопасны ли эти режимы для камеры?
+agent-tasks/AGENT_RESULT_08_service_sdk_modes.md:37:## 3. Таблица и вывод (Self-critique)
+agent-tasks/AGENT_RESULT_10_wifidump.md:1:# Результат: WIFIDUMP.SDK
+agent-tasks/AGENT_RESULT_10_wifidump.md:3:## 1. Краткий ответ
+agent-tasks/AGENT_RESULT_10_wifidump.md:7:## 2. Какие вызовы геттера относятся к индексу 7 (шаг 1)
+agent-tasks/AGENT_RESULT_10_wifidump.md:22:## 3. Что происходит при флаге = 1 (шаг 2)
+agent-tasks/AGENT_RESULT_10_wifidump.md:39:## 4. Имя файла и шаблон (шаг 3)
+agent-tasks/AGENT_RESULT_10_wifidump.md:42:## 5. Файловые функции прошивки (шаг 4)
+agent-tasks/AGENT_RESULT_10_wifidump.md:46:## 6. Остальные режимы (шаг 5)
+agent-tasks/AGENT_RESULT_10_wifidump.md:49:## 7. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:1:# Исправления: Track 6 по AUDIT_2026-10-15.md
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:3:## Краткий итог
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:11:## Пункт 1 аудита: Ошибка опкода патча 30 минут по адресу `0x000861ac`
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:12:> *ОШИБКА, патч не применится. По 0x861ac в прошивке `60 00 00 ca` (слово 0xca000060, `bgt 0x86334`). В отчёте, Blueprint и `patch_track6_firmware.py` стоит `5f 00 00 ca`. Скрипт упадёт с ValueError (проверка `expected`). Исправить везде и пересчитать цель перехода (0x86334 = 0x861ac+8+0x60*4).*
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:16:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:29:## Пункт 2 аудита: Противоречие со снятием лимита и лимит FAT32
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:30:> *ПРОТИВОРЕЧИЕ, «снятие лимита 30 минут». Владелец записал FHD_24 37:33, значит лимит 1800 с в этом режиме не действует. Сравнение в 0x861a8 — это число кадров против `[ctx+0x6c]`, а не единственный стоп. Для режимов с таблицей 0x52f942 литерал 0x875e8 используется только в одной ветке (`cmp r2,#0xb`, 0x874d8). Реальный потолок: файл 4 ГБ на FAT32. Формулировку «записывает до заполнения карты» убрать.*
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:34:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:47:## Пункт 3 аудита: Неработоспособность Clean HDMI по адресу `0x00034ba8`
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:48:> *НЕ ДОКАЗАНО, вероятно не работает: Clean HDMI (0x34ba8). 0x34ba8 лежит в линейной цепочке вызовов, которая заканчивается `mov r0,#0 ; bl 0x1165e0` (0x34bec/0x34bf0). То есть итоговое состояние после этой функции всё равно «0».*
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:52:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:78:## Пункт 4 аудита: Противоречие по статусу `4K_30_LOW`
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:79:> *ПРОТИВОРЕЧИЕ: `4K_30_LOW` «fully functional». Владелец проверил: камера принимает, но откатывается на 4K_30. Убрать «рабочий».*
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:83:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:88:## Пункт 5 аудита: Недоказанность VGA_240 / 720P_60 и сенсорного кропа
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:89:> *НЕ ДОКАЗАНО: «VGA_240 / 720P_60 работают», «2880_24 не работает из-за таблицы сенсора IMX269». Нет ни дизассемблера таблицы сенсора, ни эмпирических данных.*
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:93:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:98:## Пункт 6 аудита: Подтверждённые факты видео-пайплайна
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:99:> *Верно: таблица форматов `0xc09c2ef0` (13 строк, адреса, индексы) сходится с .data/.rodata; байты 0x87554 (`00 50 a0 21`) и 0x34ba8 (`01 00 a0 e3`) совпадают.*
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:108:## Критика собственного вывода
+agent-tasks/AGENT_RESULT_12e_track6_fixes.md:115:## Что не получилось
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:1:# AGENT TASK 03 — Сделать repack с раскладкой, идентичной оригиналу
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:9:> ⚠️ **Ты работаешь параллельно с другим агентом (Task 02).** Он гоняет Ghidra и
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:10:> сидит в `agent-tasks/work/task02/`. **Не заходи туда.** Также **не запускай Ghidra** —
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:11:> она тяжёлая, вы забьёте машину вдвоём.
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:15:## 0. ЖЁСТКИЕ ОГРАНИЧЕНИЯ
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:31:## 1. Задача в одном предложении
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:36:## 2. Контекст: что уже установлено (данность, перепроверять не нужно)
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:65:## 3. Почему это важно (мотивация, не инструкция к действию)
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:74:## 4. Идея решения (проверь её, но не считай истиной)
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:89:## 5. Что сделать
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:91:### Шаг 1 — Подготовка
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:96:### Шаг 2 — Зафиксировать эталон
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:100:### Шаг 3 — Реализовать добивку
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:109:### Шаг 4 — Проверить результат
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:120:### Шаг 5 — Двойной round-trip (проверка на устойчивость)
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:129:## 6. Формат отчёта
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:134:# Результат: repack с идентичной раскладкой
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:136:## Краткий ответ
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:139:## 1. Эталон (таблица подсекций оригинала: смещение, размер, полный sha256)
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:140:## 2. Что я изменил в коде
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:142:## 3. Проверка по 5 пунктам шага 4 (с конкретными числами)
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:143:## 4. Двойной round-trip (шаг 5)
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:144:## 5. Насколько решение общее, а не подогнанное
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:145:## 6. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:146:## Что не получилось
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:149:### Раздел 5 — «Насколько решение общее»
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:154:### Раздел 6 — «КРИТИКА СОБСТВЕННОГО ВЫВОДА» (обязателен)
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:160:### Правила отчёта
+agent-tasks/AGENT_TASK_03_byte_identical_repack.md:170:## 7. Критерии приёмки
+agent-tasks/AGENT_RESULT_11_uploadml_format.md:1:# Результат: формат запроса UploadML
+agent-tasks/AGENT_RESULT_11_uploadml_format.md:3:## 1. Краткий ответ
+agent-tasks/AGENT_RESULT_11_uploadml_format.md:6:## 2. Поля запроса (вопрос 1)
+agent-tasks/AGENT_RESULT_11_uploadml_format.md:12:## 3. Путь сохранения (вопрос 2)
+agent-tasks/AGENT_RESULT_11_uploadml_format.md:17:## 4. Транспорт (вопрос 3)
+agent-tasks/AGENT_RESULT_11_uploadml_format.md:24:## 5. Проверки перед сохранением (вопрос 4)
+agent-tasks/AGENT_RESULT_11_uploadml_format.md:27:## 6. Файловые функции (вопрос 5)
+agent-tasks/AGENT_RESULT_11_uploadml_format.md:30:## 7. Полный декомпилированный код обработчика 0x00155544
+agent-tasks/AGENT_RESULT_11_uploadml_format.md:85:## 8. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_TASK_05_value_tables.md:1:# AGENT TASK 05 — Добыть все таблицы допустимых значений (чистый Python)
+agent-tasks/AGENT_TASK_05_value_tables.md:9:> ⚠️ **Параллельно работает другой агент (Task 04).** Он гоняет **Ghidra** и сидит
+agent-tasks/AGENT_TASK_05_value_tables.md:10:> в `agent-tasks/work/task04/`. **Не заходи туда и НЕ ЗАПУСКАЙ GHIDRA** — она
+agent-tasks/AGENT_TASK_05_value_tables.md:11:> съедает всю память, вы забьёте машину вдвоём. Твоя задача Ghidra не требует
+agent-tasks/AGENT_TASK_05_value_tables.md:12:> вообще: только Python и чтение байт.
+agent-tasks/AGENT_TASK_05_value_tables.md:16:## 0. ЖЁСТКИЕ ОГРАНИЧЕНИЯ
+agent-tasks/AGENT_TASK_05_value_tables.md:30:## 1. Задача в одном предложении
+agent-tasks/AGENT_TASK_05_value_tables.md:35:## 2. Зачем
+agent-tasks/AGENT_TASK_05_value_tables.md:47:## 3. Входные данные
+agent-tasks/AGENT_TASK_05_value_tables.md:65:### Что уже известно (данность, перепроверять не надо)
+agent-tasks/AGENT_TASK_05_value_tables.md:98:## 4. Что сделать
+agent-tasks/AGENT_TASK_05_value_tables.md:100:### Шаг 1 — Полный дамп строк
+agent-tasks/AGENT_TASK_05_value_tables.md:108:### Шаг 2 — Найти границы «пула значений»
+agent-tasks/AGENT_TASK_05_value_tables.md:114:### Шаг 3 — Сгруппировать значения по смыслу
+agent-tasks/AGENT_TASK_05_value_tables.md:138:### Шаг 4 — ГЛАВНОЕ: найти значения, которых нет в интерфейсе камеры
+agent-tasks/AGENT_TASK_05_value_tables.md:148:### Шаг 5 — Проверка на ложные срабатывания
+agent-tasks/AGENT_TASK_05_value_tables.md:153:## 5. Формат отчёта
+agent-tasks/AGENT_TASK_05_value_tables.md:158:# Результат: таблицы значений
+agent-tasks/AGENT_TASK_05_value_tables.md:160:## Краткий ответ
+agent-tasks/AGENT_TASK_05_value_tables.md:163:## 1. Границы пулов (адреса, чем ограничены)
+agent-tasks/AGENT_TASK_05_value_tables.md:164:## 2. Карта: команда → значения (таблицы с RAM-адресами)
+agent-tasks/AGENT_TASK_05_value_tables.md:165:## 3. 🔍 НОВЫЕ ЗНАЧЕНИЯ, которых нет в наших справочниках
+agent-tasks/AGENT_TASK_05_value_tables.md:167:## 4. Проверка на ложные срабатывания
+agent-tasks/AGENT_TASK_05_value_tables.md:168:## 5. Готовые к отправке JSON-запросы
+agent-tasks/AGENT_TASK_05_value_tables.md:169:## 6. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_TASK_05_value_tables.md:170:## Что не получилось
+agent-tasks/AGENT_TASK_05_value_tables.md:173:### Раздел 5 — «Готовые запросы»
+agent-tasks/AGENT_TASK_05_value_tables.md:181:### Раздел 6 — «КРИТИКА СОБСТВЕННОГО ВЫВОДА» (обязателен)
+agent-tasks/AGENT_TASK_05_value_tables.md:187:### Правила
+agent-tasks/AGENT_TASK_05_value_tables.md:195:## 6. Критерии приёмки
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:1:# Исправления: Track 5 по AUDIT_2026-10-15.md
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:3:## Краткий итог
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:11:## Пункт 1 аудита: Ошибка в описании ветвления в `0x000b1930`
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:12:> *ОШИБКА в описании состояния. В `0xb1930` `[0xc1401178]==0` ведёт сразу в режим 4 (MSC, 0xb19a8…0xb19c0), а не «читает меню». `==1` → режим 5; `==3` → режим 8; меню читается только при 2 и ≥4 (0xb19d0), и этот путь возвращает 4.*
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:16:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:47:## Пункт 2 аудита: Недоказанность активации UVC через переменную или патч
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:48:> *НЕ ДОКАЗАНО: «UVC включается через [0xc1401178]=3 / immediate via patch». Единственный писатель значения 3, `0x3fd778`, вызывается только через обёртку `0x3fd764`; у неё два вызова (0x150a98, 0x150b04) и оба передают селектор 0 (сброс). Селектор 2 (→3) никто не передаёт.*
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:52:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:64:## Пункт 3 аудита: Недоказанность патча меню `0x000c19d4` (`mov r5, #5 -> #8`)
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:65:> *НЕ ДОКАЗАНО: патч `0xc19d4 mov r5,#5 → #8`. Путь 0xc19xx предваряется другими вызовами (0xfa78, 0xb3f04, 0x109744), чем путь состояния 3 (0x125d18, 0xb183c, 0xa5350). Работоспособность `0xb4cf0(8)` в таком контексте не показана.*
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:69:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:76:## Пункт 4 аудита: Переключение через ESTEG.DBG / SDK-файлы
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:77:> *НЕ ДОКАЗАНО: «Method 2: SD triggers / ESTEG.DBG ставит переменную состояния». Парсер ESTEG не пишет в произвольный RAM (см. Track 7). Среди 10 `.SDK`-триггеров (0x53117f) нет ничего про USB.*
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:81:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:100:## Пункт 5 аудита: Задержка «<35 мс» и совместимость без драйверов
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:101:> *НЕ ДОКАЗАНО: «<35 мс», «поддерживается macOS/Windows/Linux без драйверов» для bulk-UVC. Измерений нет; bulk-UVC на macOS/Windows сомнителен.*
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:105:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:112:## Пункт 6 аудита: Подтверждённые факты USB-стека
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:113:> *Верно: UDC 0x22000000, диспетчер 0x2fdfa0, дескрипторы 0x85d8ac, отсутствие CDC/RNDIS (строки Broadcom).*
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:123:## Критика собственного вывода
+agent-tasks/AGENT_RESULT_12d_track5_fixes.md:130:## Что не получилось
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:1:# Спецификация: Архитектура сопроцессора Core 2 (.xc_subcpu) и протокол стриминга LiveView (UDP 54321)
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:3:> **Стандарт верификации**: Все технические утверждения строго размечены метками `[статически]`, `[проверено на камере]`, `[ГИПОТЕЗА]` в соответствии с обновлённой методологией [`agent-tasks/METHODOLOGY.md`](file://~/Documents/Xiaomi%20YI%20M1%20Mirrorless%20Camera%20Software/agent-tasks/METHODOLOGY.md).  
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:4:> **Дата аудита**: 16 октября 2026 г.  
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:5:> **Исследованные бинарные файлы**:  
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:6:> - `firmware.bin.0.00008192.decompressed` (.text, база `0x00002000`)  
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:7:> - `firmware.bin.0.03127296.decompressed` (.rodata, база `0x0043F800`)  
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:8:> - `firmware.bin.2.IPL` (PureNAND Bootloader, VMA в SRAM `0x23000000`)  
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:9:> - `firmware.bin.3.PTBL` (NAND Partition Table `@PEI`)  
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:10:> - `LiveViewReceiver.swift` / `camera_session.py` (референсные сетевые клиенты)
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:14:## 1. Ядро Core 2 (`ARM926_2` / `.xc_subcpu`): Аппаратный видеопроцессор H.264
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:16:### 1.1 Топология и размещение в памяти
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:30:### 1.2 Аппаратные регистры межъядерного взаимодействия (MMIO Inter-Core IPC)
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:32:- **`0x300A0000`**: Регистр статуса межъядерной шины (Inter-Core Bus Status).
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:45:## 2. Сетевой стек и протокол трансляции LiveView (UDP 54321)
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:47:### 2.1 Жизненный цикл сессии LiveView (HTTP Control)
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:59:### 2.2 Формат пакетов UDP-датаграмм (Wire Protocol на порту 54321)
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:85:### 2.3 Анатомия собранного кадра (Reassembled Frame Payload)
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:123:### 2.4 Аппаратная особенность: Обязательный Wi-Fi Keep-Alive (Радио-дозинг)
+agent-tasks/CORE2_SUBCPU_AND_LIVEVIEW_NETWORK_SPEC.md:131:## 3. Самокритика и потенциальные сбои (Self-Critique)
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:1:# AGENT TASK 08 — Сервисные режимы `.SDK`: что они делают и что из них ОПАСНО
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:11:## 0. ЖЁСТКИЕ ОГРАНИЧЕНИЯ
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:25:## 1. Зачем эта задача — прочитай, это влияет на приоритеты
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:43:### ГЛАВНЫЙ ВОПРОС ЗАДАЧИ — БЕЗОПАСНОСТЬ
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:59:## 2. Что уже установлено (данность, перепроверять не нужно)
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:87:## 3. Окружение и загрузка
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:95:### Загружай ВСЕ ТРИ секции в ОДНУ программу
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:110:### Известные грабли
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:119:## 4. Что сделать
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:121:### Шаг 1 — Разобрать функцию проверки (главное)
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:137:### Шаг 2 — БЕЗОПАСНОСТЬ (по важности — первый)
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:144:> **Меняет ли он только поведение в RAM, или что-то ЗАПИСЫВАЕТ (калибровку, настройки,
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:145:> флеш)?**
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:159:### Шаг 3 — `WIFIDUMP.SDK` отдельно
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:173:### Шаг 4 — `NOSLEEP.SDK` отдельно
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:178:## 5. Формат отчёта
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:183:# Результат: сервисные режимы .SDK
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:185:## Краткий ответ
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:189:## 1. ТАБЛИЦА БЕЗОПАСНОСТИ   <- главный раздел, помести его вторым
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:192:## 2. Функция проверки (полный декомпилированный код + разбор пунктов 1-5 шага 1)
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:193:## 3. Раскладка флагов: индекс файла -> бит/байт
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:194:## 4. WIFIDUMP.SDK
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:195:## 5. NOSLEEP.SDK
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:196:## 6. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:197:## Что не получилось
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:200:### Раздел 6 — «КРИТИКА СОБСТВЕННОГО ВЫВОДА» (обязателен)
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:206:### Правила
+agent-tasks/AGENT_TASK_08_service_sdk_modes.md:215:## 6. Критерии приёмки
+agent-tasks/AGENT_RESULT_12g_track8_fixes.md:1:# Исправления: Track 8 по AUDIT_2026-10-15.md
+agent-tasks/AGENT_RESULT_12g_track8_fixes.md:3:## Краткий итог
+agent-tasks/AGENT_RESULT_12g_track8_fixes.md:11:## Пункт 1 аудита: Противоречие по статусу «CinemaDNG 720p подтверждён»
+agent-tasks/AGENT_RESULT_12g_track8_fixes.md:12:> *ПРОТИВОРЕЧИЕ: «CinemaDNG 720p подтверждён/100% реализуем». 33,1 МБ/с — чистая арифметика (1,38 МБ × 24). Не показано, что ISP/сенсор отдают RAW в видеорежиме. Ранее владелец закрыл RAW-видео по полосе 700–870 МБ/с (полный сенсор). Нужно разделить «расчёт» и «доказано».*
+agent-tasks/AGENT_RESULT_12g_track8_fixes.md:16:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12g_track8_fixes.md:30:## Пункт 2 аудита: Грубая ошибка в адресах задачи `BT_TASK_LCD_THROUGH`
+agent-tasks/AGENT_RESULT_12g_track8_fixes.md:31:> *ОШИБКА адресов: «BT_TASK_LCD_THROUGH (0x0003eaf24 / 0x0002d84c)». `0x3eaf24` — это диспетчер кадров PTP/UVC из Track 5, а `0x2d84c` — фаза 0x27 из Track 2. Опечатка в 7 цифрах и два разных адреса для одной задачи.*
+agent-tasks/AGENT_RESULT_12g_track8_fixes.md:35:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12g_track8_fixes.md:60:## Пункт 3 аудита: Статус формулы буфера DRAM и байта качества
+agent-tasks/AGENT_RESULT_12g_track8_fixes.md:61:> *Формула `0x40000000 + ([0xc14699a0]<<2)` и байт `[0xc146999c+0xce]` в отчёте названы «confirmed» без ссылки на проверку чтением RAM.*
+agent-tasks/AGENT_RESULT_12g_track8_fixes.md:65:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12g_track8_fixes.md:76:## Критика собственного вывода
+agent-tasks/AGENT_RESULT_12g_track8_fixes.md:83:## Что не получилось
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:1:# AGENT TASK 04 — Собрать ключи параметров ВСЕХ команд (Ghidra)
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:9:> ⚠️ **Параллельно работает другой агент (Task 05).** Он сидит в
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:10:> `agent-tasks/work/task05/` и работает питоном по байтам. **Не заходи к нему.**
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:11:> Ghidra — только у тебя, он её не трогает.
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:15:## 0. ЖЁСТКИЕ ОГРАНИЧЕНИЯ
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:28:## 1. Задача в одном предложении
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:33:## 2. Контекст: метод уже доказан, ты его повторяешь
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:71:## 3. Окружение
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:81:### Загрузка образа (проверенный рецепт — следуй точно)
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:101:### Грабли Ghidra на этом образе
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:112:## 4. Таблица команд (все 45)
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:143:### ПРИОРИТЕТ — сделай эти первыми
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:156:### `RCDoFocus` — особый случай
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:160:## 5. Что сделать
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:162:### Шаг 1 — Санити-чек и калибровка
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:169:### Шаг 2 — Пройти команды
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:173:### Шаг 3 — Значения, где видно
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:178:## 6. Формат отчёта
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:183:# Результат: ключи параметров всех команд
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:185:## Краткий ответ
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:188:## 0. Калибровка (обязательно первым разделом)
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:191:## 1. ИТОГОВАЯ ТАБЛИЦА
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:195:## 2. Приоритетная пятёрка — подробно
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:198:## 3. Готовые к отправке JSON-запросы
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:199:## 4. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:200:## Что не получилось
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:203:### Раздел 3 — «Готовые запросы»
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:211:### Раздел 4 — «КРИТИКА СОБСТВЕННОГО ВЫВОДА» (обязателен)
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:217:### Правила
+agent-tasks/AGENT_TASK_04_all_parameter_keys.md:224:## 7. Критерии приёмки
+agent-tasks/AGENT_TASK_01_firmware_repack.md:1:# AGENT TASK 01 — Характеризация repack прошивки YI M1
+agent-tasks/AGENT_TASK_01_firmware_repack.md:14:## 0. ЖЁСТКИЕ ОГРАНИЧЕНИЯ — нарушение недопустимо
+agent-tasks/AGENT_TASK_01_firmware_repack.md:31:## 1. Контекст: что это за файлы
+agent-tasks/AGENT_TASK_01_firmware_repack.md:42:### Пути к файлам
+agent-tasks/AGENT_TASK_01_firmware_repack.md:51:### Что уже установлено (не перепроверяй, используй как данность)
+agent-tasks/AGENT_TASK_01_firmware_repack.md:72:## 2. Что нужно сделать
+agent-tasks/AGENT_TASK_01_firmware_repack.md:74:### Задача A — Round-trip: совпадает ли РАСПАКОВАННОЕ содержимое? (ГЛАВНОЕ)
+agent-tasks/AGENT_TASK_01_firmware_repack.md:93:### Задача B — Проверить алгоритм контрольной суммы `SUM`
+agent-tasks/AGENT_TASK_01_firmware_repack.md:109:### Задача C — Откуда именно 6144 байта
+agent-tasks/AGENT_TASK_01_firmware_repack.md:121:### Задача D — Есть ли в файле padding
+agent-tasks/AGENT_TASK_01_firmware_repack.md:130:## 3. Формат отчёта
+agent-tasks/AGENT_TASK_01_firmware_repack.md:136:# Результат: характеризация repack
+agent-tasks/AGENT_TASK_01_firmware_repack.md:138:## Краткий ответ
+agent-tasks/AGENT_TASK_01_firmware_repack.md:142:## A. Round-trip
+agent-tasks/AGENT_TASK_01_firmware_repack.md:146:## B. Контрольная сумма SUM
+agent-tasks/AGENT_TASK_01_firmware_repack.md:149:## C. Откуда 6144 байта
+agent-tasks/AGENT_TASK_01_firmware_repack.md:152:## D. Padding
+agent-tasks/AGENT_TASK_01_firmware_repack.md:155:## Что не получилось / чему я не доверяю
+agent-tasks/AGENT_TASK_01_firmware_repack.md:160:### Правила отчёта
+agent-tasks/AGENT_TASK_01_firmware_repack.md:171:## 4. Критерии приёмки
+agent-tasks/AGENT_TASK_01_firmware_repack.md:186:## 5. Почему это важно (для мотивации, не для действий)
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:1:# AGENT TASK 02 — Найти параметр команды `RCVideoFormatSet` (Ghidra)
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:9:> ⚠️ **Ты работаешь параллельно с другим агентом (Task 03).** Он трогает
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:10:> `agent-tasks/work/task03/` и копию Node-инструмента. **Не заходи в `work/task03/`,
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:11:> не запускай ничего в `yi-mirrorless-firmware-tools/`.** Твоя территория — только
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:12:> `work/task02/`.
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:16:## 0. ЖЁСТКИЕ ОГРАНИЧЕНИЯ
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:29:## 1. Задача в одном предложении
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:34:## 2. Зачем (контекст, коротко)
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:53:## 3. Окружение (всё уже установлено)
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:63:### Входные файлы
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:70:### Как загрузить (проверенный рецепт — следуй точно)
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:82:### Известные грабли Ghidra на этом образе
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:99:## 4. Что сделать
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:101:### Шаг 1 — Санити-чек разметки
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:106:### Шаг 2 — ГЛАВНОЕ: декомпилировать обработчик `0x0015641c`
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:118:### Шаг 3 — Контрольное сравнение с ЗАВЕДОМО РАБОЧИМИ обработчиками
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:133:### Шаг 4 — Сравнить структуру
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:144:## 5. Формат отчёта
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:149:# Результат: обработчик RCVideoFormatSet
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:151:## Краткий ответ
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:155:## 0. Санити-чек разметки
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:156:## 1. Обработчик 0x0015641c (полный декомпилированный код + разбор)
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:157:## 2. Калибровка: RCISOSet (0x00155a08) — какой ключ дал мой метод
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:158:## 3. RCImageAspect (0x00155754)
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:159:## 4. Структурные отличия
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:160:## 5. Готовые к отправке JSON-запросы
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:161:## 6. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:162:## Что не получилось
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:165:### Раздел 5 — «Готовые запросы»
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:173:### Раздел 6 — «КРИТИКА СОБСТВЕННОГО ВЫВОДА» (обязателен)
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:179:### Правила отчёта
+agent-tasks/AGENT_TASK_02_videoformat_handler.md:188:## 6. Критерии приёмки
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:1:# Исправления: Track 12 по AUDIT_2026-10-15.md
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:3:## Краткий итог
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:11:## Пункт 1 аудита: Ошибка в допустимых значениях параметров (RCFileFormatSet, RCWBSet)
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:12:> *ОШИБКА, неверные допустимые значения (клиент и OpenAPI отправят то, чего нет в прошивке). `RCFileFormatSet`: в прошивке `JPG`, `RAW`, `RAWJ-S`, `RAWJ-M`, `RAWJ-L`. Строки `RAW+JPG` нет. `RCWBSet`: пресеты `Auto`, `Sunny`, `Shadow`, `Cloudy`, `Incandescent`, строки `Fluorescent` нет.*
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:16:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:40:## Пункт 2 аудита: Недоказанность привязки `0x003eaf24` к Wi-Fi UDP LiveView
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:41:> *НЕ ДОКАЗАНО: «0x3eaf24: mode 1 = Wi-Fi UDP LiveView». Листинг скопирован из Track 5, где та же ветка `r0==1` названа PTP liveview. Нигде не показано место, где собирается 12-байтный заголовок, добавляются 2048 байт JSON и режется по 1472 байта.*
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:45:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:52:## Пункт 3 аудита: Прозрачность источников сетевого протокола
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:53:> *Это не новая реконструкция, а описание уже работающего кода. 12-байтный заголовок, 2048 байт JSON, окно из двух кадров и `pending`-алгоритм один в один совпадают с `app/camera_session.py` и `LiveViewReceiver.swift`. Серверная часть описана без адресов.*
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:57:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:63:## Пункт 4 аудита: Противоречие по управлению видеопотоком (`Pause/Resume/StopMovieStream`)
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:64:> *ПРОТИВОРЕЧИЕ с проверкой на камере (`live-testing-findings.md` §7). `PauseMovieStream/ResumeMovieStream/StopMovieStream` дают 200, но не влияют ни на UDP-поток, ни на запись. Отчёт указывает пример пути `/tmp/fuse_d/...` — не проверено, путь, скорее всего, придуман.*
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:68:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:74:## Пункт 5 аудита: Противоречие по логике Keep-Alive
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:75:> *ПРОТИВОРЕЧИЕ по keep-alive. Отчёт требует слать UDP-пакет каждые 100 мс «на iOS/macOS». В iOS это подтверждено полевыми замерами, а в `camera_session.py` прямо написано, что на Mac это не нужно и добавляет лишний трафик.*
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:79:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:85:## Пункт 6 аудита: Вымышленные эффекты и синтетические дампы
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:86:> *НЕ ДОКАЗАНО: описания командных эффектов. «RCStartRemoteCtl блокирует тачскрин и меню», «поток идёт на 192.168.0.2», подписи к ImageQuality («интерполяция», «crop») — догадки. Значения ответов (batteryLevel:"75", дата 2026-07-02) выглядят как придуманные примеры.*
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:90:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:96:## Пункт 7 аудита: Дефекты реализации клиента
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:97:> *Ошибки клиента: `download_file` не проверяет статус 404; `connect()` при коде 1515 падает; запоздавший пакет в окне `pending` может выбить текущий кадр.*
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:101:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:109:## Пункт 8 аудита: Полнота таблицы видеоформатов и статус `1920_24`
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:110:> *Таблица допустимых значений `RCVideoFormatSet` в отчёте содержит 11 из 13 строк (нет `1920_24`, `2880_24`) без пояснений. При этом `1920_24` был ошибочно помечен как «проверено владельцем на камере», хотя в Track 6 прямо назван нерабочим.*
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:114:### Разбор и обоснование
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:132:## Критика собственного вывода
+agent-tasks/AGENT_RESULT_12h_track12_fixes.md:139:## Что не получилось
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:1:# Xiaomi YI M1 Deep Reverse Engineering: APEX Exposure Engine, Thermal Protection, Burst Buffer & Resident Payloads
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:3:> **Confidence Taxonomy**:
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:4:> - `[статически]` — Proven via binary disassembly, literal pool analysis, or call graph tracing.
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:5:> - `[проверено на камере]` — Empirically verified on physical hardware (log, response capture, ffprobe).
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:6:> - `[ГИПОТЕЗА]` — Theoretical model, hardware calculation, or unverified hypothesis.
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:10:## 1. APEX Photometric Auto Exposure (AE) Engine Architecture
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:12:### 1.1 Global AE Context (`AE_CONTEXT`)
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:43:### 1.2 Structure Offsets of `AE_CONTEXT` (`0xC146969C`) `[статически]`
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:56:### 1.3 Exact APEX Scaling Assembly Proof `[статически]`
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:78:## 2. Sensor Thermal Protection & Hardware Throttling
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:80:### 2.1 Socionext Milbeaut ADC Architecture `[статически]`
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:88:### 2.2 Thermal Monitor State Machine (`0x000DC618`..`0x000DC780`) `[статически]`
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:102:### 2.3 Threshold Mapping Table `[статически]`
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:112:## 3. Continuous Burst Buffer Depth & Physical DRAM Ceiling
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:114:### 3.1 Uncompressed RAW Bayer Frame Calculation `[статически]`
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:120:### 3.2 Physical DRAM Partition Analysis `[статически]`
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:136:### 3.3 Overclocking Feasibility Verdict `[статически]`
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:142:## 4. Standalone Resident Payloads (`ESTEG.DBG`)
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:146:### 4.1 Payload 1: Hardware LED Heartbeat (`ESTEG_LED_HEARTBEAT.DBG`)
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:176:### 4.2 Payload 2: Autonomous In-Camera Intervalometer (`ESTEG_INTERVALOMETER.DBG`)
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:181:### 4.3 Payload 3: NVRAM Staging Dumper (`ESTEG_NVRAM_STAGE.DBG`)
+agent-tasks/APEX_EXPOSURE_THERMAL_BURST_PAYLOADS_SPEC.md:187:## 5. Mandatory Self-Critique & Hardware Failure Modes
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:1:# AGENT TASK 07 — Конфигурация энкодера, ПОВТОР с недостающей секцией `.data`
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:11:## 0. ЖЁСТКИЕ ОГРАНИЧЕНИЯ
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:24:## 1. Почему эта задача — повтор, и что изменилось
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:55:## 2. Цель
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:65:## 3. Измеренные данные (данность)
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:77:### Адреса строк видеоформатов (RAM, все проверены побайтово)
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:88:## 4. Окружение и ЗАГРУЗКА (главное отличие от прошлой задачи)
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:96:### Рецепт загрузки ТРЁХ секций
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:107:### Санити-чеки — сделай ОБА до основной работы
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:113:### Грабли Ghidra на этом образе
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:119:## 5. Порядок работы
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:121:### Шаг 1 — ПРОВЕРКА ГИПОТЕЗЫ (делай первым, это ключ ко всему)
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:133:### Шаг 2 — Таблица режимов: `4K_30` против `4K_30_LOW`
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:142:### Шаг 3 — Числовой поиск (если шаг 2 не дал таблицы)
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:150:### Шаг 4 — Профиль H.264
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:156:### Шаг 5 — Лимит записи
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:160:## 6. Формат отчёта
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:165:# Результат: конфигурация энкодера (с .data)
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:167:## Краткий ответ
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:170:## 0. Санити-чеки (обе секции)
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:171:## 1. ПРОВЕРКА ГИПОТЕЗЫ: xref на 4K_30 и на контрольный MF
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:172:## 2. Таблица режимов (записи по полям, с адресами)
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:173:## 3. Числовой поиск битрейта
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:174:## 4. Профиль H.264
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:175:## 5. Лимит записи
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:176:## 6. КАРТА НАХОДОК
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:178:## 7. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:179:## Что не получилось
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:182:### Раздел 7 — «КРИТИКА СОБСТВЕННОГО ВЫВОДА» (обязателен)
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:187:### Правила
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:195:## 7. Критерии приёмки
+agent-tasks/AGENT_TASK_07_encoder_config_with_data.md:207:## Приложение: полная карта секций (для ориентировки)
+agent-tasks/AGENT_TASK_06_encoder_config.md:1:# AGENT TASK 06 — Найти конфигурацию видеоэнкодера в прошивке
+agent-tasks/AGENT_TASK_06_encoder_config.md:11:## 0. ЖЁСТКИЕ ОГРАНИЧЕНИЯ
+agent-tasks/AGENT_TASK_06_encoder_config.md:24:## 1. Задача в одном предложении
+agent-tasks/AGENT_TASK_06_encoder_config.md:29:## 2. Зачем — и почему это самая ценная оставшаяся цель
+agent-tasks/AGENT_TASK_06_encoder_config.md:45:## 3. Что уже известно (данность, перепроверять не нужно)
+agent-tasks/AGENT_TASK_06_encoder_config.md:47:### Измерено на реальных файлах
+agent-tasks/AGENT_TASK_06_encoder_config.md:56:### Лимиты записи
+agent-tasks/AGENT_TASK_06_encoder_config.md:60:### Строки видеоформатов и их адреса (RAM)
+agent-tasks/AGENT_TASK_06_encoder_config.md:73:### Уже разобранная функция, связанная с буферами кодека
+agent-tasks/AGENT_TASK_06_encoder_config.md:79:## 4. Окружение
+agent-tasks/AGENT_TASK_06_encoder_config.md:87:### Загрузка образа (проверенный рецепт, следуй точно)
+agent-tasks/AGENT_TASK_06_encoder_config.md:106:## 5. Направления поиска (в порядке перспективности)
+agent-tasks/AGENT_TASK_06_encoder_config.md:108:### A. `4K_30` против `4K_30_LOW` — начни отсюда
+agent-tasks/AGENT_TASK_06_encoder_config.md:113:### B. Числовой поиск битрейта
+agent-tasks/AGENT_TASK_06_encoder_config.md:123:### C. Лимит 30 минут
+agent-tasks/AGENT_TASK_06_encoder_config.md:128:### D. Профиль H.264
+agent-tasks/AGENT_TASK_06_encoder_config.md:133:### E. Точка входа в конвейер
+agent-tasks/AGENT_TASK_06_encoder_config.md:136:## 6. Формат отчёта
+agent-tasks/AGENT_TASK_06_encoder_config.md:141:# Результат: конфигурация энкодера
+agent-tasks/AGENT_TASK_06_encoder_config.md:143:## Краткий ответ
+agent-tasks/AGENT_TASK_06_encoder_config.md:146:## 1. Санити-чек загрузки
+agent-tasks/AGENT_TASK_06_encoder_config.md:147:## 2. Направление A: 4K_30 vs 4K_30_LOW
+agent-tasks/AGENT_TASK_06_encoder_config.md:148:## 3. Направление B: числовой поиск битрейта
+agent-tasks/AGENT_TASK_06_encoder_config.md:149:## 4. Направление C: лимит записи
+agent-tasks/AGENT_TASK_06_encoder_config.md:150:## 5. Направление D: профиль H.264
+agent-tasks/AGENT_TASK_06_encoder_config.md:151:## 6. Направление E: конвейер кодека
+agent-tasks/AGENT_TASK_06_encoder_config.md:152:## 7. КАРТА НАХОДОК
+agent-tasks/AGENT_TASK_06_encoder_config.md:154:## 8. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_TASK_06_encoder_config.md:155:## Что не получилось
+agent-tasks/AGENT_TASK_06_encoder_config.md:158:### Раздел 7 — «Карта находок»
+agent-tasks/AGENT_TASK_06_encoder_config.md:162:### Раздел 8 — «КРИТИКА СОБСТВЕННОГО ВЫВОДА» (обязателен)
+agent-tasks/AGENT_TASK_06_encoder_config.md:167:### Правила
+agent-tasks/AGENT_TASK_06_encoder_config.md:177:## 7. Критерии приёмки
+agent-tasks/LENS_FOCUS_AUDIO_CALIBRATION_STA_SPEC.md:1:# Спецификация драйвера фокусировки MFT, калибровки звука AUDIOADJ и сетевого клиента Wi-Fi STA
+agent-tasks/LENS_FOCUS_AUDIO_CALIBRATION_STA_SPEC.md:10:## 1. Драйвер микрошагового привода фокусировки MFT и Macro Focus Stacking
+agent-tasks/LENS_FOCUS_AUDIO_CALIBRATION_STA_SPEC.md:12:### 1.1 Таблица переходов драйвера байонета MFT (`0x003BFBC4`)
+agent-tasks/LENS_FOCUS_AUDIO_CALIBRATION_STA_SPEC.md:26:### 1.2 Архитектура микрошагового привода `mFTS_DriveFocus` (`0x003C5570`)
+agent-tasks/LENS_FOCUS_AUDIO_CALIBRATION_STA_SPEC.md:58:### 1.3 Чтение текущей позиции фокуса `mFTS_GetFocusPosition` (`0x003C54E8`)
+agent-tasks/LENS_FOCUS_AUDIO_CALIBRATION_STA_SPEC.md:64:### 1.4 Алгоритм автоматического макро-стекинга (Focus Stacking)
+agent-tasks/LENS_FOCUS_AUDIO_CALIBRATION_STA_SPEC.md:75:## 2. Встроенный интерфейс калибровки предусилителя звука `AUDIOADJ.SDK`
+agent-tasks/LENS_FOCUS_AUDIO_CALIBRATION_STA_SPEC.md:77:### 2.1 Фабричный триггер `SD:\AUDIOADJ.SDK`
+agent-tasks/LENS_FOCUS_AUDIO_CALIBRATION_STA_SPEC.md:97:### 2.2 Экранный интерфейс калибровки предусилителя (`0x00017E50`)
+agent-tasks/LENS_FOCUS_AUDIO_CALIBRATION_STA_SPEC.md:111:## 3. Сетевой клиент Wi-Fi STA (Station Mode) и NVRAM-контекст
+agent-tasks/LENS_FOCUS_AUDIO_CALIBRATION_STA_SPEC.md:113:### 3.1 Архитектура сохранения учетных данных Wi-Fi в NVRAM
+agent-tasks/LENS_FOCUS_AUDIO_CALIBRATION_STA_SPEC.md:127:### 3.2 Процедура ассоциации с домашней точкой доступа (`0x00021094` / `0x00021254`)
+agent-tasks/LENS_FOCUS_AUDIO_CALIBRATION_STA_SPEC.md:137:## 4. Обязательный раздел самокритики (Физические отказы)
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:1:# Xiaomi YI M1: Deep Reverse Engineering of UVC Auto-Boot, VOP Clean HDMI, Renesas RX Lens MCU & Wi-Fi STA
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:12:## Executive Summary
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:25:## 1. Headless Auto-Boot UVC Webcam Architecture (Track 5)
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:27:### 1.1 USB State Machine & Dispatcher Flow
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:52:### 1.2 Master Mode Injection in System Init (`0x000b1a28`)
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:61:### 1.3 Verified Headless UVC Binary Patch
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:73:## 2. Hardware Video Output Processor (VOP) & 100% Clean HDMI (Track 6)
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:75:### 2.1 The 86-Caller Call Graph Bottleneck
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:82:### 2.2 VOP Layer Plane De-assertion Logic (`0x00038788`)
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:104:### 2.3 Verified Clean HDMI Binary Patch
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:115:## 3. Physical Code Caves & MPU Execution Permissibility (Track 4/7)
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:117:### 3.1 Boundary Ground Truth of `.text`
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:127:### 3.2 Candidate Executable Code Caves inside `.text`
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:139:## 4. FAT32 4 GB Boundary & Continuous Recording Constraints (Track 6)
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:141:### 4.1 Video Recording Timer Comparator
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:154:### 4.2 The FAT32 4 GB Hard Ceiling
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:164:## 5. Deconstruction of Kit Lens MCU CXI606 in `LENS_FW.lin` (Track 3)
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:166:### 5.1 Binary Container Structure
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:173:### 5.2 Silicon Architecture: Renesas RX Family
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:182:### 5.3 Embedded UART Hardware Debug Console
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:201:### 5.4 Camera-to-Lens Protocol Commands
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:213:## 6. Wi-Fi Station (Client) Mode Architecture
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:215:### 6.1 Fixed-Pitch Network Event Table
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:231:### 6.2 STA Connection Initiator (`0x00021820` / `0x00021254`)
+agent-tasks/DEEP_REVERSE_ENGINEERING_UVC_HDMI_LENS_WIFI.md:242:## 7. Mandatory Self-Critique & Hardware Failure Risk Analysis
+agent-tasks/AGENT_TASK_11_uploadml_format.md:1:# AGENT TASK 11 — Формат запроса `UploadML`: параметры и назначение путей
+agent-tasks/AGENT_TASK_11_uploadml_format.md:11:## 0. ЖЁСТКИЕ ОГРАНИЧЕНИЯ
+agent-tasks/AGENT_TASK_11_uploadml_format.md:22:## 1. Контекст: документирование формата HTTP-API для совместимости
+agent-tasks/AGENT_TASK_11_uploadml_format.md:47:## 2. Что уже установлено — принимай как данность
+agent-tasks/AGENT_TASK_11_uploadml_format.md:62:## 3. Что выяснить
+agent-tasks/AGENT_TASK_11_uploadml_format.md:64:### Вопрос 1 — Какие поля разбирает `UploadML`
+agent-tasks/AGENT_TASK_11_uploadml_format.md:71:### Вопрос 2 — Куда сохраняются данные
+agent-tasks/AGENT_TASK_11_uploadml_format.md:81:### Вопрос 3 — Транспорт: GET или POST/multipart
+agent-tasks/AGENT_TASK_11_uploadml_format.md:88:### Вопрос 4 — Ограничения и проверки
+agent-tasks/AGENT_TASK_11_uploadml_format.md:93:### Вопрос 5 — Функции файлового слоя
+agent-tasks/AGENT_TASK_11_uploadml_format.md:99:## 4. Окружение и загрузка
+agent-tasks/AGENT_TASK_11_uploadml_format.md:123:## 5. Формат отчёта
+agent-tasks/AGENT_TASK_11_uploadml_format.md:128:# Результат: формат запроса UploadML
+agent-tasks/AGENT_TASK_11_uploadml_format.md:130:## 1. Краткий ответ
+agent-tasks/AGENT_TASK_11_uploadml_format.md:133:## 2. Поля запроса (вопрос 1) — имя, адрес строки, назначение
+agent-tasks/AGENT_TASK_11_uploadml_format.md:134:## 3. Путь сохранения (вопрос 2) — жёсткий или из запроса, есть ли ограничение каталога
+agent-tasks/AGENT_TASK_11_uploadml_format.md:135:## 4. Транспорт (вопрос 3) — GET или POST/multipart, с обоснованием по коду
+agent-tasks/AGENT_TASK_11_uploadml_format.md:136:## 5. Проверки перед сохранением (вопрос 4)
+agent-tasks/AGENT_TASK_11_uploadml_format.md:137:## 6. Файловые функции (вопрос 5)
+agent-tasks/AGENT_TASK_11_uploadml_format.md:138:## 7. Полный декомпилированный код обработчика 0x00155544
+agent-tasks/AGENT_TASK_11_uploadml_format.md:139:## 8. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_TASK_11_uploadml_format.md:140:## Что не получилось
+agent-tasks/AGENT_TASK_11_uploadml_format.md:143:### Раздел 8 обязателен
+agent-tasks/AGENT_TASK_11_uploadml_format.md:147:### Правила отчёта
+agent-tasks/AGENT_TASK_11_uploadml_format.md:156:## 6. Критерии приёмки
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:1:# AGENT TASK 09 — Сервисные режимы `.SDK`: ПУТИ ЗАПИСИ. Повтор задачи 08
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:11:## 0. ЖЁСТКИЕ ОГРАНИЧЕНИЯ
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:21:## 1. Прочитай это первым. Задача 08 провалила главное
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:27:> «AUDIOADJ, IMAGER, DARK TEST … **скорее всего**, ограничатся выводом диагностической
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:28:> информации» и «создание пустых файлов-триггеров **не должно привести** к необратимым
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:29:> изменениям».
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:53:## 2. Что УЖЕ установлено и перепроверено вручную — принимай как данность
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:57:### Цикл проверки файлов, `0xab8cc`
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:77:### ПРАВИЛЬНАЯ раскладка индексов
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:91:### Вызовы, замеченные в теле функции
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:102:## 3. ЗАДАЧА
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:108:### Стандарт доказательства — читай внимательно
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:127:### Шаг 1 — Найти потребителей флагов
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:140:### Шаг 2 — Разобрать явные ветки (это выполнимо гарантированно)
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:148:### Шаг 3 — Составить список функций записи
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:160:### Шаг 4 — `WIFIDUMP.SDK` (индекс 7) отдельно
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:172:### Шаг 5 — `NOSLEEP.SDK` (индекс 0) отдельно
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:176:## 4. Окружение
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:203:## 5. Формат отчёта
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:208:# Результат: пути записи сервисных режимов
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:210:## 1. ТАБЛИЦА ПО ВСЕМ 10 РЕЖИМАМ   <- первым разделом, ровно 10 строк
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:214:## 2. Потребители флагов (шаг 1) — нашёл или нет, как искал
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:215:## 3. Разбор явных веток (шаг 2), по каждому вызову рекурсивно
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:216:## 4. Функции записи, найденные в прошивке (шаг 3)
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:217:## 5. WIFIDUMP.SDK
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:218:## 6. NOSLEEP.SDK
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:219:## 7. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:220:## Что не получилось
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:223:### Раздел 7 обязателен
+agent-tasks/AGENT_TASK_09_sdk_write_paths.md:228:## 6. Критерии приёмки
+agent-tasks/AGENT_TASK_10_wifidump.md:1:# AGENT TASK 10 — `WIFIDUMP.SDK`: что он делает и создаёт ли файл
+agent-tasks/AGENT_TASK_10_wifidump.md:11:## 0. ЖЁСТКИЕ ОГРАНИЧЕНИЯ
+agent-tasks/AGENT_TASK_10_wifidump.md:21:## 1. ГЛАВНОЕ ПРАВИЛО ЭТОЙ ЗАДАЧИ: не выдумывать строки
+agent-tasks/AGENT_TASK_10_wifidump.md:32:> Каждая строка, которую ты цитируешь в отчёте, приводится **вместе с адресом**, по
+agent-tasks/AGENT_TASK_10_wifidump.md:33:> которому она лежит. Формат: `` `TEXT` @ 0xADDRESS (.section) ``.
+agent-tasks/AGENT_TASK_10_wifidump.md:34:> Строка без адреса в отчёте = ошибка отчёта.
+agent-tasks/AGENT_TASK_10_wifidump.md:43:## 2. Задача
+agent-tasks/AGENT_TASK_10_wifidump.md:54:## 3. Что уже установлено — принимай как данность
+agent-tasks/AGENT_TASK_10_wifidump.md:58:### Механизм триггеров
+agent-tasks/AGENT_TASK_10_wifidump.md:70:### Раскладка индексов (сверена с байтами таблицы `0xc09b4b24`)
+agent-tasks/AGENT_TASK_10_wifidump.md:76:### Геттер флагов — ключ ко всему
+agent-tasks/AGENT_TASK_10_wifidump.md:85:### ПОЛНЫЙ список вызовов геттера — 18 штук
+agent-tasks/AGENT_TASK_10_wifidump.md:99:## 4. Что сделать
+agent-tasks/AGENT_TASK_10_wifidump.md:101:### Шаг 1 — Определить, какие вызовы геттера относятся к индексу 7
+agent-tasks/AGENT_TASK_10_wifidump.md:110:### Шаг 2 — Проследить, что происходит при флаге = 1
+agent-tasks/AGENT_TASK_10_wifidump.md:121:### Шаг 3 — Связать с известными шаблонами имён
+agent-tasks/AGENT_TASK_10_wifidump.md:132:### Шаг 4 — Функции работы с файлами
+agent-tasks/AGENT_TASK_10_wifidump.md:140:### Шаг 5 (если останется время) — безопасность остальных режимов
+agent-tasks/AGENT_TASK_10_wifidump.md:149:## 5. Окружение
+agent-tasks/AGENT_TASK_10_wifidump.md:173:## 6. Формат отчёта
+agent-tasks/AGENT_TASK_10_wifidump.md:178:# Результат: WIFIDUMP.SDK
+agent-tasks/AGENT_TASK_10_wifidump.md:180:## 1. Краткий ответ
+agent-tasks/AGENT_TASK_10_wifidump.md:183:## 2. Какие вызовы геттера относятся к индексу 7 (шаг 1)
+agent-tasks/AGENT_TASK_10_wifidump.md:186:## 3. Что происходит при флаге = 1 (шаг 2), ответы на 4 вопроса
+agent-tasks/AGENT_TASK_10_wifidump.md:187:## 4. Имя файла и шаблон (шаг 3)
+agent-tasks/AGENT_TASK_10_wifidump.md:188:## 5. Файловые функции прошивки (шаг 4)
+agent-tasks/AGENT_TASK_10_wifidump.md:189:## 6. Остальные режимы (шаг 5, если делал)
+agent-tasks/AGENT_TASK_10_wifidump.md:190:## 7. КРИТИКА СОБСТВЕННОГО ВЫВОДА
+agent-tasks/AGENT_TASK_10_wifidump.md:191:## Что не получилось
+agent-tasks/AGENT_TASK_10_wifidump.md:194:### Раздел 7 обязателен
+agent-tasks/AGENT_TASK_10_wifidump.md:198:### Правила отчёта
+agent-tasks/AGENT_TASK_10_wifidump.md:208:## 7. Критерии приёмки
+agent-tasks/AGENT_TASK_12_methodology_skill_and_audit_fixes.md:1:# AGENT TASK 12 — Создать для себя методологию (скилл) и исправить по ней треки 1, 3–8, 12
+agent-tasks/AGENT_TASK_12_methodology_skill_and_audit_fixes.md:11:## 0. ЖЁСТКИЕ ОГРАНИЧЕНИЯ
+agent-tasks/AGENT_TASK_12_methodology_skill_and_audit_fixes.md:25:## 1. Задача в одном предложении
+agent-tasks/AGENT_TASK_12_methodology_skill_and_audit_fixes.md:32:## 2. Зачем (контекст)
+agent-tasks/AGENT_TASK_12_methodology_skill_and_audit_fixes.md:61:## 3. Шаг 1 — ОБЯЗАТЕЛЬНО ПЕРВЫМ: создай для себя методологию
+agent-tasks/AGENT_TASK_12_methodology_skill_and_audit_fixes.md:104:## 4. Шаг 2 — применить методологию и закрыть пункты аудита
+agent-tasks/AGENT_TASK_12_methodology_skill_and_audit_fixes.md:123:## 5. Отчёты
+agent-tasks/AGENT_TASK_12_methodology_skill_and_audit_fixes.md:141:# Исправления: Track N по AUDIT_2026-10-15.md
+agent-tasks/AGENT_TASK_12_methodology_skill_and_audit_fixes.md:143:## Краткий итог
+agent-tasks/AGENT_TASK_12_methodology_skill_and_audit_fixes.md:146:## Пункт 1 аудита: <краткая цитата>
+agent-tasks/AGENT_TASK_12_methodology_skill_and_audit_fixes.md:150:## Пункт 2 ...
+agent-tasks/AGENT_TASK_12_methodology_skill_and_audit_fixes.md:153:## Критика собственного вывода
+agent-tasks/AGENT_TASK_12_methodology_skill_and_audit_fixes.md:156:## Что не получилось
+agent-tasks/AGENT_TASK_12_methodology_skill_and_audit_fixes.md:166:## 6. Критерии приёмки
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:1:# Xiaomi YI M1 (Socionext EV9x / Sony IMX269): Image & Video Storage Format Specification
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:3:> **Статус документа:** Полная техническая спецификация подсистемы сохранения данных (Still Image & Video Storage Subsystem).  
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:4:> **Целевая платформа:** Xiaomi YI M1 Mirrorless Camera (Xacti / Socionext EV9x "Mimasaka", μITRON 4.0 RTOS, Sony IMX269 CMOS).  
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:5:> **Прошивка:** Firmware v3.2-int (`firmware.bin` sha256: `18608ea8369269e802778a4877e814ceeb06b3a24ea1eeab2ff5d564fa7e85c0`).  
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:6:> **Методологическое соответствие:** `agent-tasks/METHODOLOGY.md` (Уровни данных 0–3, обязательные теги верификации, техническая самокритика с тремя сценариями отказа).
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:10:## 1. Архитектурный обзор подсистемы сохранения
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:70:## 2. Формат сохранения RAW / DNG (Adobe DNG v1.4.0.0)
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:72:### 2.1 Физические параметры сенсора и геометрия кадра
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:83:### 2.2 Схема упаковки 12-битных байеровских пикселей (Bit-Packing Scheme)
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:95:### 2.3 Размещение буфера в DRAM (`0x40000000`)
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:107:### 2.4 Структура тегов DNG / TIFF (`0xc09b5ffc`)
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:123:### 2.5 Колориметрические матрицы калибровки (Color Calibration Matrices)
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:143:## 3. Формат сохранения JPEG и спецификация EXIF 2.30
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:145:### 3.1 Структура заголовка JPEG APP1
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:155:### 3.2 Карта основных тегов EXIF IFD0 и Exif SubIFD
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:167:### 3.3 Проприетарный блок MakerNote (`Tag 0x927c`)
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:185:## 4. Формат контейнера видеозаписи MP4 (ISO Base Media Format)
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:187:### 4.1 Структура атомов и выравнивание медиаданных (SD Cluster Alignment)
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:197:> [!IMPORTANT]
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:198:> **Архитектурное открытие (128 KB Cluster Pre-allocation):**  
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:199:> Сумма длин атомов заголовка: $0x18 (\text{ftyp}) + 7301 (\text{moov}) + 123739 (\text{free}) = \mathbf{131,072 \text{ байт} \ (0x20000 = 128 \text{ КБ})}$.  
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:200:> Полезная нагрузка `mdat` (видео/аудио кадры) начинается строго со смещения `0x20000` (граница 128-килобайтного кластера SD-карты).  
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:201:> Это обеспечивает:
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:202:> 1. Прямую DMA-запись H.264 потока без сдвигов на физические блоки NAND флеш-карты.
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:203:> 2. Режим **Fast Start** (веб-оптимизированное воспроизведение без отдельного прохода `qt-faststart`, так как `moov` размещен в начале файла).
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:204:> 3. Возможность **гарантированного восстановления незавершенного видео** при внезапном отключении питания: тело `mdat` всегда расположено по фиксированному смещению `0x20000`.
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:206:### 4.2 Таблица диспетчеризации сериализатора MP4 (`0xc09e0094`)
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:235:### 4.3 Проприетарный атом `udta.XIAO` (Video Thumbnail Engine)
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:248:### 4.4 Параметры видео и аудио потоков
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:264:## 5. Файловая система DCIM и правила именования файлов
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:266:### 5.1 Поддержка файловых систем
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:272:### 5.2 Иерархия каталогов DCIM
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:276:### 5.3 Алгоритм формирования имен файлов
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:290:## 6. Техническая самокритика и потенциальные отказы анализа (Failure Modes)
+agent-tasks/IMAGE_AND_VIDEO_STORAGE_FORMAT_SPEC.md:308:## 7. Сводная матрица верификации (Ground Truth Matrix)
+agent-tasks/DEEP_REVERSE_ENGINEERING_LENS_SHUTTER_STREAM.md:1:# Глубокий реверс-инжиниринг оптики MFT, электронного затвора и видеопотока Core 2
+agent-tasks/DEEP_REVERSE_ENGINEERING_LENS_SHUTTER_STREAM.md:10:## 1. Аппаратный драйвер диафрагмы Micro Four Thirds (`mFTS_DriveIris`)
+agent-tasks/DEEP_REVERSE_ENGINEERING_LENS_SHUTTER_STREAM.md:12:### 1.1. Контекст и архитектура управления диафрагмой
+agent-tasks/DEEP_REVERSE_ENGINEERING_LENS_SHUTTER_STREAM.md:15:### 1.2. Процедура привода диафрагмы `mFTS_DriveIris` (`0x003c4c88`) `[статически]`
+agent-tasks/DEEP_REVERSE_ENGINEERING_LENS_SHUTTER_STREAM.md:37:### 1.3. Таблица преобразования буквенных кодов в шаги диафрагмы `[статически]`
+agent-tasks/DEEP_REVERSE_ENGINEERING_LENS_SHUTTER_STREAM.md:66:## 2. Архитектура электронного затвора (Silent E-Shutter) и соленоида
+agent-tasks/DEEP_REVERSE_ENGINEERING_LENS_SHUTTER_STREAM.md:68:### 2.1. Контекст проблемы
+agent-tasks/DEEP_REVERSE_ENGINEERING_LENS_SHUTTER_STREAM.md:71:### 2.2. Разбор узла срабатывания соленоида механического затвора `[статически]`
+agent-tasks/DEEP_REVERSE_ENGINEERING_LENS_SHUTTER_STREAM.md:92:### 2.3. Структура `CAM_PROP` и флаг `ShutterMode`
+agent-tasks/DEEP_REVERSE_ENGINEERING_LENS_SHUTTER_STREAM.md:99:### 2.4. Спецификация патча принудительного электронного затвора (Zero Wear) `[статически]`
+agent-tasks/DEEP_REVERSE_ENGINEERING_LENS_SHUTTER_STREAM.md:109:## 3. Архитектура видеотрансляции LiveView (UDP 54321) и Core 2 SubCPU
+agent-tasks/DEEP_REVERSE_ENGINEERING_LENS_SHUTTER_STREAM.md:111:### 3.1. Диспетчер `StartMovieStream` (`0x00155f88`) `[статически]`
+agent-tasks/DEEP_REVERSE_ENGINEERING_LENS_SHUTTER_STREAM.md:126:### 3.2. Архитектура памяти Core 2 SubCPU в DRAM
+agent-tasks/DEEP_REVERSE_ENGINEERING_LENS_SHUTTER_STREAM.md:135:### 3.3. Аппаратный запуск Core 2 и регистры IPC `[статически]`
+agent-tasks/DEEP_REVERSE_ENGINEERING_LENS_SHUTTER_STREAM.md:151:## 4. Обязательная самокритика и технические ограничения (Hardware Failure Modes)
+agent-tasks/AUDIT_2026-10-15.md:1:# Аудит отчётов треков 1–8 и 12 (15.10.2026)
+agent-tasks/AUDIT_2026-10-15.md:6:## Требования ко всем отчётам
+agent-tasks/AUDIT_2026-10-15.md:11:## Track 6 (видео, HDMI)
+agent-tasks/AUDIT_2026-10-15.md:12:1. **ОШИБКА, патч не применится.** По 0x861ac в прошивке `60 00 00 ca` (слово 0xca000060, `bgt 0x86334`). В отчёте, Blueprint и `patch_track6_firmware.py` стоит `5f 00 00 ca`. Скрипт упадёт с ValueError (проверка `expected`). Исправить везде и пересчитать цель перехода (0x86334 = 0x861ac+8+0x60*4).
+agent-tasks/AUDIT_2026-10-15.md:14:3. **НЕ ДОКАЗАНО, вероятно не работает: Clean HDMI (0x34ba8).** 0x34ba8 лежит в линейной цепочке вызовов, которая заканчивается `mov r0,#0 ; bl 0x1165e0` (0x34bec/0x34bf0). То есть итоговое состояние после этой функции всё равно «0». Кроме того, в 0x34ba8 приходят оба пути: `beq` из 0x34b90 и обычное падение из 0x34ba4, а отчёт пишет «ветка всегда редиректит». Отчёт сам называет вызов 0x34bf0 «DISABLES OVERLAYS» и не объясняет, почему тогда на HDMI видно UI. Нужно: найти остальных вызывающих 0x1165e0, объяснить семантику аргумента (это маска слоёв или «вкл/выкл»?), показать, где итоговое состояние решается.
+agent-tasks/AUDIT_2026-10-15.md:19:## Track 5 (USB, UVC)
+agent-tasks/AUDIT_2026-10-15.md:27:## Track 7 (резидентный загрузчик)
+agent-tasks/AUDIT_2026-10-15.md:34:## Track 4 (кнопки)
+agent-tasks/AUDIT_2026-10-15.md:40:## Track 8 (RAW/DNG)
+agent-tasks/AUDIT_2026-10-15.md:45:## Track 3 (репакер)
+agent-tasks/AUDIT_2026-10-15.md:48:## Track 1 (BLE)
+agent-tasks/AUDIT_2026-10-15.md:51:## Track 12 (HTTP/UDP) — проверено подробно
+agent-tasks/AUDIT_2026-10-15.md:53:### Подтверждено по прошивке (статически)
+agent-tasks/AUDIT_2026-10-15.md:59:### Проблемы
+agent-tasks/AUDIT_2026-10-15.md:68:5. **ПРОТИВОРЕЧИЕ по keep-alive.** Отчёт требует слать UDP-пакет каждые 100 мс «на iOS/macOS». В iOS это подтверждено полевыми замерами (DEVELOPMENT_PLAN.md 1101–1156), а в `camera_session.py` (строка ~1009) прямо написано, что на Mac это не нужно и добавляет лишний трафик. Клиент из отчёта шлёт keep-alive с другого сокета (эфемерный порт), а не с привязанного 54321 — работает ли это, не показано. Утверждение «если опрашивать `GetCameraStatus` реже, камера вернёт управление экрану» не подкреплено.
+agent-tasks/METHODOLOGY.md:1:# Методология статического анализа и верификации прошивки Xiaomi YI M1
+agent-tasks/METHODOLOGY.md:9:## 1. Три обязательные метки достоверности
+agent-tasks/METHODOLOGY.md:17:> **Запрещено:** использовать формулировки «✅ ВЫПОЛНЕНО», «100% подтверждено», «fully functional», «работает из коробки», «проверено» без сопровождения меткой `[статически]` или `[проверено на камере]`. Если проверка на физической камере не проводилась — статус работы на железе автоматически является `[ГИПОТЕЗА]`.
+agent-tasks/METHODOLOGY.md:21:## 2. Обязательный контроль перед отрицательным выводом
+agent-tasks/METHODOLOGY.md:36:## 3. Калибровка метода на подтверждённом факте
+agent-tasks/METHODOLOGY.md:44:## 4. Побайтная верификация адресов и опкодов из файла
+agent-tasks/METHODOLOGY.md:55:## 5. Приоритет эмпирических наблюдений владельца над статикой
+agent-tasks/METHODOLOGY.md:64:## 6. Обязательный раздел самокритики в каждом отчёте
+agent-tasks/METHODOLOGY.md:70:## 7. Прозрачное указание источников кода
+agent-tasks/METHODOLOGY.md:78:## 8. Полнота идентификаторов и хэшей
+agent-tasks/METHODOLOGY.md:84:## 9. Иерархия источников первичных данных (Ground Truth Hierarchy)
+agent-tasks/METHODOLOGY.md:96:## 10. Критерии независимой внешней верификации
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:1:# Deep Research: Направления 1–4 (Битрейт, OSD-графика, Flat/Log Gamma, IPL Bootloader)
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:3:> **Стандарт верификации**: Все утверждения строго размечены метками `[статически]`, `[проверено на камере]`, `[ГИПОТЕЗА]` в соответствии с канонической методологией [`agent-tasks/METHODOLOGY.md`](file://~/Documents/Xiaomi%20YI%20M1%20Mirrorless%20Camera%20Software/agent-tasks/METHODOLOGY.md).  
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:4:> **Дата аудита**: 16 октября 2026 г.  
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:5:> **Исследованные бинарные файлы**:  
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:6:> - `firmware.bin.0.00008192.decompressed` (.text, база `0x00002000`)  
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:7:> - `firmware.bin.0.03127296.decompressed` (.rodata, база `0x0043F800`)  
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:8:> - `firmware.bin.0.07251968.decompressed` (.data, база `0xC09B0000`)  
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:9:> - `firmware.bin.1.ND1` (OSD Resources, база загрузки в DRAM `0xC2000000`)  
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:10:> - `firmware.bin.2.IPL` (PureNAND Bootloader, база SRAM `0x23000000` / `0x00000000`)  
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:11:> - `firmware.bin.0.00004096` (.secinfo, таблица 54 секций прошивки)
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:15:## 1. Направление 1: Видеокодек H.264 и разгон битрейта (Bitrate Overclocking)
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:17:### 1.1 Критическое опровержение предыдущей гипотезы (Positive Control Test)
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:31:### 1.2 Архитектура управления кодеком: Разделение ARM926 и SubCPU
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:52:## 2. Направление 2: Графическая подсистема OSD, шрифты и оверлеи (`firmware.bin.1.ND1`)
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:54:### 2.1 Анатомия раздела ресурсов `firmware.bin.1.ND1`
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:75:### 2.2 Таблица глифов и шрифтовой движок
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:81:### 2.3 Архитектура кастомных оверлеев (Focus Peaking, Zebra, Histogram)
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:91:## 3. Направление 3: Профиль изображения Flat / Log и гамма-таблицы (Gamma LUT)
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:93:### 3.1 Аппаратный блок ISP и регистры Gamma LUT
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:102:### 3.2 Расположение таблиц кривых гаммы
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:113:## 4. Направление 4: PureNAND IPL Bootloader и восстановление камеры (Unbrick Guide)
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:115:### 4.1 Архитектура начального загрузчика `firmware.bin.2.IPL`
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:129:### 4.2 Стадии загрузки и инициализация ОЗУ
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:143:### 4.3 Механизм самовосстановления и защита от окирпичивания (Unbrick)
+agent-tasks/DEEP_RESEARCH_TRACKS_01_04.md:159:## 5. Самокритика и сценарии технических сбоев (Self-Critique)
+agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md:1:# Xiaomi YI M1: Firmware Integrity Architecture, SD Card Flashing & Lens Focus Stacking API
+agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md:11:## Executive Summary
+agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md:24:## 1. Firmware Container Integrity & Checksum Architecture
+agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md:26:### 1.1 Header Structure of `firmware.bin`
+agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md:38:### 1.2 Mathematical Proof of Checksum Algorithm
+agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md:51:### 1.3 Absence of Cryptographic Signature Verification
+agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md:64:## 2. Automated Firmware Patcher Implementation (`firmware_patcher.py`)
+agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md:68:### Verified Applied Patches:
+agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md:81:## 3. Micro Four Thirds Lens Driver & Macro Focus Stacking API
+agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md:83:### 3.1 The `mFTS_*` Jump Table (`0x003bfbc4`–`0x003bfc10`)
+agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md:100:### 3.2 Microstep Drive Mechanics (`0x003c5f94`)
+agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md:106:### 3.3 High-Precision Macro Focus Stacking Algorithm
+agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md:109:#include "m1_kernel.h"
+agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md:132:## 4. Factory Diagnostic Mode & Button Shortcut Architecture
+agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md:134:### 4.1 Secret Combination Logic (`0x000caac0`–`0x000caccc`)
+agent-tasks/FIRMWARE_INTEGRITY_FLASHING_AND_FOCUS_STACKING.md:156:## 5. Mandatory Self-Critique & Physical Flashing Risk Analysis
+agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md:1:# Спецификация цветового тракта ISP, битрейтов видео H.264 и инъектора ESTEG.DBG
+agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md:10:## 1. Аппаратный цветовой тракт Socionext EV9x и матрица CCM 3x3
+agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md:12:### 1.1 Регистры аппаратной матрицы цветокоррекции (`0x302200AC`..`0x302200CC`)
+agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md:30:### 1.2 Процедура выборки коэффициентов матрицы (`0x00297400`)
+agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md:55:### 1.3 Управление гаммой и компрессией динамического диапазона (Knee)
+agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md:68:### 1.4 Реестр фабричных цветовых стилей (Picture Profiles)
+agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md:84:## 2. Архитектура видеокодирования H.264 и таблица битрейтов
+agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md:86:### 2.1 Генеральная таблица битрейтов в `.rodata` (`0x0052A618`)
+agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md:118:## 3. Электронная стабилизация (EIS) и буфер гироскопа
+agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md:120:### 3.1 Задача опроса гироскопа `eis_tebure` (`0x0032EC58`)
+agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md:125:### 3.2 Расчет векторов компенсации `0x0032A5F4`
+agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md:131:## 4. Реверс инъектора `ESTEG.DBG` и архитектура resident-модулей
+agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md:133:### 4.1 Полная деконструкция парсера `0x0000EDC8` / `0x0000EE84`
+agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md:151:### 4.2 Доказательство отсутствия штатного вектора исполнения кода
+agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md:160:### 4.3 Архитектура резидентного перехватчика (Dynamic Resident Hook)
+agent-tasks/ISP_COLOR_BITRATE_ESTEG_SPEC.md:171:## 5. Обязательный раздел самокритики (Физические отказы)
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:1:# Xiaomi YI M1 Deep Reverse Engineering: MFT Lens SPI Bus, Optical Distortion Spline, Shading Engine & Electronic Rolling Shutter
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:3:> **Confidence Taxonomy**:
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:4:> - `[статически]` — Proven via binary disassembly, literal pool analysis, or call graph tracing.
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:5:> - `[проверено на камере]` — Empirically verified on physical hardware (log, response capture, ffprobe).
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:6:> - `[ГИПОТЕЗА]` — Theoretical model, hardware calculation, or unverified hypothesis.
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:10:## 1. Micro Four Thirds (MFT) Bayonet Physical Bus & Signaling
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:12:### 1.1 MFT Physical Pinout & Signal Mapping `[статически]`
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:49:### 1.2 Binary String Proof of Bus Diagnostics `[статически]`
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:63:### 1.3 Lens State & Driver Dispatcher `[статически]`
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:75:## 2. In-Camera Optical Distortion Correction Spline Engine
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:77:### 2.1 Distortion Spline Architecture (`0x00231F00`..`0x00232024`) `[статически]`
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:87:### 2.2 Radial Coordinate Disassembly Proof `[статически]`
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:110:## 3. Peripheral Illumination & Lens Shading Correction Engine
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:112:### 3.1 Hardware Shading Pipeline `[статически]`
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:120:### 3.2 Hardware ISP MMIO Register Block (`0x30114000`..`0x30115FFF`) `[статически]`
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:137:## 4. Electronic Rolling Shutter (ERS) Timing & Line Readout Analysis
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:139:### 4.1 Sensor Readout Timing Calculation `[статически]` & `[ГИПОТЕЗА]`
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:149:### 4.2 Physical Limitations of Silent Electronic Shutter (Patch 6)
+agent-tasks/LENS_SPI_SHADING_DISTORTION_ROLLING_SHUTTER_SPEC.md:162:## 5. Mandatory Self-Critique & Physical Hardware Failure Modes
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:1:# Глубокий программный реверс-инжиниринг: Архитектура Dual-Core ARM926, парсер ESTEG.DBG и IPC HTTP-контроллера
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:3:> **Стандарт верификации**: Все технические утверждения строго размечены метками `[статически]`, `[проверено на камере]`, `[ГИПОТЕЗА]` в соответствии с обновлённой методологией [`agent-tasks/METHODOLOGY.md`](file://~/Documents/Xiaomi%20YI%20M1%20Mirrorless%20Camera%20Software/agent-tasks/METHODOLOGY.md).  
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:4:> **Дата исследования**: 16 октября 2026 г.  
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:5:> **Исследованные бинарные файлы**:  
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:6:> - `firmware.bin.0.00008192.decompressed` (.text, база `0x00002000`)  
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:7:> - `firmware.bin.0.03127296.decompressed` (.rodata, база `0x0043F800`)  
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:8:> - `firmware.bin.2.IPL` (PureNAND Bootloader, VMA в SRAM `0x23000000`)  
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:9:> - `firmware.bin.3.PTBL` (Таблица разделов NAND `@PEI`)
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:13:## 1. Архитектура процессора Xacti EV9x: Асимметричный мультипроцессинг (AMP)
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:15:### 1.1 Анализ ядер и разделов загрузчика (`ARM926_1` и `ARM926_2`)
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:16:> [!NOTE]
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:17:> **Факт-чекинг кремниевой архитектуры (16.10.2026):** Ядро ARM926EJ-S (ARMv5TEJ) является uniprocessor-ядром без поддержки аппаратной когерентности кэшей (SCU/MESI). Симметричный мультипроцессинг (SMP) под единой ОС на нём аппаратно невозможен. Процессорная платформа EV9x работает исключительно в режиме **AMP (Asymmetric Multiprocessing)**: главное ядро исполняет μITRON 4.0, а вторичный процессор исполняет микрокод видеокодека H.264.
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:37:## 2. Полный реверс парсера `ESTEG.DBG` (`0x0000EDC8`, `0x0000E9B4`, `0x0000EE84`)
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:39:### 2.1 Имена файлов и условия монтирования
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:50:### 2.2 Грамматика и формат данных `ESTEG.DBG`
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:72:### 2.3 Размещение в ОЗУ и исполняемость (Memory Executability)
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:78:> [!WARNING]
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:79:> **Результат независимого аудита (16.10.2026):** Несмотря на физическую исполняемость памяти, в коде парсера `0x0000EDC8` и окружающих подсистемах **полностью отсутствует инструкция передачи управления (BX / BLX) на буфер `0x5F439C00`**. Парсер передает этот буфер исключительно как массив калибровочных данных для алгоритмов электронной стабилизации (ctgry=2, ctgry=15). Запуск произвольного кода через `ESTEG.DBG` невозможен без предварительного нахождения эксплойта переполнения буфера или перезаписи указателей функций. Статус функции как загрузчика стороннего кода: `[ГИПОТЕЗА]`.
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:81:### 2.4 Диспетчеризация категорий `$ctgry`
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:95:## 3. Мастер-структура HTTP Remote Control в DRAM (`struct CameraRemoteState`)
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:97:### 3.1 Полная карта адресов параметров в DRAM
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:115:### 3.2 Механизм передачи параметров из HTTP-сервера в ядро и SubCPU
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:130:## 4. Сравнительная архитектурная матрица программных возможностей
+agent-tasks/SOFTWARE_DEEP_DIVE_DUALCORE_AND_ESTEG.md:143:## 5. Самокритика и потенциальные сбои (Self-Critique)
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:1:# Xiaomi YI M1: 50MP Super Resolution, \WIFICMD Shell, BLE GATT & Panic Handler Specification
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:12:## Executive Summary
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:22:## 1. 50MP Super Resolution Pipeline (`SIGPRO_SuperResolution`)
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:24:### 1.1 Architectural Discovery & Ground Truth
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:62:### 1.2 Pipeline Stage Catalog & 4-Character Identifiers
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:75:### 1.3 Super Resolution Flags & Dispatch Logic
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:80:#### Accessor Functions:
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:105:#### Resolution Mode Table (`0x0015fa60`–`0x0015fb00`):
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:123:## 2. Hidden Diagnostic Service Shell (`\WIFICMD`)
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:125:### 2.1 The `WIFIDUMP.SDK` SD Card Trigger
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:142:### 2.2 The `\WIFICMD` File & Service Shell
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:166:## 3. Mindtree BlueSDK BLE GATT Engine & All 12 Characteristics
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:168:### 3.1 GATT Database Layout (`0xc09c3828`)
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:175:### 3.2 Master GATT Characteristic Directory
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:181:| **3** | `0xc09c3860` | `0x6da3` | `41106da3-25ad-477b-a884-5038b6de4649` | `0x00d0b210` | `0x26000102` | `0x26000103` | **NO** | **Public Camera Status (Handles 0x102/0x103)** |
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:192:### 3.3 The Undocumented `0x41106da3` Characteristic
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:209:## 4. ARM926EJ-S Exception Vectors, Crash Dumps & Panic Handler
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:211:### 4.1 Low Exception Vectors in IPL (`0x00000000`)
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:226:### 4.2 Operating System Mode Stack Allocation (`0x00002000`)
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:246:### 4.3 CP15 Memory Protection Unit (MPU) & Cache Configuration
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:265:### 4.4 The `assert()` Crash Handler & In-Memory Ring Buffer
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:299:#### In-Memory Crash Log Structure (`0xc1567504`):
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:315:## 5. Mandatory Technical Self-Critique & Failure Modes
+agent-tasks/SUPERRES_WIFICMD_GATT_PANIC_SPEC.md:328:## 6. Verification Summary & Next Directions
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:1:# Xiaomi YI M1 Deep Reverse Engineering: Proprietary MakerNote, Shutter Count NVRAM, HDMI DDC & EDID Handshake
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:3:> **Confidence Taxonomy**:
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:4:> - `[статически]` — Proven via binary disassembly, literal pool analysis, or call graph tracing.
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:5:> - `[проверено на камере]` — Empirically verified on physical hardware (log, response capture, ffprobe).
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:6:> - `[ГИПОТЕЗА]` — Theoretical model, hardware calculation, or unverified hypothesis.
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:10:## 1. Proprietary MakerNote Architecture & EXIF Tag Pipeline
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:12:### 1.1 Signature & Header Layout `[статически]`
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:47:### 1.2 Binary Proof of Shutter Count Reader `[статически]`
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:60:### 1.3 Exact Field Offsets of MakerNote (`ASDK00`) `[статически]`
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:78:## 2. NVRAM Persistence & Electronic Shutter Wear Zeroing
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:80:### 2.1 NVRAM Partition Architecture (`0xC09B0000`) `[статически]`
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:86:### 2.2 Effect of Silent Electronic Shutter (Patch 6) on Shutter Life `[статически]`
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:96:## 3. HDMI Video Output Pipeline, Hot-Plug Detect & EDID Handshake
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:98:### 3.1 HDMI Subsystem Flow `[статически]`
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:111:### 3.2 HDMI State Handler Disassembly Proof `[статически]`
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:120:### 3.3 Clean HDMI Integration (Patch 3) `[статически]`
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:128:## 4. Hardware Verification Protocol for Physical Camera
+agent-tasks/MAKERNOTE_EXIF_SHUTTERCOUNT_HDMI_SPEC.md:161:## 5. Mandatory Self-Critique & Physical Hardware Failure Modes
+agent-tasks/FULL_FIRMWARE_MAP.md:1:# Полная архитектурная карта прошивки Xiaomi YI M1 (Socionext EV9x / μITRON 4.0)
+agent-tasks/FULL_FIRMWARE_MAP.md:12:## 1. Контрольные суммы и идентификация бинарных разделов
+agent-tasks/FULL_FIRMWARE_MAP.md:34:## 2. Физическая карта разделов NAND Flash (`PTBL`)
+agent-tasks/FULL_FIRMWARE_MAP.md:56:## 3. Полная карта адресного пространства памяти (Memory Map)
+agent-tasks/FULL_FIRMWARE_MAP.md:106:### 3.1 Детальный реестр секций прошивки (`.secinfo`)
+agent-tasks/FULL_FIRMWARE_MAP.md:148:## 4. Карта аппаратных периферийных контроллеров (MMIO)
+agent-tasks/FULL_FIRMWARE_MAP.md:173:## 5. Иерархия задач RTOS μITRON 4.0 (Task Architecture)
+agent-tasks/FULL_FIRMWARE_MAP.md:177:### 5.1 Полный реестр 31 системной задачи прошивки
+agent-tasks/FULL_FIRMWARE_MAP.md:217:## 6. Драйверы подсистем и межпроцессорное взаимодействие (IPC)
+agent-tasks/FULL_FIRMWARE_MAP.md:219:### 6.1 Межпроцессорное взаимодействие (AMP): `.xc_subcpu` (H.264) и подсистема `.lens_cpu` (MFT)
+agent-tasks/FULL_FIRMWARE_MAP.md:231:### 6.2 Сенсорный тракт и RAW DNG пайплайн
+agent-tasks/FULL_FIRMWARE_MAP.md:239:### 6.3 Сетевой стек и протоколы управления (Wi-Fi / HTTP / LiveView)
+agent-tasks/FULL_FIRMWARE_MAP.md:255:## 7. Сервисные триггеры и диагностические интерфейсы
+agent-tasks/FULL_FIRMWARE_MAP.md:257:### 7.1 Фабричные `.SDK` файлы-триггеры на SD-карте
+agent-tasks/FULL_FIRMWARE_MAP.md:276:### 7.2 Загрузчик расширений `ESTEG.DBG`
+agent-tasks/FULL_FIRMWARE_MAP.md:285:## 8. Верифицированные точки модификации и патчи
+agent-tasks/FULL_FIRMWARE_MAP.md:316:## 9. Протокол контроля отрицательных выводов и калибровки методов
+agent-tasks/FULL_FIRMWARE_MAP.md:329:## 10. Обязательный раздел самокритики (Mandatory Self-Critique)
+agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md:1:# Спецификация конвейера RAW DNG, аудиоконтроллера I2S, таймлапса и АЦП батареи
+agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md:10:## 1. Конвейер формирования файлов RAW DNG и дескрипторы тегов TIFF/EP
+agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md:12:### 1.1 Таблица форматов фотосъемки в `.rodata` (`0x008342AC`)
+agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md:35:### 1.2 Аппаратная геометрия сенсора Sony IMX269 (`0x0052F54C`)
+agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md:44:### 1.3 Реестр тегов DNG IFD (`0x00532F00`..`0x00534200`)
+agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md:64:## 2. Аппаратный аудиоконтроллер I2S и мультиплексирование звука в MP4
+agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md:66:### 2.1 Регистры MMIO Socionext EV9x I2S (`0x301B0000`..`0x301B00C0`)
+agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md:85:### 2.2 Кольцевые буферы аудио DMA в DRAM
+agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md:93:### 2.3 Параметры аудиотрека MP4 (`0x00337BB8` / `FMT_UtilGetMovieInfo_QT`)
+agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md:102:## 3. Автономный внутрикамерный таймлапс (Intervalometer Architecture)
+agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md:104:### 3.1 Механизм удаленного спуска `RCDoShooting` (`0x00155E0C`)
+agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md:119:### 3.2 Архитектура резидентного интервалометра через `ESTEG.DBG`
+agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md:128:## 4. Контроллер АЦП Socionext EV9x и аппаратная калибровка батареи
+agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md:130:### 4.1 Блок АЦП `0x301502C0` и процедура выборки (`0x004006FC`)
+agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md:138:### 4.2 Алгоритм валидации напряжения и ошибка `"BATAD-%03d-NG"` (`0x00115CA4`)
+agent-tasks/RAW_DNG_I2S_AUDIO_BATTERY_ADC_SPEC.md:161:## 5. Обязательный раздел самокритики (Физические отказы)
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:1:# Xiaomi YI M1 (Socionext EV9x): Полный архитектурный реверс системных подсистем (Направления 1–5)
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:3:> **Статус документа:** Исчерпывающее техническое руководство по пяти ключевым программным подсистемам камеры.  
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:4:> **Целевая платформа:** Xiaomi YI M1 Mirrorless Camera (Xacti / Socionext EV9x "Mimasaka", Dual-Core ARM926EJ-S, μITRON 4.0 RTOS, Sony IMX269 CMOS).  
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:5:> **Прошивка:** Firmware v3.2-int (`firmware.bin` sha256: `18608ea8369269e802778a4877e814ceeb06b3a24ea1eeab2ff5d564fa7e85c0`).  
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:6:> **Методологическое соответствие:** `agent-tasks/METHODOLOGY.md` (Уровни данных 0–3, обязательные теги верификации, техническая самокритика с тремя сценариями отказа).
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:10:## Содержание
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:22:## 1. Направление 1: Протокол связи с объективом Micro Four Thirds и привод автофокуса
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:24:### 1.1 Байонет Micro Four Thirds и аппаратный контроллер LMC
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:40:### 1.2 Карта MMIO-регистров контроллера LMC (`0x3011xxxx`)
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:54:### 1.3 Глобальная структура состояния объектива (`0xc146969c`)
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:71:### 1.4 Процедура пошагового сдвига фокуса (`0x003d8d80`) и Focus Stacking
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:84:### 1.5 Механизм обновления прошивки объектива (`UpdateLenFW`)
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:92:## 2. Направление 2: Графический интерфейс GUI, фреймбуфер LCD и драйвер тачскрина
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:94:### 2.1 Разрешение и физические параметры дисплея
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:100:### 2.2 Размещение фреймбуфера в DRAM (`0x42B7E400`)
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:109:### 2.3 Графика интерфейса и раздел `ND1`
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:113:### 2.4 Драйвер емкостного тачскрина (`0x30140000`)
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:118:### 2.5 Архитектура кастомных оверлеев (Magic Lantern UI Hook)
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:127:## 3. Направление 3: Аудиоподсистема и DSP-фильтрация
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:129:### 3.1 Аппаратный контроллер Audio DMA / I2S (`0x301B0000`)
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:132:- **Канал 1 (Playback / DAC Out)**: базовый адрес MMIO **`0x301B1000`** (регистры `0x301b1024`..`0x301b1034`). Выводит системные звуки на динамик и аудиодорожку в HDMI.
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:134:### 3.2 Параметры оцифровки звука `[проверено на камере]`
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:140:### 3.3 DSP-алгоритмы обработки звука
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:149:## 4. Направление 4: Энергопотребление, термоконтроль матрицы и защита от перегрева
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:151:### 4.1 Алгоритм мониторинга батареи (Fuel Gauge)
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:161:### 4.2 Термодатчики и пороги троттлинга 4K
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:170:### 4.3 Сервисные триггеры управления сном
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:177:## 5. Направление 5: Персистентное хранилище настроек
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:179:### 5.1 Структура флеш-разделов конфигурации (`PTBL`)
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:189:### 5.2 Архитектура безопасной модификации через `ESTEG.DBG`
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:196:## 6. Техническая самокритика и потенциальные отказы анализа
+agent-tasks/DEEP_SYSTEM_ARCH_DIRECTIONS_01_05.md:212:## 7. Сводная матрица верификации
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:1:# Спецификация физической прошивки, динамического загрузчика ESTEG.DBG, разгона битрейта 4K и профиля YI-Log
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:10:## 1. Пошаговая инструкция по физической прошивке камеры и безопасность (Unbricking Guide)
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:12:### 1.1 Структура контейнера обновления `firmware.bin`
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:30:### 1.2 Подготовка носителя и процедура прошивки
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:48:### 1.3 Аппаратная безопасность и восстановление при сбоях (Unbricking)
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:59:## 2. Динамический загрузчик resident-кода `ESTEG.DBG` (Dynamic Resident Loader)
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:61:### 2.1 Опровержение прямого вызова `bl 0x5f439c00` и архитектурное ограничение ARMv5
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:73:### 2.2 Верифицированный 3-инструкционный хук косвенного перехода (`0x0000EEAC`)
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:94:### 2.3 Спецификация формата файла `SD:\ESTEG.DBG`
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:111:## 3. Разгон битрейта видеокодирования H.264 (Overclocking 60 $\rightarrow$ 100 Mbps)
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:113:### 3.1 Трассировка конвейера настройки битрейта
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:127:### 3.2 Патч генеральной таблицы битрейтов в `.rodata`
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:140:## 4. Логарифмический цветовой профиль YI-Log и структура Picture Profiles
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:142:### 4.1 Реестр фабричных стилей и диспетчер `RCChooseColorMode`
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:156:### 4.2 Аппаратные таблицы гаммы (Gamma LUT) и триггер фиксации
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:173:### 4.3 Математическая модель YI-Log для расширения динамического диапазона
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:187:## 5. Экспорт телеметрии гироскопа для видеостабилизации в Gyroflow
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:189:### 5.1 Подсистема `eis_tebure` и синхронизация кадра
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:195:### 5.2 Формат экспорта данных Gyroflow CSV
+agent-tasks/HARDWARE_FLASHING_ESTEG_LOG_OVERCLOCK_SPEC.md:208:## 6. Обязательный раздел самокритики (Физические сценарии отказов)
+agent-tasks/REPACKED_FIRMWARE_AND_HEADLESS_PAIRING_SPEC.md:1:# Спецификация автономного сопряжения и перепаковки прошивки Xiaomi YI M1 (v3.2-int)
+agent-tasks/REPACKED_FIRMWARE_AND_HEADLESS_PAIRING_SPEC.md:10:## 1. Обзор достигнутых результатов
+agent-tasks/REPACKED_FIRMWARE_AND_HEADLESS_PAIRING_SPEC.md:27:## 2. Деконструкция шлюза BLE/Wi-Fi сопряжения (Headless Pairing)
+agent-tasks/REPACKED_FIRMWARE_AND_HEADLESS_PAIRING_SPEC.md:29:### 2.1. Контекст проблемы
+agent-tasks/REPACKED_FIRMWARE_AND_HEADLESS_PAIRING_SPEC.md:32:# ble_keyhack.py
+agent-tasks/REPACKED_FIRMWARE_AND_HEADLESS_PAIRING_SPEC.md:38:### 2.2. Анализ цепочки обработки GATT `UUID_CHAR_PAIRING_INIT` `[статически]`
+agent-tasks/REPACKED_FIRMWARE_AND_HEADLESS_PAIRING_SPEC.md:77:### 2.3. Спецификация патча сопряжения
+agent-tasks/REPACKED_FIRMWARE_AND_HEADLESS_PAIRING_SPEC.md:86:## 3. Сводный реестр всех 5 внедренных патчей
+agent-tasks/REPACKED_FIRMWARE_AND_HEADLESS_PAIRING_SPEC.md:100:## 4. Архитектура перепаковки контейнера `firmware.bin`
+agent-tasks/REPACKED_FIRMWARE_AND_HEADLESS_PAIRING_SPEC.md:102:### 4.1. Проблема предыдущих версий перепаковщика
+agent-tasks/REPACKED_FIRMWARE_AND_HEADLESS_PAIRING_SPEC.md:105:### 4.2. Архитектура гибридного поблочного репака (`repack_firmware.js`)
+agent-tasks/REPACKED_FIRMWARE_AND_HEADLESS_PAIRING_SPEC.md:129:### 4.3. Математическая верификация контрольных сумм
+agent-tasks/REPACKED_FIRMWARE_AND_HEADLESS_PAIRING_SPEC.md:142:## 5. Обязательная самокритика и аппаратные риски (Hardware Failure Modes)
+agent-tasks/REPACKED_FIRMWARE_AND_HEADLESS_PAIRING_SPEC.md:160:## 6. Инструкция по установке модифицированной прошивки на камеру
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:1:# Спецификация сенсорного тракта IMX269, Dual Conversion Gain и авто-запуска Wi-Fi SoftAP
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:10:## 1. Архитектура управления сенсором Sony IMX269
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:12:### 1.1 Мастер-структура контекста сенсора (`0xC1400444`)
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:27:### 1.2 Конечный автомат смены режимов сенсора `ChangeSensorMode` (`0x00399964`)
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:66:## 2. Аппаратный протокол связи с сенсором (I2C Slave `0x34`)
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:68:### 2.1 I2C Slave Address и формат регистров
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:85:## 3. Математика Dual Conversion Gain (DCG) и разбиение усиления
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:87:### 3.1 Архитектурная таблица ISO (`0x005313CC`)
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:106:### 3.2 Физический смысл флагов и точка переключения HCG:
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:116:## 4. Патч автономного авто-запуска Wi-Fi SoftAP через `WIFIDUMP.SDK`
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:118:### 4.1 Проблема штатной логики Wi-Fi
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:125:### 4.2 Анализ триггера `WIFIDUMP.SDK` (`0x00024E3C`)
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:135:### 4.3 Верифицированный 2-инструкционный патч
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:149:## 5. Патч бесшумного электронного затвора (0 dB, 0 механического износа)
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:151:### 5.1 Анализ точки срабатывания соленоида (`0x00371A88`)
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:161:### 5.2 Верифицированный 1-инструкционный патч
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:172:## 6. Реестр всех 8 патчей в прошивке `firmware.bin`
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:189:## 7. Протокол аппаратной прошивки камеры (Hardware Flashing Checklist)
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:191:### 7.1 Требования к оборудованию
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:196:### 7.2 Пошаговая процедура обновления
+agent-tasks/SENSOR_PIPELINE_DCG_WIFI_AUTOSTART_SPEC.md:208:## 8. Обязательный раздел самокритики (Mandatory Self-Critique)
+agent-tasks/OPEN_SOURCE_PROGRESS_LOG.md:1:# Журнал прогресса: проект открытой прошивки Xiaomi YI M1
+agent-tasks/OPEN_SOURCE_PROGRESS_LOG.md:9:## Рабочие направления (Tracks)
+agent-tasks/OPEN_SOURCE_PROGRESS_LOG.md:11:### Трек 1: Безопасное подключение без тачскрина (BLE Reconnect Bypass)
+agent-tasks/OPEN_SOURCE_PROGRESS_LOG.md:16:### Трек 2: Анализ цикла загрузки и сервисных режимов (Bootloader & SDK Modes)
+agent-tasks/OPEN_SOURCE_PROGRESS_LOG.md:21:### Трек 3: Байт-в-байт перепаковка прошивки (LZSS Bit-Exact Repacker)
+agent-tasks/OPEN_SOURCE_PROGRESS_LOG.md:26:### Трек 4: Аппаратные кнопки и перехват событий (Hardware Button Remapping)
+agent-tasks/OPEN_SOURCE_PROGRESS_LOG.md:35:### Трек 5: Стек USB и проводное подключение (USB Gadget & Tethering)
+agent-tasks/OPEN_SOURCE_PROGRESS_LOG.md:38:### Трек 5: Стек USB и проводное подключение (USB Gadget & Tethering)
+agent-tasks/OPEN_SOURCE_PROGRESS_LOG.md:47:### Трек 6: Видео-пайплайн, лимит 30 минут и Clean HDMI
+agent-tasks/OPEN_SOURCE_PROGRESS_LOG.md:56:### Трек 7: Резидентный загрузчик с SD-карты (Resident In-Memory Hook)
+agent-tasks/OPEN_SOURCE_PROGRESS_LOG.md:64:### Трек 8: Сенсорный пайплайн IMX269, буферы RAW/DNG и RAW-видео (CinemaDNG)
+agent-tasks/OPEN_SOURCE_PROGRESS_LOG.md:73:### Трек 11: Системные вызовы μITRON 4.0 и Open Source SDK (libm1)
+agent-tasks/OPEN_SOURCE_PROGRESS_LOG.md:82:### Трек 12: Полная спецификация HTTP/JSON API и LiveView UDP
+agent-tasks/OPEN_SOURCE_PROGRESS_LOG.md:93:## Лог событий и этапов

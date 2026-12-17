@@ -1,0 +1,4 @@
+# Firmware-derived analysis outputs: keep them local, never publish.
+evidence/
+*.elf
+__pycache__/
